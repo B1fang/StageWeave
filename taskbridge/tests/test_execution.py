@@ -3,7 +3,7 @@ import shlex
 import tempfile
 from pathlib import Path
 
-from taskbridge.execution import analyze_command, normalize_task_fields
+from taskbridge.runtime.launch import analyze_command, normalize_task_fields
 
 
 class ExecutionAdapterTests(unittest.TestCase):
@@ -62,11 +62,11 @@ class ExecutionAdapterTests(unittest.TestCase):
         self.assertEqual(result.restart["true_value"], "0")
         self.assertEqual(result.restart["false_value"], "1")
         with tempfile.TemporaryDirectory() as tmp:
-            payload, value = __import__('taskbridge.execution', fromlist=['select_payload']).select_payload(result.as_contract(), tmp)
+            payload, value = __import__('taskbridge.runtime.launch', fromlist=['select_payload']).select_payload(result.as_contract(), tmp)
             self.assertIn('restart 0', payload)
             self.assertEqual(value, '0')
             Path(tmp, 'dpgen.restart.10000').write_text('restart')
-            payload, value = __import__('taskbridge.execution', fromlist=['select_payload']).select_payload(result.as_contract(), tmp)
+            payload, value = __import__('taskbridge.runtime.launch', fromlist=['select_payload']).select_payload(result.as_contract(), tmp)
             self.assertIn('restart 1', payload)
             self.assertEqual(value, '1')
 

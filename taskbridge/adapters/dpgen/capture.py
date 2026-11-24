@@ -6,9 +6,9 @@ import copy
 import inspect
 from dataclasses import replace
 from pathlib import Path
-from .core import TaskSpec
-from .execution import normalize_task_fields
-from .dpgen_policy import dpgen_task_attrs
+from ...model.task import TaskSpec
+from ...runtime.launch import normalize_task_fields
+from .scheduling import dpgen_task_attrs
 
 RUN_SHA = 'a4c322638e977816a461741921f1e28b249cf7ef3a0efdeb8d9aaa7158b78fe7'
 DISPATCHER_SHA = '05e7a2e4974ed17810e276fee407e48ceb4f5490f9be12da68506588e208b947'

@@ -1,7 +1,9 @@
 import tempfile,time,threading,unittest
 from pathlib import Path
-from taskbridge.core import DependencyManager,TaskSpec
-from taskbridge.dynamic import DynamicGraph,EventDrivenScheduler
+from taskbridge.model import TaskSpec
+from taskbridge.state import DependencyManager
+from taskbridge.scheduling import EventDrivenScheduler
+from taskbridge.state import DynamicGraph
 
 def task(i,scope): return TaskSpec(i,scope,'true','/tmp','o','e',{})
 

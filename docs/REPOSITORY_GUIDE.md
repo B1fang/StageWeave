@@ -52,11 +52,12 @@
 
 ## 修改规则
 
-1. 通用执行语义只进入 `taskbridge/`，并加测试；`taskbridge/tests/test_engine.py` 中的解耦测试禁止通用模块导入 DP-GEN 代码或解析 Task ID。
-2. 应用知识进入 Adapter：要么写进 `TaskSpec.attrs`，要么作为显式传入的对象（如 `dpgen_policy.dpgen_features`）。
-3. 新策略用 `policy.register_policy` 注册，通过 `make_policy(name)` 选择，不按类名分支。
+1. 通用执行语义只进入 `taskbridge/` 对应的层，并加测试；`taskbridge/tests/test_layering.py` 强制分层依赖方向，禁止通用层导入 DP-GEN 代码或解析 Task ID。
+2. 应用知识进入 `taskbridge/adapters/` 或实验 Adapter：要么写进 `TaskSpec.attrs`，要么作为显式传入的对象（如 `adapters.dpgen.dpgen_features`）。
+3. 新策略用 `taskbridge.scheduling.register_policy` 注册，通过 `make_policy(name)` 选择，不按类名分支。
 4. 新实验放 `experiments/<阶段>/scripts/`，报告放阶段根目录，原始数据放 `results/`。
 5. 已完成的 `run_*`、快照和压缩包只读；如需更新须重新生成 manifest/hash。
+6. 新代码使用分层导入路径（`taskbridge.model`、`taskbridge.scheduling` 等）；旧平铺路径只为归档脚本保留。
 
 ## 常用命令
 

@@ -15,7 +15,7 @@ from threading import RLock
 from typing import Iterable
 from unittest.mock import patch
 
-from .scientific_rng import ScientificRNGProvider
+from ..scientific_rng import ScientificRNGProvider
 
 
 DEFAULT_DPGEN_MODULES = (

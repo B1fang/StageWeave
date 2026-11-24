@@ -93,3 +93,32 @@ class ETAPredictor:
             with self.output_path.open('a') as fh:
                 fh.write(json.dumps(rec) + '\n')
         return rec
+
+
+class EMAPredictor(ETAPredictor):
+    """ETA model whose online update uses completed Tasks only."""
+
+    def __init__(self, history_path, output_path=None, alpha=.35, online=True, features=None):
+        self.alpha = float(alpha)
+        self.online = online
+        super().__init__(history_path, output_path, features=features)
+        self.ema = {k: sum(v) / len(v) for k, v in self.models.items()}
+
+    def predict(self, task):
+        f = self.features(task)
+        key = self.key(f)
+        if key in self.ema:
+            return Estimate(max(.1, self.ema[key] * f['work']),
+                            'ema-online' if self.observations else 'offline',
+                            len(self.models.get(key, [])), False)
+        return Estimate(max(1., .01 * f['work']), 'cold-start', 0, True)
+
+    def observe(self, task, actual, predicted):
+        rec = super().observe(task, actual, predicted)
+        f = self.features(task)
+        key = self.key(f)
+        norm = actual / max(f['work'], 1.0)
+        if self.online:
+            self.ema[key] = norm if key not in self.ema else self.alpha * norm + (1 - self.alpha) * self.ema[key]
+        rec['ema_alpha'] = self.alpha
+        return rec

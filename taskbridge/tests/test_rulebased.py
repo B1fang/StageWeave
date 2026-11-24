@@ -1,10 +1,11 @@
 import tempfile,json,unittest
 from types import SimpleNamespace
 from pathlib import Path
-from taskbridge.core import TaskSpec
-from taskbridge.rulebased import EMAPredictor,JointPriority,ResourcePacking
-from taskbridge.slurm import Resources
-from taskbridge.dpgen_policy import dpgen_features
+from taskbridge.model import TaskSpec
+from taskbridge.adapters.dpgen import JointPriority
+from taskbridge.scheduling import EMAPredictor, ResourcePacking
+from taskbridge.model import Resources
+from taskbridge.adapters.dpgen import dpgen_features
 
 def t(i,kind='md'):
  return TaskSpec(f'iter0.{kind}.task.{i:03d}.000000',f's{i}','true','/tmp','o','e',{'resources':{'cpus':4,'dcus':1 if kind=='md' else 0}})

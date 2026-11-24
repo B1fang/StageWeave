@@ -1,9 +1,12 @@
 import json,tempfile,unittest
 from pathlib import Path
-from taskbridge.core import DependencyManager,TaskSpec
-from taskbridge.slurm import Resources,FIFOScheduler,contract_copy
-from taskbridge.strategy import ETAPredictor
-from taskbridge.dpgen_policy import dpgen_features
+from taskbridge.model import TaskSpec
+from taskbridge.state import DependencyManager
+from taskbridge.model import Resources
+from taskbridge.legacy.schedulers import FIFOScheduler
+from taskbridge.runtime import contract_copy
+from taskbridge.scheduling import ETAPredictor
+from taskbridge.adapters.dpgen import dpgen_features
 
 class RuntimeTests(unittest.TestCase):
  def test_eta_uses_closed_history_and_records_online_error(self):

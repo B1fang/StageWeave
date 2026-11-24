@@ -16,6 +16,8 @@ import json
 import re
 from pathlib import Path
 
+from ...scheduling.eta import attrs_features
+
 
 # --------------------------------------------------------------------------
 # Capture-time attributes
@@ -122,7 +124,6 @@ def dpgen_task_attrs(stage, task_dir, resources, system=None):
 def dpgen_features(task):
     attrs = getattr(task, 'attrs', None) or {}
     if 'kind' in attrs and 'work' in attrs:
-        from .strategy import attrs_features
         return attrs_features(task)
     kind = attrs.get('kind', 'md' if '.md.' in task.id else 'fp')
     res = (task.contract or {}).get('resources', {}) if hasattr(task, 'contract') else {}

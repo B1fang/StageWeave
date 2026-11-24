@@ -7,12 +7,13 @@ from dataclasses import replace
 from pathlib import Path
 from unittest.mock import patch
 
-from taskbridge.core import DependencyManager, TaskSpec
-from taskbridge.multinode import (
-    AllocationResources, MultiNodeSlurmRuntime, NodeCapacity,
-    NodeAwareScheduler, NodeResourceManager, PlacementRequest, task_request,
-)
-from taskbridge.slurm import Resources
+from taskbridge.model import TaskSpec
+from taskbridge.state import DependencyManager
+from taskbridge.legacy.schedulers import NodeAwareScheduler
+from taskbridge.model import NodeCapacity, PlacementRequest
+from taskbridge.runtime import AllocationResources, MultiNodeSlurmRuntime
+from taskbridge.scheduling import NodeResourceManager, task_request
+from taskbridge.model import Resources
 
 
 class MultiNodeLedgerTests(unittest.TestCase):
@@ -138,7 +139,7 @@ class MultiNodeLedgerTests(unittest.TestCase):
         self.assertEqual(placement.nodes, ('a', 'b'))
 
     def test_task_spec_can_request_automatic_node_count(self):
-        from taskbridge.multinode import task_request
+        from taskbridge.scheduling import task_request
         task = TaskSpec('auto', 'scope', 'true', '.', 'out', 'err', {},
                         distributed=True, auto_nodes=True,
                         total_cpus=16, total_memory_mib=16384, total_dcus=2,
@@ -148,7 +149,7 @@ class MultiNodeLedgerTests(unittest.TestCase):
         self.assertTrue(request.distributed)
 
     def test_dpgen_rank_relayout_switch_controls_nonuniform_placement(self):
-        from taskbridge.dpgen import set_rank_relayout
+        from taskbridge.adapters.dpgen import set_rank_relayout
         task = TaskSpec(
             'dpgen-md', 'scope', 'lmp', '.', 'out', 'err',
             {'execution': {'status': 'resolved', 'placement_policy': 'remap',
@@ -186,7 +187,7 @@ class MultiNodeLedgerTests(unittest.TestCase):
         task = TaskSpec('single-process', 'scope', 'true', '.', 'out', 'err', {},
                         total_cpus=32, total_memory_mib=81920, total_dcus=4)
         with self.assertRaisesRegex(ValueError, 'distributed=True'):
-            from taskbridge.multinode import task_request
+            from taskbridge.scheduling import task_request
             task_request(task, lambda _: Resources(1, 1, 0))
 
     def test_original_only_fallback_reserves_stage_cpus_as_one_step(self):
@@ -236,13 +237,13 @@ class MultiNodeLedgerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {'SLURM_JOB_ID': '77'}):
             runtime = MultiNodeSlurmRuntime(tmp, '77')
             task = TaskSpec('mpi', 'scope', 'echo mpi', tmp, 'out', 'err', {})
-            placement = __import__('taskbridge.multinode', fromlist=['Placement']).Placement(
+            placement = __import__('taskbridge.model', fromlist=['Placement']).Placement(
                 'mpi', ('n01', 'n02'), PlacementRequest(2, Resources(4, 8192, 0),
                                                          ranks_per_node=2,
                                                          cpus_per_rank=2,
                                                          launcher='mpi'),
                 {'n01': Resources(4, 8192, 0), 'n02': Resources(4, 8192, 0)})
-            with patch('taskbridge.multinode.subprocess.Popen', return_value=Proc()) as popen:
+            with patch('taskbridge.runtime.multinode.subprocess.Popen', return_value=Proc()) as popen:
                 handle = runtime.launch(task, 1, placement)
             command = popen.call_args.args[0]
             self.assertIn('--nodes=2', command)
@@ -273,7 +274,7 @@ class MultiNodeLedgerTests(unittest.TestCase):
                  'forward_files': [], 'backward_files': []},
                 nodes=2, ranks_per_node=2, cpus_per_rank=2,
                 launcher='srun', distributed=True)
-            from taskbridge.multinode import Placement
+            from taskbridge.model import Placement
             placement = Placement('parsed', ('n01', 'n02'),
                                   PlacementRequest(2, Resources(4, 8192, 0),
                                                    ranks_per_node=2,
@@ -281,7 +282,7 @@ class MultiNodeLedgerTests(unittest.TestCase):
                                                    launcher='mpi'),
                                   {'n01': Resources(4, 8192, 0),
                                    'n02': Resources(4, 8192, 0)})
-            with patch('taskbridge.multinode.subprocess.Popen', return_value=Proc()) as popen:
+            with patch('taskbridge.runtime.multinode.subprocess.Popen', return_value=Proc()) as popen:
                 handle = runtime.launch(task, 1, placement)
             command = popen.call_args.args[0]
             self.assertEqual(command[-2], 'bash')
@@ -310,14 +311,14 @@ class MultiNodeLedgerTests(unittest.TestCase):
                              'execution': execution},
                             nodes=1, ranks_per_node=2, cpus_per_rank=2,
                             launcher='srun', distributed=True, total_ranks=2)
-            from taskbridge.multinode import Placement
+            from taskbridge.model import Placement
             placement = Placement('restart', ('n01',),
                                   PlacementRequest(1, Resources(4, 8192, 0),
                                                    ranks_per_node=2, cpus_per_rank=2,
                                                    launcher='mpi'),
                                   {'n01': Resources(4, 8192, 0)})
             runtime = MultiNodeSlurmRuntime(tmp, '771')
-            with patch('taskbridge.multinode.subprocess.Popen', return_value=Proc()) as popen:
+            with patch('taskbridge.runtime.multinode.subprocess.Popen', return_value=Proc()) as popen:
                 handle = runtime.launch(task, 1, placement)
             command = popen.call_args.args[0]
             payload_script = Path(command[-1]).read_text()
@@ -336,14 +337,14 @@ class MultiNodeLedgerTests(unittest.TestCase):
             payload = "if [ -f marker ]; then echo old; else echo new > marker; fi && echo done"
             task = TaskSpec('composite', 'scope', payload, str(native), 'out', 'err',
                             {'work_base': str(native), 'forward_files': [], 'backward_files': []})
-            from taskbridge.multinode import Placement
+            from taskbridge.model import Placement
             placement = Placement('composite', ('n01',),
                                   PlacementRequest(1, Resources(2, 8192, 0),
                                                    ranks_per_node=1, cpus_per_rank=2,
                                                    launcher='shell'),
                                   {'n01': Resources(2, 8192, 0)})
             runtime = MultiNodeSlurmRuntime(tmp, '772')
-            with patch('taskbridge.multinode.subprocess.Popen', return_value=Proc()) as popen:
+            with patch('taskbridge.runtime.multinode.subprocess.Popen', return_value=Proc()) as popen:
                 handle = runtime.launch(task, 1, placement)
             script = Path(popen.call_args.args[0][-1]).read_text()
             self.assertIn(payload, script)
@@ -367,14 +368,14 @@ class MultiNodeLedgerTests(unittest.TestCase):
                             {'work_base': str(native), 'forward_common_files': [],
                              'forward_files': ['input.dat'],
                              'backward_files': ['result.dat']})
-            from taskbridge.multinode import Placement
+            from taskbridge.model import Placement
             placement = Placement('mpi-contract', ('n01', 'n02'),
                                   PlacementRequest(2, Resources(1, 1024, 0),
                                                    ranks_per_node=1, launcher='mpi'),
                                   {'n01': Resources(1, 1024, 0),
                                    'n02': Resources(1, 1024, 0)})
             runtime = MultiNodeSlurmRuntime(tmp, '78')
-            with patch('taskbridge.multinode.subprocess.Popen', return_value=Proc()) as popen:
+            with patch('taskbridge.runtime.multinode.subprocess.Popen', return_value=Proc()) as popen:
                 handle = runtime.launch(task, 1, placement)
             self.assertEqual((handle['work'] / 'input.dat').read_text(), 'input')
             (handle['work'] / 'result.dat').write_text('output')
@@ -392,7 +393,7 @@ class MultiNodeLedgerTests(unittest.TestCase):
                             nodes=2, ranks_per_node=1, cpus_per_rank=2,
                             launcher='mpi', distributed=True,
                             total_cpus=10, total_memory_mib=81920, total_dcus=4)
-            from taskbridge.multinode import Placement
+            from taskbridge.model import Placement
             placement = Placement('hetero', ('n01', 'n02'),
                                   PlacementRequest(2, Resources(0, 0, 0),
                                                    ranks_per_node=1, cpus_per_rank=2,
@@ -402,7 +403,7 @@ class MultiNodeLedgerTests(unittest.TestCase):
                                   {'n01': Resources(6, 61440, 1),
                                    'n02': Resources(4, 20480, 3)})
             runtime = MultiNodeSlurmRuntime(tmp, '79')
-            with patch('taskbridge.multinode.subprocess.Popen', return_value=Proc()) as popen:
+            with patch('taskbridge.runtime.multinode.subprocess.Popen', return_value=Proc()) as popen:
                 handle = runtime.launch(task, 1, placement)
             command = popen.call_args.args[0]
             self.assertIn(':', command)

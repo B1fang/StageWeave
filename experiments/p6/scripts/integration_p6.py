@@ -18,15 +18,11 @@ from dataclasses import asdict, replace
 from pathlib import Path
 import numpy as np
 import dpdata
-from taskbridge.core import DependencyManager, TaskSpec
-from taskbridge.dynamic import DynamicGraph, EventDrivenScheduler
-from taskbridge.engine import Scheduler
-from taskbridge.ledger import NodeLedger
-from taskbridge.multinode import AllocationResources, MultiNodeSlurmRuntime
-from taskbridge.policy import make_policy
-from taskbridge.resources import Resources
-from taskbridge.rulebased import EMAPredictor
-from taskbridge.dpgen import set_rank_relayout
+from taskbridge.adapters.dpgen import set_rank_relayout
+from taskbridge.model import Resources, TaskSpec
+from taskbridge.runtime import AllocationResources, MultiNodeSlurmRuntime
+from taskbridge.scheduling import EMAPredictor, EventDrivenScheduler, NodeLedger, Scheduler, make_policy
+from taskbridge.state import DependencyManager, DynamicGraph
 
 ROOT = Path(os.environ['P6_ROOT']); RUN = Path(os.environ['P6_RUN'])
 P0 = Path('/public/home/scnethpc26111/stageweave-p0-20261116/gpu_closure_1145823/case')

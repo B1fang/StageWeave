@@ -19,7 +19,8 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 from typing import Any
 
-from .resources import Resources
+from ..model.resources import Resources
+from .placement import NodeResourceManager, task_request
 
 
 @dataclass(frozen=True)
@@ -98,17 +99,15 @@ class NodeLedger:
     """Per-node ledger with atomic gang placement (wraps NodeResourceManager)."""
 
     def __init__(self, manager, request):
-        from .multinode import NodeResourceManager, task_request
         self.nodes = manager if isinstance(manager, NodeResourceManager) else NodeResourceManager(manager)
         self._fallback = request
-        self._task_request = task_request
         total = Resources(0, 0, 0)
         for cap in self.nodes.nodes.values():
             total = _add(total, cap)
         self.capacity = total
 
     def request(self, task):
-        request = self._task_request(task, self._fallback)
+        request = task_request(task, self._fallback)
         if request.nodes > len(self.nodes.nodes):
             raise ValueError(f'task requires {request.nodes} nodes but allocation has {len(self.nodes.nodes)}')
         return request

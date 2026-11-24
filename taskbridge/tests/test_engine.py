@@ -5,21 +5,21 @@ The workflow here is deliberately *not* DP-GEN: a generic three-stage DAG
 hints only in ``TaskSpec.attrs``.  Every registered policy must complete it
 over both ledgers with the same engine.
 """
-import ast
 import json
 import tempfile
 import unittest
 from pathlib import Path
 
-from taskbridge.core import DependencyManager, TaskSpec
-from taskbridge.dynamic import DynamicGraph
-from taskbridge.engine import Scheduler
-from taskbridge.ledger import NodeLedger, PoolLedger
-from taskbridge.multinode import NodeCapacity
-from taskbridge.policy import (DAGPriorityPolicy, Plan, Policy, available_policies,
-                               make_policy, register_policy)
-from taskbridge.resources import Resources
-from taskbridge.strategy import ETAPredictor
+from taskbridge.model import TaskSpec
+from taskbridge.state import DependencyManager
+from taskbridge.state import DynamicGraph
+from taskbridge.scheduling import Scheduler
+from taskbridge.scheduling import NodeLedger, PoolLedger
+from taskbridge.model import NodeCapacity
+from taskbridge.scheduling import (DAGPriorityPolicy, Plan, Policy, available_policies,
+                                   make_policy, register_policy)
+from taskbridge.model import Resources
+from taskbridge.scheduling import ETAPredictor
 
 
 class FakeRuntime:
@@ -156,7 +156,7 @@ class EngineTests(unittest.TestCase):
                 super().__init__(None)
 
             def plan(self, ready, ctx):
-                from taskbridge.policy import Choice
+                from taskbridge.scheduling import Choice
                 return Plan([Choice(t) for t in reversed(ready)])
 
         m = DependencyManager(self.root / 'm.db')
@@ -218,33 +218,6 @@ class EngineTests(unittest.TestCase):
         m.submit_task(plain)  # idempotent replay
         with self.assertRaises(ValueError):
             m.submit_task(TaskSpec('t', 'x', 'true', '/tmp', 'o', 'e', {}, attrs={'kind': 'md'}))
-
-
-class DecouplingTests(unittest.TestCase):
-    GENERIC = ['core.py', 'engine.py', 'policy.py', 'ledger.py', 'resources.py', 'strategy.py',
-               'staging.py', 'dynamic.py', 'slurm.py', 'multinode.py']
-
-    def test_generic_modules_do_not_import_dpgen_code(self):
-        root = Path(__file__).resolve().parents[1]
-        for name in self.GENERIC:
-            tree = ast.parse((root / name).read_text())
-            for node in ast.walk(tree):
-                mods = []
-                if isinstance(node, ast.ImportFrom):
-                    mods = [node.module or '']
-                elif isinstance(node, ast.Import):
-                    mods = [a.name for a in node.names]
-                for mod in mods:
-                    with self.subTest(module=name, imports=mod):
-                        self.assertNotIn('dpgen', mod)
-
-    def test_generic_scheduling_modules_do_not_parse_task_ids(self):
-        root = Path(__file__).resolve().parents[1]
-        for name in ['engine.py', 'policy.py', 'ledger.py', 'strategy.py']:
-            text = (root / name).read_text()
-            for needle in ("'.md.'", "'.fp.'", 'input.lammps', 'md.task', 'e3_'):
-                with self.subTest(module=name, needle=needle):
-                    self.assertNotIn(needle, text)
 
 
 if __name__ == '__main__':

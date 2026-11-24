@@ -4,8 +4,10 @@ import tempfile
 import unittest
 from unittest.mock import patch
 from pathlib import Path
-from taskbridge.core import DependencyManager, TaskSpec, LocalRuntime
-from taskbridge.dpgen import OrderedSystemRelease, capture_tasks, check_version
+from taskbridge.model import TaskSpec
+from taskbridge.runtime import LocalRuntime
+from taskbridge.state import DependencyManager
+from taskbridge.adapters.dpgen import OrderedSystemRelease, capture_tasks, check_version
 
 
 class ManagerTests(unittest.TestCase):
@@ -65,10 +67,10 @@ class ManagerTests(unittest.TestCase):
 class NativeCaptureTests(unittest.TestCase):
     def test_dpgen_md_command_exposes_task_level_relayout_switch(self):
         import types
-        import taskbridge.dpgen as bridge
-        from taskbridge.dpgen import set_rank_relayout
-        from taskbridge.multinode import task_request
-        from taskbridge.slurm import Resources
+        import taskbridge.adapters.dpgen.capture as bridge
+        from taskbridge.adapters.dpgen import set_rank_relayout
+        from taskbridge.scheduling import task_request
+        from taskbridge.model import Resources
 
         launcher = 'srun -N2 -n4 -c2 --mpi=pmix lmp -in input.lammps'
         body = ('{ if [ ! -f dpgen.restart.10000 ]; then ' + launcher +
@@ -116,7 +118,7 @@ class NativeCaptureTests(unittest.TestCase):
 
     def test_native_train_capture_registers_model_scope(self):
         import types
-        import taskbridge.dpgen as bridge
+        import taskbridge.adapters.dpgen.capture as bridge
 
         class NativeTask:
             def __init__(self, name):
@@ -158,9 +160,9 @@ class NativeCaptureTests(unittest.TestCase):
     def test_native_md_and_fp_are_individual_specs_without_execution(self):
         import dpgen.generator.run as d
         import dpdispatcher.submission as submission
-        from taskbridge.dpgen import set_rank_relayout
-        from taskbridge.multinode import task_request
-        from taskbridge.slurm import Resources
+        from taskbridge.adapters.dpgen import set_rank_relayout
+        from taskbridge.scheduling import task_request
+        from taskbridge.model import Resources
         check_version(d,submission)
         root=Path(__file__).resolve().parents[2]
         config=json.loads((root/'experiments/p2/results/run_1146607/results/005/native_barrier/config.json').read_text())

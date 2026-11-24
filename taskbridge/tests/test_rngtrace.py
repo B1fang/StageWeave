@@ -4,7 +4,7 @@ import types
 import unittest
 from pathlib import Path
 
-from taskbridge.rngtrace import trace_submissions
+from taskbridge.adapters.dpgen.rngtrace import trace_submissions
 
 
 class RNGTraceTests(unittest.TestCase):

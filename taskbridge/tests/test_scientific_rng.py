@@ -2,10 +2,10 @@ import random
 import types
 import unittest
 
-from taskbridge.dpgen_rng import (bind_dpgen_numpy_rng,
+from taskbridge.adapters.dpgen.rng import (bind_dpgen_numpy_rng,
                                   bind_dpgen_scientific_rng,
                                   bind_scientific_rng)
-from taskbridge.scientific_rng import ScientificRNGProvider
+from taskbridge.adapters.scientific_rng import ScientificRNGProvider
 
 try:
     import numpy as np

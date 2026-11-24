@@ -22,22 +22,26 @@ StageWeave/
 └── provisioning/    本地依赖与镜像（不入库，见 .gitignore）
 ```
 
-## 核心模块
+## 核心代码分层
 
-| 文件 | 职责 |
-|---|---|
-| `taskbridge/core.py` | `TaskSpec`（含应用属性 `attrs`）、`DependencyManager`、Scope、持久事件 |
-| `taskbridge/engine.py` | 唯一的调度引擎：收集 → 完成 → 规划 → 预留 → 启动 → 日志；失败重试与回滚 |
-| `taskbridge/policy.py` | 可插拔策略与注册表：`fifo`、`lpt`、`dag_priority`、`joint` |
-| `taskbridge/ledger.py` | 可插拔资源账本：`PoolLedger`（单节点）、`NodeLedger`（多节点 gang 放置） |
-| `taskbridge/strategy.py` | 与应用无关的 ETA 预测（特征来自 `attrs`） |
-| `taskbridge/staging.py` | 可插拔文件搬运；`DispatcherStaging` 实现 DPDispatcher 契约 |
-| `taskbridge/slurm.py`、`multinode.py` | 单节点 / 多节点 Slurm Job-Step Runtime，节点资源求解 |
-| `taskbridge/dynamic.py` | `DynamicGraph`、Future Scope、`EventDrivenScheduler` |
-| `taskbridge/execution.py`、`payload.py` | Launcher 拓扑解析，payload 原样执行 |
-| `taskbridge/dpgen.py`、`dpgen_policy.py`、`dpgen_rng.py` | DP-GEN Adapter 边界：Task 捕获、`attrs` 填充、旧版 Joint 规则、科学 RNG |
+```text
+taskbridge/
+├── model/        纯数据：TaskSpec（含应用属性 attrs）、Resources、NodeCapacity / PlacementRequest / Placement
+├── state/        持久状态：DependencyManager（Task/Scope/事件，SQLite）、DynamicGraph（Future Scope）
+├── runtime/      执行：SlurmRuntime、MultiNodeSlurmRuntime、AllocationResources（分配发现）、
+│                 staging（文件契约）、launch（launcher 拓扑解析）、payload、LocalRuntime
+├── scheduling/   决策：engine（唯一调度引擎）、policy（策略与注册表）、ledger（资源账本）、
+│                 placement（节点放置求解）、eta（ETA 预测）、events（事件驱动循环）
+├── adapters/     应用：scientific_rng（通用）；dpgen/ 的 capture、scheduling（attrs、旧版 Joint 规则）、rng、rngtrace
+├── legacy/       旧调度器类名（FIFOScheduler 等）与旧模块路径别名（taskbridge.slurm 等）
+└── tests/
+```
 
-`FIFOScheduler`、`LPTScheduler`、`JointScheduler`、`DAGAwareScheduler`、`NodeAwareScheduler` 仍可导入，它们是“引擎 + 账本 + 策略”的兼容组合，旧阶段脚本无需修改。
+依赖方向：`model` ← `state` / `runtime` / `scheduling` ← `adapters` ← `legacy`。`state`、`runtime`、`scheduling` 三者互不导入；只有 `adapters` 可以出现应用知识。`tests/test_layering.py` 会自动检查这些规则。
+
+内置策略：`fifo`、`lpt`、`dag_priority`、`joint`（DAG 优先级 + 资源打包），通过 `scheduling.make_policy(name)` 选择，用 `register_policy` 扩展。任意策略都可以和 `PoolLedger`（单节点）或 `NodeLedger`（多节点 gang 放置、非均匀拆分）组合。
+
+旧的平铺路径（`taskbridge.core`、`taskbridge.slurm`、`taskbridge.multinode`、`taskbridge.rulebased` 等）仍然可以导入，由 `legacy/` 转发到新位置，已归档的实验脚本无需修改；新代码请使用分层路径。
 
 ## 本地验证
 

@@ -1,20 +1,13 @@
-"""Single-node Slurm runtime and compatibility scheduler names.
-
-Scheduling logic lives in :mod:`taskbridge.engine`; ``FIFOScheduler`` and
-``LPTScheduler`` are the engine with a PoolLedger and a fixed policy.
-"""
+"""Single-node Slurm Job-Step runtime."""
 from dataclasses import asdict
 import json
 import os
 from pathlib import Path
 import subprocess
 import time
-from .execution import select_payload
-from .resources import Resources
-from .staging import DispatcherStaging, contract_copy, copy_item  # re-exported
-from .engine import Scheduler
-from .ledger import PoolLedger
-from .policy import FIFOPolicy, LPTPolicy
+
+from .launch import select_payload
+from .staging import DispatcherStaging
 
 
 class SlurmRuntime:
@@ -125,20 +118,3 @@ class SlurmRuntime:
         manifest.update(ended=time.time(),exit_code=code,outputs_validated=valid)
         (handle['directory']/'transfer.json').write_text(json.dumps(manifest,indent=2))
         return code,valid
-
-
-
-class FIFOScheduler(Scheduler):
-    """Compatibility name: engine + PoolLedger + FIFOPolicy."""
-    def __init__(self, manager, runtime, capacity, request, validate, journal, predictor=None, **kw):
-        super().__init__(manager, runtime, PoolLedger(capacity, request),
-                         FIFOPolicy(predictor=predictor), validate, journal, **kw)
-        self.request = request
-
-
-class LPTScheduler(Scheduler):
-    """Compatibility name: engine + PoolLedger + LPTPolicy."""
-    def __init__(self, manager, runtime, capacity, request, validate, journal, *, predictor, **kw):
-        super().__init__(manager, runtime, PoolLedger(capacity, request),
-                         LPTPolicy(predictor=predictor), validate, journal, **kw)
-        self.request = request

@@ -6,7 +6,7 @@
 
 ## 职责契约
 
-调度已统一为 `engine.Scheduler`（引擎）+ `policy`（策略）+ `ledger`（资源账本）；下表中的 FIFO/LPT/Joint 等调度器名是这些组件的兼容组合，结构见 [ARCHITECTURE](../docs/ARCHITECTURE.md)。
+代码按 `model/`、`state/`、`runtime/`、`scheduling/`、`adapters/`、`legacy/` 分层，调度统一为 `scheduling.engine.Scheduler` + `scheduling.policy` + `scheduling.ledger`；下表中的模块名是历史名称（现由 `legacy/` 转发），FIFO/LPT/Joint 等调度器名是组件的兼容组合。分层与依赖方向见 [仓库 README](../README.md#核心代码分层) 和 [ARCHITECTURE](../docs/ARCHITECTURE.md)。
 
 | 模块 | 已实现 | 不属于它 / 当前未实现 |
 |---|---|---|
@@ -59,7 +59,7 @@ PYTHONPATH=provisioning/site:. python3 -m unittest discover -s taskbridge/tests 
 
 测试使用真实固定版本DP-GEN/DPDispatcher构造提交，临时建立20个MD目录和2个FP目录，拦截执行；不包含物理求解输入，不运行LAMMPS/ABACUS，不申请Slurm资源。检查Task数/独立ID/system scope、原生restart分支和文件契约。其余测试覆盖多成员seal、校验失败/重试/过期事件、数据库重开重放、依赖门禁、逆序system完成和FP并行可调度，以及一个真实本地shell命令及输出校验。
 
-当前 67 项本地测试通过（含 `test_engine.py`：全部策略 × 两种账本跑通非 DP-GEN 工作流、DAG 优先级、重试与回滚、解耦守护）。原生run_md_model_devi有cur_job.json未显式关闭的ResourceWarning，不影响断言；本原型未修改该运行包。
+当前 70 项本地测试通过（含 `test_engine.py`：全部策略 × 两种账本跑通非 DP-GEN 工作流、DAG 优先级、重试与回滚；`test_layering.py`：分层依赖、应用解耦、旧路径别名）。原生run_md_model_devi有cur_job.json未显式关闭的ResourceWarning，不影响断言；本原型未修改该运行包。
 
 ## P3-A接入与边界
 
