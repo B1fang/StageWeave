@@ -238,34 +238,34 @@ class NodeResourceManager:
                 'free': {n: asdict(c) for n, c in sorted(self.free().items())},
                 'running_tasks': {k: v.as_dict() for k, v in sorted(self.running.items())}}
 
+RELAYOUT_MODES = {'unspecified', 'fixed', 'free'}
+
+
 def task_request(task, fallback) -> PlacementRequest:
-    """Convert explicit TaskSpec placement fields or a fallback callback."""
-    execution = (task.contract or {}).get('execution', {})
-    # Old non-DP-GEN callers have no execution contract.  Preserve their
-    # historical fallback semantics; only captured Tasks with explicit adapter
-    # provenance receive the conservative original-only treatment.
-    policy = execution.get('placement_policy') if execution else None
-    if policy is None and execution:
-        policy = getattr(task, 'placement_policy', 'original_only')
-    if policy == 'reject':
-        raise ValueError('Task command/resource contract rejected automatic admission: ' +
-                         str(execution.get('reason', 'incompatible execution topology')))
-    relayout_controlled = 'rank_relayout_supported' in execution
-    relayout_enabled = bool(execution.get('rank_relayout_enabled', False))
+    """Convert a TaskSpec's explicit placement fields (or the ``fallback``
+    request callback for Tasks without explicit topology) into a request.
+
+    Reads TaskSpec fields only; ``task.contract`` stays opaque here.
+    """
+    if task.placement_policy == 'reject':
+        raise ValueError('Task rejected automatic admission: ' +
+                         (task.placement_reason or 'incompatible execution topology'))
+    if task.relayout not in RELAYOUT_MODES:
+        raise ValueError(f'unknown relayout mode {task.relayout!r}')
     has_total = bool(task.total_cpus or task.total_memory_mib or task.total_dcus)
     if has_total and not task.distributed:
         raise ValueError('total resource requests require distributed=True')
-    if (task.distributed or task.total_cpus or task.total_memory_mib or task.total_dcus or
-            task.nodes != 1 or task.memory_per_node_mib or task.dcus_per_node or
-            task.cpus_per_rank != 1 or task.ranks_per_node != 1 or task.launcher != 'shell'):
+    if (task.distributed or has_total or task.nodes != 1 or task.memory_per_node_mib or
+            task.dcus_per_node or task.cpus_per_rank != 1 or task.ranks_per_node != 1 or
+            task.launcher != 'shell'):
         per_node = Resources(task.ranks_per_node * task.cpus_per_rank,
                              task.memory_per_node_mib, task.dcus_per_node)
         total = None
-        if task.distributed and (not relayout_controlled or relayout_enabled):
+        if task.distributed and task.relayout != 'fixed':
             total = Resources(task.total_cpus or per_node.cpus * task.nodes,
                               task.total_memory_mib or per_node.memory_mib * task.nodes,
                               task.total_dcus or per_node.dcus * task.nodes)
-        minimum = Resources(0, 0, 0) if (relayout_controlled and relayout_enabled) else per_node
+        minimum = Resources(0, 0, 0) if task.relayout == 'free' else per_node
         nodes = 0 if task.auto_nodes else task.nodes
         runtime_launcher = ('mpi' if task.launcher in {'srun', 'mpirun', 'mpiexec', 'mpiexec.hydra'}
                             and (task.distributed or task.total_ranks > 1) else 'shell')
@@ -277,11 +277,10 @@ def task_request(task, fallback) -> PlacementRequest:
         return value
     if not isinstance(value, Resources):
         raise TypeError('request callback must return Resources or PlacementRequest')
-    # For an opaque/original-only payload, reserve the complete stage budget as
-    # one conservative single-node step.  This is not a claim about MPI ranks;
-    # it prevents the old 8-CPU reservation -> ``srun -c1`` mismatch while
-    # keeping the scheduler from remapping the command across nodes.
-    if policy == 'original_only':
+    # Opaque payload: reserve the whole request as one conservative
+    # single-node step whose CPUs all belong to one task (``srun -c N``), so
+    # the reservation and the Step agree.  Never remapped across nodes.
+    if task.placement_policy == 'original_only':
         return PlacementRequest(1, value, ranks_per_node=1,
                                 cpus_per_rank=max(1, value.cpus),
                                 launcher='shell')

@@ -32,12 +32,13 @@ taskbridge/
 │                 staging（文件契约）、launch（launcher 拓扑解析）、payload、LocalRuntime
 ├── scheduling/   决策：engine（唯一调度引擎）、policy（策略与注册表）、ledger（资源账本）、
 │                 placement（节点放置求解）、eta（ETA 预测）、events（事件驱动循环）
-├── adapters/     应用：scientific_rng（通用）；dpgen/ 的 capture、scheduling（attrs、旧版 Joint 规则）、rng、rngtrace
+├── adapters/     应用：scientific_rng（通用）；dpdispatcher/（资源字典翻译、文件契约 staging）；
+│                 dpgen/（capture、restart 模板 launch、attrs 与旧版 Joint 规则、rng、rngtrace）
 ├── legacy/       旧调度器类名（FIFOScheduler 等）与旧模块路径别名（taskbridge.slurm 等）
 └── tests/
 ```
 
-依赖方向：`model` ← `state` / `runtime` / `scheduling` ← `adapters` ← `legacy`。`state`、`runtime`、`scheduling` 三者互不导入；只有 `adapters` 可以出现应用知识。`tests/test_layering.py` 会自动检查这些规则。
+依赖方向：`model` ← `state` / `runtime` / `scheduling` ← `adapters` ← `legacy`。`state`、`runtime`、`scheduling` 三者互不导入；应用知识（包括 DPDispatcher 的资源和文件契约）只出现在 `adapters/`，经 `TaskSpec.attrs` 和显式拓扑字段进入调度器。`tests/test_layering.py` 检查依赖方向和应用词汇；调度器可以重排任务的前提是 Adapter 保证科学结果与顺序无关，见 [ARCHITECTURE](docs/ARCHITECTURE.md#顺序无关约定)。
 
 内置策略：`fifo`、`lpt`、`dag_priority`、`joint`（DAG 优先级 + 资源打包），通过 `scheduling.make_policy(name)` 选择，用 `register_policy` 扩展。任意策略都可以和 `PoolLedger`（单节点）或 `NodeLedger`（多节点 gang 放置、非均匀拆分）组合。
 

@@ -5,7 +5,7 @@ from taskbridge.model import TaskSpec
 from taskbridge.adapters.dpgen import JointPriority
 from taskbridge.scheduling import EMAPredictor, ResourcePacking
 from taskbridge.model import Resources
-from taskbridge.adapters.dpgen import dpgen_features
+from taskbridge.adapters.dpgen import dpgen_features, dpgen_history_features
 
 def t(i,kind='md'):
  return TaskSpec(f'iter0.{kind}.task.{i:03d}.000000',f's{i}','true','/tmp','o','e',{'resources':{'cpus':4,'dcus':1 if kind=='md' else 0}})
@@ -13,11 +13,11 @@ class RuleTests(unittest.TestCase):
  def test_ema_only_completed_updates(self):
   with tempfile.TemporaryDirectory() as d:
    p=Path(d)/'h.json';p.write_text('[{"kind":"md","cpus":4,"dcus":1,"atoms":32,"steps":1200,"compute_s":12}]')
-   e=EMAPredictor(p,Path(d)/'e.jsonl',features=dpgen_features);x=t(0);before=e.predict(x).seconds;e.observe(x,24,e.predict(x));after=e.predict(x).seconds
+   e=EMAPredictor(p,Path(d)/'e.jsonl',features=dpgen_features,history=dpgen_history_features);x=t(0);before=e.predict(x).seconds;e.observe(x,24,e.predict(x));after=e.predict(x).seconds
    self.assertGreater(after,before);self.assertEqual(len((Path(d)/'e.jsonl').read_text().splitlines()),1)
  def test_joint_priority_barrier_and_packing(self):
   with tempfile.TemporaryDirectory() as d:
-   h=Path(d)/'h.json';h.write_text('[]');e=EMAPredictor(h,features=dpgen_features)
+   h=Path(d)/'h.json';h.write_text('[]');e=EMAPredictor(h,features=dpgen_features,history=dpgen_history_features)
    md=t(0);fp=t(1,'fp');rank=JointPriority(e).rank([md,fp],[{'id':md.id,'state':'pending'},{'id':fp.id,'state':'pending'}]);self.assertEqual(rank[0]['task'].id,fp.id)
    pack=ResourcePacking(lambda x:Resources(4,8,1 if '.md.' in x.id else 0));chosen=pack.select(rank,Resources(8,16,1));self.assertEqual(len(chosen),2)
 

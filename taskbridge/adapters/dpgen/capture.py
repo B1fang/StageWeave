@@ -7,7 +7,7 @@ import inspect
 from dataclasses import replace
 from pathlib import Path
 from ...model.task import TaskSpec
-from ...runtime.launch import normalize_task_fields
+from .launch import normalize_task_fields
 from .scheduling import dpgen_task_attrs
 
 RUN_SHA = 'a4c322638e977816a461741921f1e28b249cf7ef3a0efdeb8d9aaa7158b78fe7'
@@ -15,7 +15,10 @@ DISPATCHER_SHA = '05e7a2e4974ed17810e276fee407e48ceb4f5490f9be12da68506588e208b9
 
 
 def set_rank_relayout(task, enabled):
-    """Return a TaskSpec with its validated rank-relayout switch changed."""
+    """Return a TaskSpec whose MPI ranks may (``free``) or may not (``fixed``)
+    be re-laid out across nodes.  Only explicit, distributed launcher
+    topologies support it.  The contract keeps a provenance record; the
+    scheduler reads only ``TaskSpec.relayout``."""
     contract = copy.deepcopy(task.contract or {})
     execution = contract.get('execution', {})
     supported = bool(execution.get('rank_relayout_supported', False))
@@ -23,7 +26,7 @@ def set_rank_relayout(task, enabled):
         raise ValueError(f'task {task.id} does not support rank relayout')
     execution['rank_relayout_enabled'] = bool(enabled)
     contract['execution'] = execution
-    return replace(task, contract=contract)
+    return replace(task, contract=contract, relayout='free' if enabled else 'fixed')
 
 
 def check_version(run_module, submission_module):
@@ -34,10 +37,19 @@ def check_version(run_module, submission_module):
 
 @contextmanager
 def capture_tasks(run_module, iteration, stage):
-    """Keep native Task construction; replace execution only. Never calls generate_jobs.
+    """Keep native Task construction; replace execution only.
 
-    Must run in a dedicated adapter worker. No scientific state or RNG replay is
-    implied by capturing tasks; E3 compatibility planning remains a separate step.
+    ``run_submission`` of the captured submission calls DPDispatcher's native
+    ``generate_jobs()`` (which executes ``random.seed(42)`` and a shuffle on
+    the process-global ``random``) so the global RNG side effect of a native
+    submission is reproduced, but nothing is launched.  Scientific decisions do
+    not use the global stream: they are bound to adapter-owned streams by
+    ``adapters.dpgen.rng``.  Exact equality of the *global* ``random`` index
+    with a native run is NOT guaranteed (per-System capture calls
+    ``generate_jobs`` once per System instead of once per stage; see
+    experiments/p5/docs/p5f_final_boundary_audit.md).
+
+    Must run in a dedicated adapter worker; not thread-safe.
     """
     if stage not in {"train", "md", "fp"}:
         raise ValueError("supported capture stages are Train/MD/FP")
@@ -127,6 +139,7 @@ def capture_tasks(run_module, iteration, stage):
                           }},
                 attrs=dpgen_task_attrs(stage, base/task.task_work_path, task_resources,
                                        None if stage == 'train' else system),
+                relayout='fixed',
                 **normalized)
             specs.append(spec)
         class CapturedSubmission:

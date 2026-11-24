@@ -1,7 +1,7 @@
 """Small helpers for executing an already captured shell payload.
 
 The payload is deliberately written byte-for-byte to a script.  This is not a
-shell parser: it gives the shell the same complete command that DP-GEN
+shell parser: it gives the shell the same complete command that the application
 produced, while keeping the Runtime from concatenating redirections onto the
 command and changing its ``;``/``&&``/``if`` semantics.
 """

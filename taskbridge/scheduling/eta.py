@@ -5,9 +5,10 @@ The predictor is application-agnostic: it sees a Task only through a
 is a per-(kind, dcus, cpus) throughput ``seconds / work``.
 
 The default feature function reads ``TaskSpec.attrs`` (filled by the
-application Adapter).  Application-specific inference, such as the legacy
-DP-GEN Task-ID/LAMMPS parsing, lives in the Adapter module
-(:func:`taskbridge.dpgen_policy.dpgen_features`) and is passed explicitly.
+application adapter) and the default history reader reads generic rows
+``{kind, cpus, dcus, work, seconds}``.  Application-specific inference (for
+example ``taskbridge.adapters.dpgen.dpgen_features`` and
+``dpgen_history_features``) is passed in explicitly.
 
 The predictor consumes only closed historical records at construction time;
 online updates are applied after a completion and never justify the same
@@ -34,23 +35,18 @@ def attrs_features(task):
 
 
 def history_features(row):
-    """Feature/duration from one closed history row (generic or legacy keys)."""
-    kind = row.get('kind', 'unknown')
-    work = row.get('work')
-    if work is None:
-        atoms = float(row.get('atoms', 32 if kind == 'md' else 1))
-        steps = float(row.get('steps', 1200 if kind == 'md' else 1))
-        work = atoms * steps
+    """Feature/duration from one closed generic history row."""
     seconds = float(row.get('seconds', row.get('compute_s', row.get('wall_s', 1))))
-    return {'kind': kind, 'cpus': int(row.get('cpus', 0)), 'dcus': int(row.get('dcus', 0)),
-            'work': float(work)}, seconds
+    return {'kind': str(row.get('kind', 'unknown')), 'cpus': int(row.get('cpus', 0)),
+            'dcus': int(row.get('dcus', 0)), 'work': float(row.get('work', 1.0))}, seconds
 
 
 class ETAPredictor:
-    def __init__(self, history_path, output_path=None, features=None):
+    def __init__(self, history_path, output_path=None, features=None, history=None):
         self.history_path = Path(history_path) if history_path else None
         self.output_path = Path(output_path) if output_path else None
         self.features = features or attrs_features
+        self.history = history or history_features
         self.models = {}
         self.observations = []
         self._load_closed_history()
@@ -63,7 +59,7 @@ class ETAPredictor:
         if not self.history_path or not self.history_path.exists():
             return
         for row in json.loads(self.history_path.read_text()):
-            f, seconds = history_features(row)
+            f, seconds = self.history(row)
             self.models.setdefault(self.key(f), []).append(seconds / max(f['work'], 1.0))
 
     def _rate(self, key):
@@ -98,10 +94,11 @@ class ETAPredictor:
 class EMAPredictor(ETAPredictor):
     """ETA model whose online update uses completed Tasks only."""
 
-    def __init__(self, history_path, output_path=None, alpha=.35, online=True, features=None):
+    def __init__(self, history_path, output_path=None, alpha=.35, online=True, features=None,
+                 history=None):
         self.alpha = float(alpha)
         self.online = online
-        super().__init__(history_path, output_path, features=features)
+        super().__init__(history_path, output_path, features=features, history=history)
         self.ema = {k: sum(v) / len(v) for k, v in self.models.items()}
 
     def predict(self, task):

@@ -11,6 +11,7 @@ from taskbridge.model import TaskSpec
 from taskbridge.state import DependencyManager
 from taskbridge.legacy.schedulers import NodeAwareScheduler
 from taskbridge.model import NodeCapacity, PlacementRequest
+from taskbridge.adapters.dpdispatcher import DispatcherStaging
 from taskbridge.runtime import AllocationResources, MultiNodeSlurmRuntime
 from taskbridge.scheduling import NodeResourceManager, task_request
 from taskbridge.model import Resources
@@ -158,7 +159,7 @@ class MultiNodeLedgerTests(unittest.TestCase):
             nodes=2, ranks_per_node=2, cpus_per_rank=2,
             memory_per_node_mib=8192, dcus_per_node=1,
             launcher='srun', distributed=True, total_ranks=4,
-            total_cpus=8, total_memory_mib=16384, total_dcus=2)
+            total_cpus=8, total_memory_mib=16384, total_dcus=2, relayout='fixed')
         off = task_request(task, lambda _: Resources(4, 8192, 1))
         self.assertIsNone(off.total_resources)
         on_task = set_rank_relayout(task, True)
@@ -235,7 +236,7 @@ class MultiNodeLedgerTests(unittest.TestCase):
             def poll(self): return None
 
         with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {'SLURM_JOB_ID': '77'}):
-            runtime = MultiNodeSlurmRuntime(tmp, '77')
+            runtime = MultiNodeSlurmRuntime(tmp, '77', staging=DispatcherStaging())
             task = TaskSpec('mpi', 'scope', 'echo mpi', tmp, 'out', 'err', {})
             placement = __import__('taskbridge.model', fromlist=['Placement']).Placement(
                 'mpi', ('n01', 'n02'), PlacementRequest(2, Resources(4, 8192, 0),
@@ -264,7 +265,7 @@ class MultiNodeLedgerTests(unittest.TestCase):
             def poll(self): return None
 
         with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {'SLURM_JOB_ID': '770'}):
-            runtime = MultiNodeSlurmRuntime(tmp, '770')
+            runtime = MultiNodeSlurmRuntime(tmp, '770', staging=DispatcherStaging())
             task = TaskSpec(
                 'parsed', 'scope',
                 'srun -N2 -n4 -c2 lmp -in input.lammps',
@@ -300,11 +301,10 @@ class MultiNodeLedgerTests(unittest.TestCase):
             (native / 'dpgen.restart.10000').write_text('restart')
             execution = {
                 'status': 'resolved', 'launcher': 'srun',
-                'restart': {'file': 'dpgen.restart.10000',
-                            'true_payload': 'lmp -v restart 0',
-                            'false_payload': 'lmp -v restart 1',
-                            'true_value': '0', 'false_value': '1',
-                            'negated_file_test': True},
+                'conditional': {'marker': 'dpgen.restart.10000',
+                                'when_absent': 'lmp -v restart 0',
+                                'when_present': 'lmp -v restart 1',
+                                'absent_label': 'restart=0', 'present_label': 'restart=1'},
             }
             task = TaskSpec('restart', 'scope', 'opaque original command', str(native), 'out', 'err',
                             {'work_base': str(native), 'forward_files': [], 'backward_files:': [],
@@ -317,7 +317,7 @@ class MultiNodeLedgerTests(unittest.TestCase):
                                                    ranks_per_node=2, cpus_per_rank=2,
                                                    launcher='mpi'),
                                   {'n01': Resources(4, 8192, 0)})
-            runtime = MultiNodeSlurmRuntime(tmp, '771')
+            runtime = MultiNodeSlurmRuntime(tmp, '771', staging=DispatcherStaging())
             with patch('taskbridge.runtime.multinode.subprocess.Popen', return_value=Proc()) as popen:
                 handle = runtime.launch(task, 1, placement)
             command = popen.call_args.args[0]
@@ -325,7 +325,7 @@ class MultiNodeLedgerTests(unittest.TestCase):
             self.assertIn('lmp -v restart 1', payload_script)
             self.assertNotIn('lmp -v restart 0', payload_script)
             spec = json.loads((Path(tmp) / 'restart' / '1' / 'step_spec.json').read_text())
-            self.assertEqual(spec['restart_value'], '1')
+            self.assertEqual(spec['payload_label'], 'restart=1')
             handle['log'].close()
 
     def test_runtime_preserves_composite_shell_payload_verbatim(self):
@@ -343,7 +343,7 @@ class MultiNodeLedgerTests(unittest.TestCase):
                                                    ranks_per_node=1, cpus_per_rank=2,
                                                    launcher='shell'),
                                   {'n01': Resources(2, 8192, 0)})
-            runtime = MultiNodeSlurmRuntime(tmp, '772')
+            runtime = MultiNodeSlurmRuntime(tmp, '772', staging=DispatcherStaging())
             with patch('taskbridge.runtime.multinode.subprocess.Popen', return_value=Proc()) as popen:
                 handle = runtime.launch(task, 1, placement)
             script = Path(popen.call_args.args[0][-1]).read_text()
@@ -374,7 +374,7 @@ class MultiNodeLedgerTests(unittest.TestCase):
                                                    ranks_per_node=1, launcher='mpi'),
                                   {'n01': Resources(1, 1024, 0),
                                    'n02': Resources(1, 1024, 0)})
-            runtime = MultiNodeSlurmRuntime(tmp, '78')
+            runtime = MultiNodeSlurmRuntime(tmp, '78', staging=DispatcherStaging())
             with patch('taskbridge.runtime.multinode.subprocess.Popen', return_value=Proc()) as popen:
                 handle = runtime.launch(task, 1, placement)
             self.assertEqual((handle['work'] / 'input.dat').read_text(), 'input')
@@ -402,7 +402,7 @@ class MultiNodeLedgerTests(unittest.TestCase):
                                                    distributed=True),
                                   {'n01': Resources(6, 61440, 1),
                                    'n02': Resources(4, 20480, 3)})
-            runtime = MultiNodeSlurmRuntime(tmp, '79')
+            runtime = MultiNodeSlurmRuntime(tmp, '79', staging=DispatcherStaging())
             with patch('taskbridge.runtime.multinode.subprocess.Popen', return_value=Proc()) as popen:
                 handle = runtime.launch(task, 1, placement)
             command = popen.call_args.args[0]

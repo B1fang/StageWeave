@@ -10,16 +10,15 @@ import subprocess
 import time
 
 from ..model.placement import Placement
-from .launch import select_payload
+from .launch import select_payload, stage_marker_in, stage_marker_out
 from .payload import write_payload_script
-from .staging import DispatcherStaging
 
 
 class MultiNodeSlurmRuntime:
     """Slurm Job-Step runtime for single-node and gang MPI tasks."""
 
-    def __init__(self, root, job_id, launcher=None, *, staging=None, gres='dcu'):
-        self.staging = staging or DispatcherStaging()
+    def __init__(self, root, job_id, launcher=None, *, staging, gres='dcu'):
+        self.staging = staging
         self.gres = gres
         self.root = Path(root).resolve()
         self.root.mkdir(parents=True, exist_ok=True)
@@ -60,9 +59,8 @@ class MultiNodeSlurmRuntime:
         request = placement.request
         directory = self.root / task.id / str(attempt)
         directory.mkdir(parents=True, exist_ok=False)
-        # DPDispatcher's file contract is shared by single-node and gang
-        # Tasks.  Stage once on the shared filesystem, then use that same
-        # directory as the cwd for every rank in the Job Step.  A distributed
+        # Stage once on the shared filesystem, then use that same directory
+        # as the cwd for every rank in the Job Step.  A distributed
         # Task therefore sees one coherent input tree while still receiving
         # per-node Slurm resource limits.
         stage = directory / 'stage'
@@ -73,17 +71,16 @@ class MultiNodeSlurmRuntime:
         staged = self.staging.prepare(task, stage, work)
         common, forward = staged['forward_common'], staged['forward']
         execution = contract.get('execution', {})
-        payload = task.command
+        stage_marker_in(execution, task.cwd, work)
+        payload, payload_label = task.command, None
         if execution.get('status') == 'resolved':
             launcher = execution.get('launcher')
             if launcher in {'srun', 'mpirun', 'mpiexec', 'mpiexec.hydra'}:
-                payload, restart_value = select_payload(execution, work)
+                payload, payload_label = select_payload(execution, work)
             elif launcher == 'torchrun':
                 raise ValueError('torchrun topology is parsed but Runtime remapping is not enabled')
-        else:
-            restart_value = None
         spec = {'task_id': task.id, 'attempt': attempt, 'command': task.command,
-                'payload': payload, 'execution': execution, 'restart_value': restart_value,
+                'payload': payload, 'execution': execution, 'payload_label': payload_label,
                 'cwd': str(work), 'native_cwd': task.cwd,
                 'resources': asdict(request.resources),
                 'placement': placement.as_dict(), 'started': time.time()}
@@ -143,7 +140,7 @@ class MultiNodeSlurmRuntime:
         errlog = work / task.errlog
         outlog.parent.mkdir(parents=True, exist_ok=True)
         errlog.parent.mkdir(parents=True, exist_ok=True)
-        # Keep DP-GEN's complete shell payload intact.  Appending a redirect
+        # Keep the application's complete shell payload intact.  Appending a redirect
         # to a command string and passing it through a second ``bash -c``
         # changes precedence for composite commands (for example ``if`` and
         # ``&&``).  A script is an execution boundary, not a parser: the
@@ -175,6 +172,8 @@ class MultiNodeSlurmRuntime:
         if code == 0:
             try:
                 backward = self.staging.collect(handle['task'], handle['work'])
+                backward += stage_marker_out((handle['task'].contract or {}).get('execution', {}),
+                                             handle['work'], handle['task'].cwd)
                 valid = bool(validate(handle['task']))
             except Exception as error:
                 handle['manifest']['validation_error'] = repr(error)

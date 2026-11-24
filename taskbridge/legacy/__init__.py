@@ -1,6 +1,9 @@
 """Compatibility layer for code written against the pre-layering flat API.
 
 * :mod:`taskbridge.legacy.schedulers` – historical scheduler class names.
+* :mod:`taskbridge.legacy.runtimes`, :mod:`~taskbridge.legacy.predictors`,
+  :mod:`~taskbridge.legacy.launch` – historical defaults (DPDispatcher
+  staging, DP-GEN ETA inference, DP-GEN-aware command analysis).
 * Old module paths (``taskbridge.slurm``, ``taskbridge.multinode``, ...)
   are served by an import hook as synthetic modules re-exporting the new
   locations, so archived experiment scripts (whose hashes are recorded in
@@ -13,20 +16,22 @@ import sys
 import types
 
 # old flat module -> new modules whose names it re-exports
-LEGACY_MODULES = {
+LEGACY_MODULES = {  # later modules override earlier names
     'core': ['model.task', 'state.manager', 'runtime.local'],
     'resources': ['model.resources'],
     'dynamic': ['state.graph', 'scheduling.events'],
-    'slurm': ['model.resources', 'runtime.staging', 'runtime.slurm', 'legacy.schedulers'],
+    'slurm': ['model.resources', 'runtime.staging', 'adapters.dpdispatcher.staging', 'runtime.slurm',
+              'legacy.schedulers', 'legacy.runtimes'],
     'multinode': ['model.placement', 'runtime.allocation', 'scheduling.placement', 'runtime.staging',
-                  'runtime.multinode', 'legacy.schedulers'],
-    'strategy': ['scheduling.eta'],
-    'rulebased': ['scheduling.eta', 'scheduling.policy', 'adapters.dpgen.scheduling', 'legacy.schedulers'],
+                  'adapters.dpdispatcher.staging', 'runtime.multinode', 'legacy.schedulers', 'legacy.runtimes'],
+    'strategy': ['scheduling.eta', 'legacy.predictors'],
+    'rulebased': ['scheduling.eta', 'scheduling.policy', 'adapters.dpgen.scheduling', 'legacy.schedulers',
+                  'legacy.predictors'],
     'engine': ['scheduling.engine'],
     'policy': ['scheduling.policy'],
     'ledger': ['scheduling.ledger'],
-    'staging': ['runtime.staging'],
-    'execution': ['runtime.launch'],
+    'staging': ['runtime.staging', 'adapters.dpdispatcher.staging'],
+    'execution': ['runtime.launch', 'adapters.dpdispatcher.resources', 'legacy.launch'],
     'payload': ['runtime.payload'],
     'dpgen': ['adapters.dpgen.capture'],
     'dpgen_policy': ['adapters.dpgen.scheduling'],

@@ -59,7 +59,7 @@ PYTHONPATH=provisioning/site:. python3 -m unittest discover -s taskbridge/tests 
 
 测试使用真实固定版本DP-GEN/DPDispatcher构造提交，临时建立20个MD目录和2个FP目录，拦截执行；不包含物理求解输入，不运行LAMMPS/ABACUS，不申请Slurm资源。检查Task数/独立ID/system scope、原生restart分支和文件契约。其余测试覆盖多成员seal、校验失败/重试/过期事件、数据库重开重放、依赖门禁、逆序system完成和FP并行可调度，以及一个真实本地shell命令及输出校验。
 
-当前 70 项本地测试通过（含 `test_engine.py`：全部策略 × 两种账本跑通非 DP-GEN 工作流、DAG 优先级、重试与回滚；`test_layering.py`：分层依赖、应用解耦、旧路径别名）。原生run_md_model_devi有cur_job.json未显式关闭的ResourceWarning，不影响断言；本原型未修改该运行包。
+当前 74 项本地测试通过（含 `test_engine.py`：全部策略 × 两种账本跑通非 DP-GEN 工作流、DAG 优先级、重试与回滚；`test_layering.py`：分层依赖、应用词汇、旧路径别名与旧默认值；`test_dpgen_order_invariance.py`：Select 与顺序和全局 RNG 无关）。原生run_md_model_devi有cur_job.json未显式关闭的ResourceWarning，不影响断言；本原型未修改该运行包。
 
 ## P3-A接入与边界
 

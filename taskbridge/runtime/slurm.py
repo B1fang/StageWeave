@@ -6,23 +6,22 @@ from pathlib import Path
 import subprocess
 import time
 
-from .launch import select_payload
-from .staging import DispatcherStaging
+from .launch import select_payload, stage_marker_in, stage_marker_out
 
 
 class SlurmRuntime:
     """Single-node Job-Step runtime.
 
-    ``staging`` moves the Task's files (default: DPDispatcher contract);
+    ``staging`` moves the Task's files (required; see ``runtime.staging``);
     ``gres`` is the accelerator GRES name of the allocation;
     ``forbidden_commands`` lets an Adapter reject commands that must never be
     wrapped in a Step (for example wrappers that call srun themselves).
     """
-    def __init__(self, root, job_id, node, launcher, *, staging=None, gres='dcu',
+    def __init__(self, root, job_id, node, launcher, *, staging, gres='dcu',
                  forbidden_commands=()):
         self.root=Path(root).resolve();self.root.mkdir(parents=True,exist_ok=True)
         self.job_id=str(job_id);self.node=node;self.launcher=str(Path(launcher).resolve())
-        self.staging=staging or DispatcherStaging();self.gres=gres
+        self.staging=staging;self.gres=gres
         self.forbidden_commands=tuple(forbidden_commands)
         if str(os.environ.get('SLURM_JOB_ID'))!=self.job_id:
             raise RuntimeError('runtime must execute inside the target allocation')
@@ -78,14 +77,15 @@ class SlurmRuntime:
         staged=self.staging.prepare(task,stage,work)
         common,forward=staged['forward_common'],staged['forward']
         execution = (task.contract or {}).get('execution', {})
+        stage_marker_in(execution, task.cwd, work)
         payload = task.command
-        restart_value = None
+        payload_label = None
         if execution.get('status') == 'resolved' and execution.get('launcher') in {'srun', 'mpirun', 'mpiexec', 'mpiexec.hydra'}:
-            payload, restart_value = select_payload(execution, work)
+            payload, payload_label = select_payload(execution, work)
         elif execution.get('status') == 'resolved' and execution.get('launcher') == 'torchrun':
             raise ValueError('torchrun topology is parsed but Runtime remapping is not enabled')
         spec={'task_id':task.id,'attempt':attempt,'command':task.command,'payload':payload,
-              'execution':execution,'restart_value':restart_value,'cwd':str(work),
+              'execution':execution,'payload_label':payload_label,'cwd':str(work),
               'outlog':task.outlog,'errlog':task.errlog,'resources':asdict(resources),
               'host_metadata':str(directory/'step.json')}
         (directory/'step_spec.json').write_text(json.dumps(spec,indent=2))
@@ -112,6 +112,7 @@ class SlurmRuntime:
             # successful complete transfer before scientific validation.
             if code==0:
                 manifest['backward']=self.staging.collect(task,handle['work'])
+                manifest['backward']+=stage_marker_out((task.contract or {}).get('execution', {}),handle['work'],task.cwd)
                 valid=bool(validate(task))
         except Exception as error:
             manifest['validation_error']=repr(error)

@@ -1,13 +1,27 @@
-"""Application-level execution semantics for captured DP-GEN Tasks.
+"""Launch plans: explicit launcher-topology parsing and payload selection.
 
-This module deliberately parses a small, explicit launcher vocabulary.  It is
-not a shell parser and never treats a CPU budget as evidence of an MPI world.
-Unknown commands are retained as ``original_only`` payloads.
+``analyze_command`` parses a small, explicit launcher vocabulary (``srun``,
+``mpirun``/``mpiexec``, ``torchrun``).  It is not a shell parser and never
+treats a CPU budget as evidence of an MPI world; unknown commands stay
+``original_only`` payloads.
+
+The result's ``as_contract()`` is the *launch plan* a Runtime reads from
+``task.contract['execution']``:
+
+* ``status`` — ``resolved`` | ``original_only`` | ``reject``
+* ``launcher``, ``payload`` — the application argv after the launcher
+* ``conditional`` (optional) — choose the payload by a marker file::
+
+      {'marker': 'rel/path', 'when_present': payload, 'when_absent': payload,
+       'present_label': str, 'absent_label': str}
+
+  Runtimes stage the marker in and out with the Task.  Adapters build
+  conditional plans from application command templates.
 """
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, replace
+from dataclasses import asdict, dataclass
 import re
 import shlex
 from pathlib import Path
@@ -29,7 +43,7 @@ class ExecutionAnalysis:
     distributed: bool = False
     allow_cross_node: bool = False
     payload: str | None = None
-    restart: dict[str, Any] | None = None
+    conditional: dict[str, Any] | None = None
 
     def as_contract(self) -> dict[str, Any]:
         result = asdict(self)
@@ -110,67 +124,20 @@ def _payload_after_launcher(args: list[str]) -> str | None:
     return None
 
 
-def _restart_body(command: str) -> tuple[str, str, str, bool] | None:
-    """Extract the one approved DP-GEN restart shell shape.
-
-    The optional ``bash -c`` and brace wrapper are accepted only as syntactic
-    packaging.  No general shell grammar is attempted here.
-    """
-    text = command.strip()
-    try:
-        outer = shlex.split(text)
-    except ValueError:
-        outer = []
-    if len(outer) == 3 and outer[0].rsplit('/', 1)[-1] in {'bash', 'sh'} and outer[1] == '-c':
-        text = outer[2].strip()
-    if text.startswith('{') and text.endswith('}'):
-        text = text[1:-1].strip()
-    if text.endswith(';'):
-        text = text[:-1].rstrip()
-    match = re.fullmatch(
-        r"if\s+\[\s*(?P<negated>!?)\s*-f\s+(?P<file>[^\s\]]+)\s*\]\s*;\s*then\s*"
-        r"(?P<true>.*?)\s*;\s*else\s*(?P<false>.*?)\s*;\s*fi",
-        text, re.S,
-    )
-    if not match:
-        return None
-    restart_file = match.group('file')
-    if restart_file.startswith('/') or '..' in restart_file.split('/'):
-        return None
-    return restart_file, match.group('true').strip(), match.group('false').strip(), bool(match.group('negated'))
-
-
-def _restart_payload_signature(payload: str) -> tuple[list[str], str] | None:
-    try:
-        tokens = shlex.split(payload)
-    except ValueError:
-        return None
-    found = []
-    for index, token in enumerate(tokens[:-1]):
-        if token in {'restart', '--restart'} and tokens[index + 1] in {'0', '1'}:
-            found.append((index + 1, tokens[index + 1]))
-    if len(found) != 1:
-        return None
-    index, value = found[0]
-    signature = list(tokens)
-    signature[index] = '<restart-value>'
-    return signature, value
-
-
-def _gres_dcu(args: list[str]) -> int | None:
+def _gres_count(args: list[str], gres: str = 'dcu') -> int | None:
     for token in args:
         value = token.split('=', 1)[1] if token.startswith('--gres=') else None
         if token == '--gres':
             # Caller only uses this helper with tokenized argv; a separate
             # value is handled by the generic scanner below.
             continue
-        if value and value.startswith('dcu:'):
+        if value and value.startswith(gres + ':'):
             try:
                 return int(value.split(':', 1)[1].split(',', 1)[0])
             except ValueError:
                 return None
     for index, token in enumerate(args[:-1]):
-        if token == '--gres' and args[index + 1].startswith('dcu:'):
+        if token == '--gres' and args[index + 1].startswith(gres + ':'):
             try:
                 return int(args[index + 1].split(':', 1)[1].split(',', 1)[0])
             except ValueError:
@@ -178,72 +145,21 @@ def _gres_dcu(args: list[str]) -> int | None:
     return None
 
 
-def _stage_memory_mib(resources: dict[str, Any]) -> int:
-    value = resources.get("memory_per_node_mib")
-    if value is not None:
-        return int(value)
-    value = resources.get("memory_size")
-    if value is None:
-        return 0
-    if isinstance(value, str):
-        match = re.fullmatch(r"\s*([0-9]+(?:\.[0-9]+)?)\s*([KMGTP]?)i?B?\s*", value, re.I)
-        if not match:
-            return 0
-        number, unit = float(match.group(1)), match.group(2).upper()
-        factor = {"": 1 / (1024 * 1024), "K": 1 / 1024, "M": 1, "G": 1024, "T": 1024 * 1024}[unit]
-        return int(number * factor)
-    # DP-GEN configurations historically use memory_size in GiB.
-    return int(float(value) * 1024)
-
-
 def _unsupported(reason: str, mode: str = "unknown", launcher: str = "shell") -> ExecutionAnalysis:
     return ExecutionAnalysis("original_only", reason, mode, launcher)
 
 
-def analyze_command(command: str, resources: dict[str, Any] | None = None) -> ExecutionAnalysis:
+def analyze_command(command: str, *, default_nodes: int = 1, gres: str = 'dcu') -> ExecutionAnalysis:
     """Analyze one explicit launcher command without rewriting it.
 
     The returned status is ``resolved`` only if the command itself declares
     enough topology for safe placement.  Direct programs and shell wrappers are
-    intentionally not guessed from stage CPU/GPU totals.
+    intentionally not guessed from CPU/GPU budgets.  ``default_nodes`` is used
+    only for MPI launchers that do not state a node count; ``gres`` names the
+    accelerator GRES counted from ``--gres``.
     """
-    resources = resources or {}
     if not isinstance(command, str) or not command.strip():
         return _unsupported("empty command")
-    # DP-GEN's supported restart form is a small, explicit template.  Parse it
-    # before the generic shell-control guard so the branch semantics survive.
-    restart_parts = _restart_body(command)
-    if restart_parts is not None:
-        restart_file, true_command, false_command, negated = restart_parts
-        true_analysis = analyze_command(true_command, resources)
-        false_analysis = analyze_command(false_command, resources)
-        if true_analysis.status != 'resolved' or false_analysis.status != 'resolved':
-            return _unsupported('restart template branches are not both supported explicit launchers')
-        topology = (true_analysis.nodes, true_analysis.ranks_per_node,
-                    true_analysis.total_ranks, true_analysis.cpus_per_rank,
-                    true_analysis.dcus_per_rank, true_analysis.dcus_per_node,
-                    true_analysis.launcher)
-        false_topology = (false_analysis.nodes, false_analysis.ranks_per_node,
-                          false_analysis.total_ranks, false_analysis.cpus_per_rank,
-                          false_analysis.dcus_per_rank, false_analysis.dcus_per_node,
-                          false_analysis.launcher)
-        true_sig = _restart_payload_signature(true_analysis.payload or '')
-        false_sig = _restart_payload_signature(false_analysis.payload or '')
-        if topology != false_topology or true_sig is None or false_sig is None:
-            return _unsupported('restart branches differ in topology or lack a single restart value')
-        if true_sig[0] != false_sig[0] or {true_sig[1], false_sig[1]} != {'0', '1'}:
-            return _unsupported('restart branches must differ only by restart value 0/1')
-        return ExecutionAnalysis(
-            'resolved', 'validated DP-GEN restart launcher template', true_analysis.mode,
-            true_analysis.launcher, true_analysis.nodes, true_analysis.ranks_per_node,
-            true_analysis.total_ranks, true_analysis.cpus_per_rank,
-            true_analysis.dcus_per_rank, true_analysis.dcus_per_node,
-            true_analysis.distributed, true_analysis.allow_cross_node, None,
-            {'file': restart_file, 'true_payload': true_analysis.payload,
-             'false_payload': false_analysis.payload, 'true_value': true_sig[1],
-             'false_value': false_sig[1], 'negated_file_test': negated,
-             'original_command': command},
-        )
     if _has_shell_control(command):
         if re.search(r"\b(?:srun|mpirun|mpiexec(?:\.hydra)?|torchrun)\b", command):
             return ExecutionAnalysis("reject", "opaque shell wrapper contains a launcher; refusing nested launcher", "unknown", "shell")
@@ -275,7 +191,7 @@ def analyze_command(command: str, resources: dict[str, Any] | None = None) -> Ex
         if total is None and ranks_node is not None:
             total = nodes * ranks_node
         gpus_rank = _int_option(args, {"--gpus-per-task", "--gpus-per-rank"})
-        dcu_node = _gres_dcu(args)
+        dcu_node = _gres_count(args, gres)
         if nodes < 1 or not ranks_node or not total or not cpus:
             return _unsupported("srun must explicitly declare nodes, ranks and cpus-per-task", mode="mpi", launcher="srun")
         payload = _payload_after_launcher(args)
@@ -287,7 +203,7 @@ def analyze_command(command: str, resources: dict[str, Any] | None = None) -> Ex
     if name in {"mpirun", "mpiexec", "mpiexec.hydra"}:
         total = _int_option(args, {"-n", "-np", "--np", "--n"})
         ranks_node = _int_option(args, {"-npernode", "--npernode", "--map-by"})
-        nodes = _int_option(args, {"-N", "--hostfile-nodes", "--nnodes"}) or int(resources.get("number_node", 1))
+        nodes = _int_option(args, {"-N", "--hostfile-nodes", "--nnodes"}) or int(default_nodes)
         cpus = _int_option(args, {"--cpus-per-proc", "--cpus-per-rank"})
         if ranks_node is None and total is not None and nodes and total % nodes == 0:
             ranks_node = total // nodes
@@ -314,61 +230,35 @@ def analyze_command(command: str, resources: dict[str, Any] | None = None) -> Ex
                              payload)
 
 
-def normalize_task_fields(command: str, resources: dict[str, Any]) -> tuple[ExecutionAnalysis, dict[str, Any]]:
-    """Return execution contract and fields suitable for ``TaskSpec``."""
-    analysis = analyze_command(command, resources)
-    if analysis.status == "resolved":
-        budget_nodes = int(resources.get("number_node", 1))
-        budget_cpus = int(resources.get("cpu_per_node", 1))
-        if analysis.nodes and analysis.nodes > budget_nodes:
-            analysis = replace(analysis, status="reject",
-                               reason=f"command requests {analysis.nodes} nodes but stage budget has {budget_nodes}")
-        elif analysis.ranks_per_node and analysis.cpus_per_rank:
-            required = analysis.ranks_per_node * analysis.cpus_per_rank
-            if required > budget_cpus:
-                analysis = replace(analysis, status="reject",
-                                   reason=f"command requests {required} CPU/node but stage budget has {budget_cpus}")
-        if analysis.dcus_per_rank or analysis.dcus_per_node:
-            budget_gpu = int(resources.get("gpu_per_node", 0))
-            dcu_need = analysis.dcus_per_node or analysis.dcus_per_rank or 0
-            if dcu_need > budget_gpu:
-                analysis = replace(analysis, status="reject",
-                                   reason=f"command requests {dcu_need} DCU/node but stage budget has {budget_gpu}/node")
-    execution = analysis.as_contract()
-    execution["stage_budget"] = {
-        "number_node": int(resources.get("number_node", 1)),
-        "cpu_per_node": int(resources.get("cpu_per_node", 1)),
-        "gpu_per_node": int(resources.get("gpu_per_node", 0)),
-        "memory_per_node_mib": _stage_memory_mib(resources),
-        "group_size": resources.get("group_size"),
-        "para_deg": resources.get("para_deg", 1),
-    }
-    fields: dict[str, Any] = {"execution_mode": analysis.mode,
-                              "placement_policy": "remap" if analysis.status == "resolved" else ("reject" if analysis.status == "reject" else "original_only"),
-                              "total_ranks": analysis.total_ranks or 0,
-                              "dcus_per_rank": analysis.dcus_per_rank or 0,
-                              "dcus_per_node": analysis.dcus_per_node or 0}
-    if analysis.status == "resolved":
-        fields.update(nodes=analysis.nodes or 1, ranks_per_node=analysis.ranks_per_node or 1,
-                      cpus_per_rank=analysis.cpus_per_rank or 1,
-                      launcher=analysis.launcher, distributed=analysis.distributed,
-                      memory_per_node_mib=_stage_memory_mib(resources),
-                      dcus_per_node=analysis.dcus_per_node or analysis.dcus_per_rank or 0)
-    return analysis, {"execution": execution, **fields}
-
-
 def select_payload(execution: dict[str, Any], workdir: str | Path,
                    fallback_dir: str | Path | None = None) -> tuple[str, str | None]:
-    """Select one validated restart branch after files are staged."""
-    restart = execution.get('restart')
-    if not restart:
+    """Return ``(payload, label)`` for a launch plan after files are staged."""
+    conditional = execution.get('conditional')
+    if not conditional:
         return execution.get('payload') or '', None
-    marker = Path(workdir) / restart['file']
+    marker = Path(workdir) / conditional['marker']
     if not marker.is_file() and fallback_dir is not None:
-        marker = Path(fallback_dir) / restart['file']
-    condition = marker.is_file()
-    if restart.get('negated_file_test'):
-        condition = not condition
-    if condition:
-        return restart['true_payload'], restart['true_value']
-    return restart['false_payload'], restart['false_value']
+        marker = Path(fallback_dir) / conditional['marker']
+    if marker.is_file():
+        return conditional['when_present'], conditional.get('present_label')
+    return conditional['when_absent'], conditional.get('absent_label')
+
+
+def stage_marker_in(execution: dict[str, Any], native_cwd: str | Path, work: str | Path) -> None:
+    """Copy a conditional plan's marker into the execution directory, if it
+    exists natively and was not staged, so the branch is chosen in ``work``."""
+    from .staging import contract_copy
+    conditional = (execution or {}).get('conditional')
+    if conditional and (Path(native_cwd) / conditional['marker']).is_file() \
+            and not (Path(work) / conditional['marker']).is_file():
+        contract_copy(native_cwd, work, [conditional['marker']])
+
+
+def stage_marker_out(execution: dict[str, Any], work: str | Path, native_cwd: str | Path) -> list[str]:
+    """Publish a marker the payload created back to the native directory."""
+    from .staging import contract_copy
+    conditional = (execution or {}).get('conditional')
+    if conditional and (Path(work) / conditional['marker']).is_file():
+        contract_copy(work, native_cwd, [conditional['marker']])
+        return [conditional['marker']]
+    return []

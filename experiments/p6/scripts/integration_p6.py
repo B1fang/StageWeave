@@ -18,6 +18,7 @@ from dataclasses import asdict, replace
 from pathlib import Path
 import numpy as np
 import dpdata
+from taskbridge.adapters.dpdispatcher import DispatcherStaging
 from taskbridge.adapters.dpgen import set_rank_relayout
 from taskbridge.model import Resources, TaskSpec
 from taskbridge.runtime import AllocationResources, MultiNodeSlurmRuntime
@@ -188,7 +189,7 @@ def run_stageweave(case, policy_name, relayout):
     allocation = AllocationResources.from_environment()
     (case / 'allocation_resources.json').write_text(json.dumps(allocation.as_dict(), indent=2))
     ledger = NodeLedger(allocation, request)
-    runtime = MultiNodeSlurmRuntime(case / 'runtime', os.environ['SLURM_JOB_ID'])
+    runtime = MultiNodeSlurmRuntime(case / 'runtime', os.environ['SLURM_JOB_ID'], staging=DispatcherStaging())
     predictor = EMAPredictor(None, case / 'eta_errors.jsonl', online=True)
     policy = make_policy(policy_name, predictor=predictor)
     scheduler = Scheduler(manager, runtime, ledger, policy, validate, case / 'lifecycle.jsonl', graph=graph)

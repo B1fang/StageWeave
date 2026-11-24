@@ -8,7 +8,7 @@ from .allocation import AllocationResources
 from .local import LocalRuntime
 from .multinode import MultiNodeSlurmRuntime
 from .slurm import SlurmRuntime
-from .staging import DispatcherStaging, NoStaging, contract_copy
+from .staging import NoStaging, contract_copy
 
-__all__ = ['AllocationResources', 'DispatcherStaging', 'LocalRuntime', 'MultiNodeSlurmRuntime',
-           'NoStaging', 'SlurmRuntime', 'contract_copy']
+__all__ = ['AllocationResources', 'LocalRuntime', 'MultiNodeSlurmRuntime', 'NoStaging', 'SlurmRuntime',
+           'contract_copy']

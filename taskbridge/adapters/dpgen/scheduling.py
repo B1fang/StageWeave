@@ -138,6 +138,20 @@ def dpgen_features(task):
     return {'kind': kind, 'cpus': cpus, 'dcus': dcus, 'work': float(atoms * steps)}
 
 
+def dpgen_history_features(row):
+    """Legacy history rows (P3-A/P3-B task summaries) carry ``atoms``/``steps``
+    instead of ``work``; MD defaults to the historical 32 atoms x 1200 steps."""
+    kind = row.get('kind', 'unknown')
+    work = row.get('work')
+    if work is None:
+        atoms = float(row.get('atoms', 32 if kind == 'md' else 1))
+        steps = float(row.get('steps', 1200 if kind == 'md' else 1))
+        work = atoms * steps
+    seconds = float(row.get('seconds', row.get('compute_s', row.get('wall_s', 1))))
+    return {'kind': kind, 'cpus': int(row.get('cpus', 0)), 'dcus': int(row.get('dcus', 0)),
+            'work': float(work)}, seconds
+
+
 # --------------------------------------------------------------------------
 # Legacy P3-C Joint priority
 # --------------------------------------------------------------------------

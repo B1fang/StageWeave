@@ -27,8 +27,9 @@ DependencyManager (state/manager.py)       DynamicGraph (state/graph.py)
 | Policy | `plan(ready, ctx) -> Plan`；可选 `observe(task, actual_s, choice)` | `fifo`、`lpt`、`dag_priority`、`joint`（DAG 优先级 + 资源打包）、`RankedPolicy`（包装任意 `rank()` 对象） |
 | Ledger | `request_total`、`reserve -> Reservation`、`release`、`free_total`、`snapshot`、`start_fields` | `PoolLedger`（单向量）、`NodeLedger`（每节点账本 + gang 放置 + 非均匀拆分） |
 | Runtime | `launch(task, attempt, reservation.runtime_arg)`、`collect(handle, validate)` | `SlurmRuntime`、`MultiNodeSlurmRuntime`；GRES 名可配置 |
-| Staging | `prepare(task, stage, work)`、`collect(task, work)` | `DispatcherStaging`、`NoStaging` |
-| ETA 特征 | `features(task) -> {kind, cpus, dcus, work}` | `scheduling.eta.attrs_features`（默认）、`adapters.dpgen.dpgen_features`（旧版推断） |
+| Staging | `prepare(task, stage, work)`、`collect(task, work)`（Runtime 必填） | `runtime.staging.NoStaging`；`adapters.dpdispatcher.DispatcherStaging` |
+| ETA 特征 / 历史 | `features(task)`、`history(row) -> ({kind, cpus, dcus, work}, seconds)` | 通用：`attrs_features`、`history_features`；DP-GEN：`dpgen_features`、`dpgen_history_features` |
+| 启动计划 | `task.contract['execution']`：`status`、`launcher`、`payload`、可选 `conditional`（按标记文件选 payload） | 通用解析 `runtime.launch.analyze_command`；DP-GEN restart 模板 `adapters.dpgen.analyze_dpgen_command` |
 
 任意 Policy 都可以和任意 Ledger 组合；失败处理（`max_retries`）、启动异常回滚、日志字段对所有策略一致。`PolicyContext` 只提供通用信息：Task 行（id/scope/state/attempt）、Scope DAG（依赖、被依赖、状态）、聚合空闲/容量、`request_total`。
 
@@ -36,14 +37,23 @@ DependencyManager (state/manager.py)       DynamicGraph (state/graph.py)
 
 ## 边界
 
-- 分层：`model` ← `state` / `runtime` / `scheduling` ← `adapters` ← `legacy`；`state`、`runtime`、`scheduling` 互不导入（`tests/test_layering.py` 守护）。
-- `state` 只管理通用 Task 和 Scope，不解释 `attrs`、System、RNG、候选结构或 FP。
-- `model`、`state`、`runtime`、`scheduling` 不导入 DP-GEN/DPDispatcher；`scheduling` 不解析 Task ID。
-- `adapters/dpgen/capture.py` 在捕获时调用 `adapters/dpgen/scheduling.dpgen_task_attrs` 填写 `attrs`，这是 DP-GEN 知识进入调度器的唯一通道。
+- 分层：`model` ← `state` / `runtime` / `scheduling` ← `adapters` ← `legacy`；`state`、`runtime`、`scheduling` 互不导入。
+- 通用层（`model`、`state`、`runtime`、`scheduling`）不导入 DP-GEN/DPDispatcher，代码中不出现它们的词汇（资源字典键、文件契约键、restart、relayout 开关等），`scheduling` 不解析 Task ID。以上由 `tests/test_layering.py` 守护。
+- 应用知识进入调度器只有两条通道：`TaskSpec.attrs`（策略和 ETA 可读）和 `TaskSpec` 的显式拓扑字段（`nodes`、`ranks_per_node`、`relayout`、`placement_policy` 等，放置求解可读）。`task.contract` 对 `state`/`scheduling` 不透明；Runtime 只读其中的启动计划 `execution`，其余交给 staging 插件。
+- `adapters/dpdispatcher/`：DPDispatcher 资源字典 → 拓扑字段与预算检查；共享文件系统文件契约（`DispatcherStaging`）。
+- `adapters/dpgen/`：原生 Task 捕获、restart 模板 → `conditional` 启动计划、`attrs`、旧版 Joint 规则与特征推断、科学 RNG 绑定。
 - Adapter 的 Select、FP 发布、`post_fp`、`make_train` 和 `record.dpgen` 属于科学控制面，通过 Manager 的完成事件推进，不能下沉到 Scheduler。
 - `NodeLedger` 的非均匀拆分以整 rank 为单位，每个组件至少一个 rank；内存按 CPU 份额设下限（避免 Slurm 把 `--mem=0` 解释为整节点内存）。
 
+## 顺序无关约定
+
+调度器可以任意重排 Ready Task（LPT、Joint、relayout 都会改变完成顺序）。它之所以可以这样做，是因为 **Adapter 保证科学决策与完成顺序无关**。这是应用一侧的责任，核心层不检查也无法检查。DP-GEN Adapter 的做法是：每个科学边界（train、md、按 System 的 select）使用从逻辑身份派生的独立 RNG 流（`adapters/scientific_rng.py`），只绑定到 DP-GEN 模块内部（`adapters/dpgen/rng.py`），不消耗也不依赖进程全局 `random`/`numpy`。
+
+`tests/test_dpgen_order_invariance.py` 用真实 DP-GEN `make_fp` 和 P2 fixture 验证：System 的 Select 顺序反转、全局 RNG 处于不同状态时，候选结构和 FP 输入哈希都不变，并且与归档的 P5-F 结果一致。去掉 RNG 绑定后该测试会失败。
+
+仍为 OPEN：进程全局 `random` 的 *index* 与原生批量提交不完全相同（`capture_tasks` 按 System 调用 DPDispatcher `generate_jobs()`，原生按 Stage 调用一次）。科学输出不受影响，但多轮迭代下的完全等价尚未证明，见 `experiments/p5/docs/p5f_final_boundary_audit.md`。接入新应用时，必须为它提供同等的顺序无关保证和测试。
+
 ## 已知未解耦部分
 
-- `runtime/launch.py` 仍包含 DP-GEN LAMMPS restart 模板的解析（`_restart_body`）。
-- `Resources` 的加速器字段仍叫 `dcus`（语义上是“该分配 GRES 类型的设备数”，GRES 名已可配置）。
+- `Resources` 的加速器字段仍叫 `dcus`（语义是“该分配 GRES 类型的设备数”，GRES 名已可配置）。
+- 旧模块路径（`taskbridge.slurm` 等）经 `legacy/` 保留历史默认值：DPDispatcher staging、DP-GEN ETA 推断、E3 嵌套包装检查。只供已归档脚本使用。

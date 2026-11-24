@@ -6,13 +6,13 @@ from taskbridge.model import Resources
 from taskbridge.legacy.schedulers import FIFOScheduler
 from taskbridge.runtime import contract_copy
 from taskbridge.scheduling import ETAPredictor
-from taskbridge.adapters.dpgen import dpgen_features
+from taskbridge.adapters.dpgen import dpgen_features, dpgen_history_features
 
 class RuntimeTests(unittest.TestCase):
  def test_eta_uses_closed_history_and_records_online_error(self):
   with tempfile.TemporaryDirectory() as tmp:
    hist=Path(tmp)/'history.json';hist.write_text('[{"kind":"md","cpus":4,"dcus":1,"atoms":32,"steps":1200,"compute_s":12.0}]')
-   p=ETAPredictor(hist,Path(tmp)/'errors.jsonl',features=dpgen_features)
+   p=ETAPredictor(hist,Path(tmp)/'errors.jsonl',features=dpgen_features,history=dpgen_history_features)
    t=TaskSpec('iter0.md.task.000.000000','s','true',tmp,'','',{'resources':{'cpu_per_node':4,'gpu_per_node':1}})
    e=p.predict(t);self.assertFalse(e.cold_start);self.assertAlmostEqual(e.seconds,12.0)
    rec=p.observe(t,18.0,e);self.assertEqual(rec['actual_s'],18.0)

@@ -71,6 +71,46 @@ class LayeringTests(unittest.TestCase):
                     self.assertNotIn(needle, text)
 
 
+APPLICATION_VOCABULARY = (
+    # DPDispatcher resources and file contract
+    'cpu_per_node', 'gpu_per_node', 'memory_size', 'number_node', 'para_deg', 'group_size',
+    'forward_files', 'backward_files', 'forward_common_files', 'work_base',
+    # DP-GEN command templates, layout switches and science
+    'restart', 'rank_relayout', 'lammps', 'dpgen', 'model_devi', 'abacus',
+)
+
+
+def code_tokens(path):
+    """Identifiers and string constants of a module, excluding docstrings."""
+    tree = ast.parse(path.read_text())
+    docstrings = set()
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)) and node.body:
+            first = node.body[0]
+            if isinstance(first, ast.Expr) and isinstance(first.value, ast.Constant):
+                docstrings.add(id(first.value))
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Constant) and isinstance(node.value, str) and id(node) not in docstrings:
+            yield node.lineno, node.value
+        elif isinstance(node, ast.Name):
+            yield node.lineno, node.id
+        elif isinstance(node, ast.Attribute):
+            yield node.lineno, node.attr
+        elif isinstance(node, (ast.FunctionDef, ast.ClassDef, ast.arg)):
+            yield getattr(node, 'lineno', 0), getattr(node, 'name', None) or node.arg
+
+
+class VocabularyTests(unittest.TestCase):
+    def test_generic_layers_do_not_speak_application_vocabulary(self):
+        for layer in ('model', 'state', 'runtime', 'scheduling'):
+            for path in layer_files(layer):
+                for line, token in code_tokens(path):
+                    lowered = token.lower()
+                    for word in APPLICATION_VOCABULARY:
+                        with self.subTest(module=str(path.relative_to(PKG)), line=line, word=word):
+                            self.assertNotIn(word, lowered)
+
+
 class LegacyAliasTests(unittest.TestCase):
     EXPECTED = {
         'core': ['TaskSpec', 'DependencyManager', 'LocalRuntime'],
@@ -98,6 +138,30 @@ class LegacyAliasTests(unittest.TestCase):
                     self.assertTrue(hasattr(module, name))
         self.assertIs(importlib.import_module('taskbridge.core').TaskSpec, TaskSpec)
         self.assertIs(importlib.import_module('taskbridge.slurm').FIFOScheduler, FIFOScheduler)
+
+    def test_old_module_paths_keep_old_defaults(self):
+        import os
+        import tempfile
+        from unittest.mock import patch
+        from taskbridge.adapters.dpdispatcher import DispatcherStaging
+        from taskbridge.adapters.dpgen import dpgen_features, dpgen_history_features
+        legacy_slurm = importlib.import_module('taskbridge.slurm')
+        legacy_multi = importlib.import_module('taskbridge.multinode')
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {'SLURM_JOB_ID': '1'}):
+            single = legacy_slurm.SlurmRuntime(tmp, '1', 'n01', __file__)
+            multi = legacy_multi.MultiNodeSlurmRuntime(tmp, '1')
+        self.assertIsInstance(single.staging, DispatcherStaging)
+        self.assertIsInstance(multi.staging, DispatcherStaging)
+        self.assertIn('e3_md_step.sh', single.forbidden_commands)
+        predictor = importlib.import_module('taskbridge.rulebased').EMAPredictor(None)
+        self.assertIs(predictor.features, dpgen_features)
+        self.assertIs(predictor.history, dpgen_history_features)
+        # The layered API has no application defaults.
+        from taskbridge.scheduling import EMAPredictor, attrs_features
+        self.assertIs(EMAPredictor(None).features, attrs_features)
+        from taskbridge.runtime import MultiNodeSlurmRuntime
+        with self.assertRaises(TypeError):
+            MultiNodeSlurmRuntime(tmp, '1')
 
 
 if __name__ == '__main__':
