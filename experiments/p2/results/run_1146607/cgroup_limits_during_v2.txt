@@ -1,0 +1,21 @@
+Tue Nov 17 18:55:15 CST 2026
+/sys/fs/cgroup/memory/slurm/uid_115021/job_1146607/step_96
+8589934592
+8589885440
+/sys/fs/cgroup/memory/slurm/uid_115021/job_1146607/step_98
+1073741824
+1077248
+/sys/fs/cgroup/memory/slurm/uid_115021/job_1146607/step_batch
+42949672960
+20704878592
+/sys/fs/cgroup/memory/slurm/uid_115021/job_1146607/step_extern
+42949672960
+1769472
+/sys/fs/cgroup/cpuset/slurm/uid_115021/job_1146607/step_96
+48-51
+/sys/fs/cgroup/cpuset/slurm/uid_115021/job_1146607/step_98
+32
+/sys/fs/cgroup/cpuset/slurm/uid_115021/job_1146607/step_batch
+32-39,48-55
+/sys/fs/cgroup/cpuset/slurm/uid_115021/job_1146607/step_extern
+32-39,48-55

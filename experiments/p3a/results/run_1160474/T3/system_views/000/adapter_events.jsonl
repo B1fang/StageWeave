@@ -1,0 +1,4 @@
+{"time": 1795005745.7249348, "kind": "operation_start", "mode": "select"}
+{"time": 1795005750.851455, "kind": "operation_complete", "mode": "select"}
+{"time": 1795005750.8531828, "kind": "operation_start", "mode": "capture_fp"}
+{"time": 1795005755.8989532, "kind": "operation_complete", "mode": "capture_fp"}

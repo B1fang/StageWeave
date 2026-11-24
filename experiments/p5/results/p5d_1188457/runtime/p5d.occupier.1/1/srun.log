@@ -1,0 +1,1 @@
+srun: Job step's --cpus-per-task value exceeds that of job (4 > 2). Job step may never run.

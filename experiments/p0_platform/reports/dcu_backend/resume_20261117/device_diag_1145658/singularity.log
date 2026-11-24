@@ -1,0 +1,92 @@
+{
+  "uid": 115021,
+  "gid": 115021,
+  "groups": [
+    39,
+    115021
+  ],
+  "environment": {
+    "HYDMI_LIB": "/opt/hyhal/lib/libhydmi.so",
+    "ROCR_VISIBLE_DEVICES": "0",
+    "HIP_VISIBLE_DEVICES": "0",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "LD_LIBRARY_PATH": "/opt/hyhal/lib:/opt/hyhal/lib64:/opt/hyhal/rocm_smi/lib:/opt/hyhal/hydm/lib:/opt/dtk/.hyhal/lib:/opt/dtk/.hyhal/lib64:/opt/dtk/.hyhal/rocm_smi/lib:/opt/dtk/.hyhal/hydm/lib:/opt/dtk/.hyhal/NanoLog/lib:/opt/ucx/lib:/opt/dtk/dcc/gcvm/lib:/opt/dtk/hip/lib:/opt/dtk/llvm/lib:/opt/dtk/lib:/opt/dtk/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/opt/dtk/dushmem/lib:/opt/dtk/opencl/lib:/opt/mpi/lib:/opt/hwloc/lib"
+  },
+  "devices": {
+    "/dev/null": "open OK",
+    "/dev/zero": "open OK",
+    "/dev/random": "open OK",
+    "/dev/urandom": "open OK",
+    "/dev/kfd": {
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/dev/kfd'"
+    },
+    "/dev/mkfd": {
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/dev/mkfd'"
+    },
+    "/dev/dri/renderD128": {
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/dev/dri/renderD128'"
+    },
+    "/dev/dri/renderD129": {
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/dev/dri/renderD129'"
+    },
+    "/dev/dri/renderD130": {
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/dev/dri/renderD130'"
+    },
+    "/dev/dri/renderD131": {
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/dev/dri/renderD131'"
+    },
+    "/dev/dri/renderD132": {
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/dev/dri/renderD132'"
+    },
+    "/dev/dri/renderD133": {
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/dev/dri/renderD133'"
+    },
+    "/dev/dri/renderD134": {
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/dev/dri/renderD134'"
+    },
+    "/dev/dri/renderD135": {
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/dev/dri/renderD135'"
+    }
+  },
+  "hip": {
+    "status": 100,
+    "count": 0,
+    "error": "no ROCm-capable device is detected"
+  }
+}
+loaded GPU libraries:
+7fa7ffa00000-7fa7ffa51000 r-xp 00000000 103:04 4194603                   /opt/hyhal/lib/libhydmi.so.1.5
+7fa7ffa51000-7fa7ffc51000 ---p 00051000 103:04 4194603                   /opt/hyhal/lib/libhydmi.so.1.5
+7fa7ffc51000-7fa7ffc52000 r--p 00051000 103:04 4194603                   /opt/hyhal/lib/libhydmi.so.1.5
+7fa7ffc52000-7fa7ffc53000 rw-p 00052000 103:04 4194603                   /opt/hyhal/lib/libhydmi.so.1.5
+7fa800600000-7fa80084f000 r-xp 00000000 103:04 4194598                   /opt/hyhal/lib/libhsa-runtime64.so.1.11.0
+7fa80084f000-7fa800a4e000 ---p 0024f000 103:04 4194598                   /opt/hyhal/lib/libhsa-runtime64.so.1.11.0
+7fa800a4e000-7fa800a58000 r--p 0024e000 103:04 4194598                   /opt/hyhal/lib/libhsa-runtime64.so.1.11.0
+7fa800a58000-7fa800ae2000 rw-p 00258000 103:04 4194598                   /opt/hyhal/lib/libhsa-runtime64.so.1.11.0
+7fa80a600000-7fa80a630000 r--p 00000000 07:00 9359                       /opt/dtk-26.04/hip/lib/libgalaxyhip.so.5.2.26045.2036-6492a726
+7fa80a630000-7fa80aedf000 r-xp 00030000 07:00 9359                       /opt/dtk-26.04/hip/lib/libgalaxyhip.so.5.2.26045.2036-6492a726
+7fa80aedf000-7fa80b1a0000 r--p 008df000 07:00 9359                       /opt/dtk-26.04/hip/lib/libgalaxyhip.so.5.2.26045.2036-6492a726
+7fa80b1a0000-7fa80b1a1000 ---p 00ba0000 07:00 9359                       /opt/dtk-26.04/hip/lib/libgalaxyhip.so.5.2.26045.2036-6492a726
+7fa80b1a1000-7fa80b1ab000 r--p 00ba0000 07:00 9359                       /opt/dtk-26.04/hip/lib/libgalaxyhip.so.5.2.26045.2036-6492a726
+7fa80b1ab000-7fa80b1be000 rw-p 00baa000 07:00 9359                       /opt/dtk-26.04/hip/lib/libgalaxyhip.so.5.2.26045.2036-6492a726
+{"torch": "2.9.0", "hip": "6.3.26024", "available": false, "count": 1, "visible_env": {"HIP_VISIBLE_DEVICES": "0", "ROCR_VISIBLE_DEVICES": "0", "CUDA_VISIBLE_DEVICES": "0"}}
+Traceback (most recent call last):
+  File "/public/home/scnethpc26111/stageweave-p0-20261116/device_diag_1145658/torch_smoke.used.py", line 11, in <module>
+    torch.cuda.init()  # Preserve the runtime's diagnostic rather than only a bool.
+  File "/usr/local/lib/python3.10/dist-packages/torch/cuda/__init__.py", line 379, in init
+    _lazy_init()
+  File "/usr/local/lib/python3.10/dist-packages/torch/cuda/__init__.py", line 410, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: No HIP GPUs are available
+srun: error: f11r2n19: task 0: Exited with exit code 1
+srun: Terminating StepId=1145658.2

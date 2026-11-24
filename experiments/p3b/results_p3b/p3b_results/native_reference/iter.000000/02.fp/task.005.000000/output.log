@@ -1,0 +1,137 @@
+ MAKE THE DIR         : OUT.ABACUS/
+ RUNNING WITH DEVICE  : CPU / Hygon C86 (OPN:7581B)
+ UNIFORM GRID DIM        : 54 * 54 * 54
+ UNIFORM GRID DIM(BIG)   : 54 * 54 * 54
+ DONE(0.073509   SEC) : SETUP UNITCELL
+ DONE(0.078621   SEC) : INIT K-POINTS
+ ---------------------------------------------------------
+ Self-consistent calculations for electrons
+ ---------------------------------------------------------
+ SPIN    KPOINTS         PROCESSORS  THREADS     
+ 1       1               1           1           
+ ---------------------------------------------------------
+ Use plane wave basis
+ ---------------------------------------------------------
+ ELEMENT NATOM       XC          
+ Si      16          
+ ---------------------------------------------------------
+ Initial plane wave basis and FFT box
+ ---------------------------------------------------------
+ DONE(0.081345   SEC) : INIT PLANEWAVE
+ DONE(0.125715   SEC) : LOCAL POTENTIAL
+ DONE(0.152316   SEC) : NON-LOCAL POTENTIAL
+ MEMORY FOR PSI (MB)  : 12.0762
+ DONE(0.152381   SEC) : INIT BASIS
+ -------------------------------------------
+ SELF-CONSISTENT : 
+ -------------------------------------------
+ START CHARGE      : atomic
+ DONE(1.0885     SEC) : INIT SCF
+ ITER       ETOT/eV          EDIFF/eV         DRHO     TIME/s
+ CG1     -1.69295472e+03   0.00000000e+00   7.9074e-01   7.98
+ CG2     -1.69555481e+03  -2.60008961e+00   4.7000e-02   3.62
+ CG3     -1.69569414e+03  -1.39322414e-01   6.1385e-03   4.19
+ CG4     -1.69571686e+03  -2.27193753e-02   3.5715e-04   3.79
+ CG5     -1.69571920e+03  -2.34280777e-03   1.2521e-04   4.81
+ CG6     -1.69571962e+03  -4.20916850e-04   9.6079e-06   3.66
+ CG7     -1.69571965e+03  -3.42813459e-05   5.7394e-07   4.12
+----------------------------------------------------------------
+ TOTAL-STRESS (KBAR)                                            
+----------------------------------------------------------------
+        62.1331640418        -1.0863703412        -0.7317288914 
+        -1.0863703412        70.4074351622        -2.9408497940 
+        -0.7317288914        -2.9408497940        70.9466827138 
+----------------------------------------------------------------
+ TOTAL-PRESSURE: 67.829094 KBAR
+
+TIME STATISTICS
+-----------------------------------------------------------------------------
+    CLASS_NAME                NAME             TIME/s  CALLS   AVG/s  PER/%  
+-----------------------------------------------------------------------------
+                   total                       33.66  15       2.24   100.00 
+ Driver            reading                     0.04   1        0.04   0.13   
+ Input_Conv        Convert                     0.00   1        0.00   0.00   
+ Driver            driver_line                 33.62  1        33.62  99.87  
+ UnitCell          check_tau                   0.00   1        0.00   0.00   
+ PW_Basis_Sup      setuptransform              0.00   1        0.00   0.01   
+ PW_Basis_Sup      distributeg                 0.00   1        0.00   0.00   
+ mymath            heapsort                    0.01   1        0.01   0.02   
+ Charge_Mixing     init_mixing                 0.00   2        0.00   0.00   
+ PW_Basis_K        setuptransform              0.00   1        0.00   0.01   
+ PW_Basis_K        distributeg                 0.00   1        0.00   0.00   
+ PW_Basis          setup_struc_factor          0.04   1        0.04   0.11   
+ ppcell_vl         init_vloc                   0.00   1        0.00   0.01   
+ ppcell_vnl        init                        0.00   1        0.00   0.01   
+ ppcell_vnl        init_vnl                    0.02   1        0.02   0.07   
+ WF_atomic         init_at_1                   0.00   1        0.00   0.00   
+ wavefunc          wfcinit                     0.00   1        0.00   0.00   
+ Ions              opt_ions                    33.50  1        33.50  99.53  
+ ESolver_KS_PW     runner                      33.15  1        33.15  98.46  
+ ESolver_KS_PW     before_scf                  0.94   1        0.94   2.78   
+ H_Ewald_pw        compute_ewald               0.00   1        0.00   0.01   
+ Charge            set_rho_core                0.00   1        0.00   0.00   
+ Charge            atomic_rho                  0.02   2        0.01   0.07   
+ PW_Basis_Sup      recip2real                  0.20   52       0.00   0.59   
+ PW_Basis_Sup      gathers_scatterp            0.01   52       0.00   0.04   
+ Potential         init_pot                    0.10   1        0.10   0.30   
+ Potential         update_from_charge          0.73   8        0.09   2.17   
+ Potential         cal_fixed_v                 0.00   1        0.00   0.01   
+ PotLocal          cal_fixed_v                 0.00   1        0.00   0.01   
+ Potential         cal_v_eff                   0.73   8        0.09   2.16   
+ H_Hartree_pw      v_hartree                   0.07   8        0.01   0.20   
+ PW_Basis_Sup      real2recip                  0.23   69       0.00   0.68   
+ PW_Basis_Sup      gatherp_scatters            0.01   69       0.00   0.02   
+ PotXC             cal_v_eff                   0.66   8        0.08   1.96   
+ XC_Functional     v_xc                        0.66   8        0.08   1.95   
+ Potential         interpolate_vrs             0.00   8        0.00   0.00   
+ PSIInit           initialize_psi              0.82   1        0.82   2.44   
+ Nonlocal          getvnl                      0.04   8        0.01   0.12   
+ pp_cell_vnl       getvnl                      0.04   8        0.01   0.12   
+ Structure_Factor  get_sk                      0.01   10       0.00   0.04   
+ DiagoIterAssist   diagH_subspace              4.70   7        0.67   13.95  
+ Operator          hPsi                        25.84  4018     0.01   76.77  
+ Operator          EkineticPW                  0.05   4018     0.00   0.14   
+ Operator          VeffPW                      20.50  4018     0.01   60.90  
+ PW_Basis_K        recip2real                  12.47  5803     0.00   37.04  
+ PW_Basis_K        gathers_scatterp            0.99   5803     0.00   2.94   
+ PW_Basis_K        real2recip                  9.04   4907     0.00   26.85  
+ PW_Basis_K        gatherp_scatters            0.14   4907     0.00   0.40   
+ Operator          NonlocalPW                  5.29   4018     0.00   15.70  
+ Nonlocal          add_nonlocal_pp             2.26   4018     0.00   6.70   
+ DiagoIterAssist   diagH_LAPACK                0.11   7        0.02   0.33   
+ ESolver_KS_PW     hamilt2density_single       31.44  7        4.49   93.41  
+ HSolverPW         solve                       31.44  7        4.49   93.39  
+ DiagoCG           diag_once                   25.58  7        3.65   75.98  
+ DiagoCG_New       spsi_func                   0.05   8022     0.00   0.16   
+ DiagoCG_New       hpsi_func                   21.82  4011     0.01   64.81  
+ ElecStatePW       psiToRho                    1.85   7        0.26   5.48   
+ Charge_Mixing     get_drho                    0.05   7        0.01   0.14   
+ Charge_Mixing     inner_product_recip_rho     0.00   7        0.00   0.00   
+ Charge            mix_rho                     0.03   6        0.01   0.10   
+ Charge            Broyden_mixing              0.00   6        0.00   0.01   
+ Charge_Mixing     inner_product_recip_hartree 0.00   30       0.00   0.01   
+ ESolver_KS_PW     after_scf                   0.04   1        0.04   0.11   
+ ModuleIO          write_rhog                  0.02   1        0.02   0.07   
+ Forces            cal_force                   0.14   1        0.14   0.41   
+ Forces            cal_force_loc               0.03   1        0.03   0.09   
+ Forces            cal_force_ew                0.03   1        0.03   0.08   
+ Forces            cal_force_nl                0.05   1        0.05   0.13   
+ FS_Nonlocal_tools cal_becp                    0.19   1        0.19   0.56   
+ Forces            cal_force_cc                0.00   1        0.00   0.00   
+ Forces            cal_force_scc               0.04   1        0.04   0.11   
+ Stress_PW         cal_stress                  0.22   1        0.22   0.65   
+ Stress_Func       stress_kin                  0.00   1        0.00   0.01   
+ Stress_Func       stress_har                  0.00   1        0.00   0.01   
+ Stress_Func       stress_ewa                  0.04   1        0.04   0.11   
+ Stress_Func       stress_gga                  0.05   1        0.05   0.15   
+ Stress_Func       stress_loc                  0.01   1        0.01   0.04   
+ Stress_Func       stress_cc                   0.00   1        0.00   0.00   
+ Stress_Func       stress_nl                   0.11   1        0.11   0.34   
+ ModuleIO          write_istate_info           0.01   1        0.01   0.02   
+-----------------------------------------------------------------------------
+
+
+ START  Time  : Thu Nov 19 01:05:17 2026
+ FINISH Time  : Thu Nov 19 01:05:50 2026
+ TOTAL  Time  : 33
+ SEE INFORMATION IN : OUT.ABACUS/

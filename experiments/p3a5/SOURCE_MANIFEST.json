@@ -1,0 +1,19 @@
+{
+  "taskbridge/strategy.py": "a2884792f79b6a6862a6526c7e24737b37c57dc1b95cdda739f8b147d09c56d8",
+  "taskbridge/dpgen.py": "ec7da9053162d2bdd828162dd372353983469e5d12cca7ee6dfe602e1e6b9c00",
+  "taskbridge/dynamic.py": "c099a3d530cd850d10d7a6d4f24a70edea466e87a46df6ef56450d0d1290dbf4",
+  "taskbridge/core.py": "0f384d6d2731cc79dfd9cfa3c827ac79392550381dc1bf0cb89182e4d340e213",
+  "taskbridge/__init__.py": "a00dfaab8ba193cbf40321960355e54e3c69ea3e9b8c8b0234aa0a75e30e7633",
+  "taskbridge/slurm.py": "d1007fd2038de7466ecaf341d9de58e52ddfd9e3b80758c5a4be7a0503206250",
+  "taskbridge/tests/test_slurm.py": "9607af5f5066f38e61cebffd69ddc9e930d0d0b792a6f5fe11a6cf7eaa3c9efa",
+  "taskbridge/tests/test_dynamic.py": "8dd0da1739d661275e0819de9361ad3ddcb69fa635f5ed20ab2c3b0fc23bf3c8",
+  "taskbridge/tests/test_bridge.py": "a8e371743f246cd4740d02bb1b8c2e145e4edfa6cfd85bd3d5c86edc3ce2cfc7",
+  "stageweave_p3a5/scripts/session_a5.sbatch": "2f91f80cf1ad9afae93ae0765765c96f5a927f8263a4fc43add45f71913b77e4",
+  "stageweave_p3a5/scripts/control.py": "4cd13643c617e84954a88d540c275239623fa1d5b49374bbb2c0ca4d9a8ee406",
+  "stageweave_p3a5/scripts/integration_a5.py": "fa1f1b63099a5ddc508cf69f0139df39eb6be7d8a806736126e54ef01b6ec3c9",
+  "stageweave_p3a5/scripts/step_runner.py": "cbfbfc4fd1d92d42a9ecdfde1d19079a85ef27d1a999098ba7d6481407cbaa43",
+  "stageweave_p3a5/scripts/verify_a5.sbatch": "a95e80d13e7ed4a42d78c3dc372b5bb83d253d37ed251f2f1667191f43addc59",
+  "stageweave_p3a5/scripts/step_launch.sh": "a4c41458373927e92bff1a8381e5de7c584aeb0b06ffd8b0e8fbe38244311bca",
+  "stageweave_p3a5/scripts/verify.py": "ea4bacc169af7ebd6f3a7b37eb75ed60a2e067c6b6192023ed88d667a12542a5",
+  "stageweave_p3a5/P3A5_REPORT.md": "e02f3b0955c66c8c80ff2e8df71ec7f66d59879b74418fb0ddfd51e2c90a6cbc"
+}

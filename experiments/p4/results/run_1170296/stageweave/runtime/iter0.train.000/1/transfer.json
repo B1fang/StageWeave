@@ -1,0 +1,48 @@
+{
+  "task_id": "iter0.train.000",
+  "attempt": 1,
+  "srun": [
+    "srun",
+    "--jobid=1170296",
+    "--exclusive",
+    "--exact",
+    "--mpi=none",
+    "--nodes=1",
+    "--ntasks=1",
+    "--cpus-per-task=8",
+    "--mem=20480M",
+    "--gres=dcu:1",
+    "--cpu-bind=cores",
+    "--nodelist=f11r2n11",
+    "bash",
+    "/public/home/scnethpc26111/stageweave_p4/scripts/step_launch.sh",
+    "/public/home/scnethpc26111/stageweave_p4/run_1170296/stageweave/runtime/iter0.train.000/1/step_spec.json"
+  ],
+  "resources": {
+    "cpus": 8,
+    "memory_mib": 20480,
+    "dcus": 1
+  },
+  "started": 1795082417.8137949,
+  "prepared": 1795082417.9220562,
+  "forward_common": [
+    "data.init/initial/type_map.raw",
+    "data.init/initial/set.000",
+    "data.init/initial/type.raw"
+  ],
+  "forward": [
+    "input.json"
+  ],
+  "native_cwd": "/public/home/scnethpc26111/stageweave_p4/run_1170296/stageweave/iter.000000/00.train/000",
+  "execution_cwd": "/public/home/scnethpc26111/stageweave_p4/run_1170296/stageweave/runtime/iter0.train.000/1/stage/000",
+  "backward": [
+    "lcurve.out",
+    "train.log",
+    "checkpoint",
+    "frozen_model.pth",
+    "model.ckpt.pt"
+  ],
+  "ended": 1795082488.8225465,
+  "exit_code": 0,
+  "outputs_validated": true
+}

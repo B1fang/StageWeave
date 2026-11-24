@@ -1,0 +1,52 @@
+{
+  "api_version": "1.0",
+  "deepmd_version": "3.1.2",
+  "train": {
+    "machine": {
+      "batch_type": "Shell",
+      "context_type": "LocalContext",
+      "local_root": "./",
+      "remote_root": "/public/home/scnethpc26111/stageweave-p0-20261116/minimal_case/dispatcher/train"
+    },
+    "resources": {
+      "number_node": 1,
+      "cpu_per_node": 2,
+      "gpu_per_node": 0,
+      "group_size": 1,
+      "para_deg": 1
+    },
+    "command": "srun --exclusive --exact --mpi=none -N1 -n1 -c2 --mem=5G --gres=none --cpu-bind=cores /public/home/scnethpc26111/stageweave-p0-20261116/runtime_bin/dp"
+  },
+  "model_devi": {
+    "machine": {
+      "batch_type": "Shell",
+      "context_type": "LocalContext",
+      "local_root": "./",
+      "remote_root": "/public/home/scnethpc26111/stageweave-p0-20261116/minimal_case/dispatcher/model_devi"
+    },
+    "resources": {
+      "number_node": 1,
+      "cpu_per_node": 2,
+      "gpu_per_node": 0,
+      "group_size": 1,
+      "para_deg": 1
+    },
+    "command": "srun --exclusive --exact --mpi=none -N1 -n1 -c2 --mem=5G --gres=none --cpu-bind=cores /public/home/scnethpc26111/stageweave-p0-20261116/runtime_bin/lmp"
+  },
+  "fp": {
+    "machine": {
+      "batch_type": "Shell",
+      "context_type": "LocalContext",
+      "local_root": "./",
+      "remote_root": "/public/home/scnethpc26111/stageweave-p0-20261116/minimal_case/dispatcher/fp"
+    },
+    "resources": {
+      "number_node": 1,
+      "cpu_per_node": 2,
+      "gpu_per_node": 0,
+      "group_size": 1,
+      "para_deg": 1
+    },
+    "command": "srun --exclusive --exact --mpi=none -N1 -n1 -c2 --mem=5G --gres=none --cpu-bind=cores /public/home/scnethpc26111/stageweave-p0-20261116/runtime_bin/sw_abacus"
+  }
+}

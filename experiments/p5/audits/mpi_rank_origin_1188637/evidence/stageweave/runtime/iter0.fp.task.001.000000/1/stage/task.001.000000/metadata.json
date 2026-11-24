@@ -1,0 +1,24 @@
+{
+  "start": 1795278952.0483813,
+  "mode": "fp_cpu",
+  "command": [
+    "/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/shared_stage/abacus_build/abacus_pw_serial"
+  ],
+  "pid": 2397883,
+  "affinity": [
+    112
+  ],
+  "env": {
+    "SLURM_JOB_ID": null,
+    "SLURM_STEP_ID": null,
+    "HIP_VISIBLE_DEVICES": "0",
+    "ROCR_VISIBLE_DEVICES": "0",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "OMP_NUM_THREADS": "1"
+  },
+  "cgroup": "13:rdma:/\n12:memory:/slurm/uid_115021/job_1188637/step_17/task_0\n11:blkio:/system.slice/slurmd.service\n10:perf_event:/\n9:pids:/system.slice/slurmd.service\n8:cpu,cpuacct:/slurm/uid_115021/job_1188637/step_17/task_0\n7:ioasids:/\n6:cpuset:/slurm/uid_115021/job_1188637/step_17\n5:hugetlb:/\n4:freezer:/slurm/uid_115021/job_1188637/step_17\n3:devices:/slurm/uid_115021/job_1188637/step_17/task_0\n2:net_cls,net_prio:/\n1:name=systemd:/system.slice/slurmd.service\n",
+  "end": 1795278956.6900072,
+  "exit_code": 0,
+  "maxrss_kib": 149352,
+  "wall_s": 4.641625881195068
+}

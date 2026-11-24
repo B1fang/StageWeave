@@ -1,0 +1,188 @@
+[
+  {
+    "case": "stageweave_p3c/tie_fix/case_1166835",
+    "task_count": 40,
+    "makespan_task_span_s": 1011.8283851146698,
+    "epochs": 1739,
+    "first_selected": [
+      "iter0.md.task.000.000000",
+      "iter0.md.task.000.000001"
+    ],
+    "systems": {
+      "0": {
+        "last_md_completed": 1795064144.2336206,
+        "fp_registered": 1795064154.947556,
+        "fp_started": 1795064155.4986453,
+        "fp_ended": 1795064247.9868767
+      },
+      "1": {
+        "last_md_completed": 1795064266.8967054,
+        "fp_registered": 1795064277.690686,
+        "fp_started": 1795064278.2371814,
+        "fp_ended": 1795064314.5138319
+      },
+      "2": {
+        "last_md_completed": 1795064388.4088,
+        "fp_registered": 1795064399.242627,
+        "fp_started": 1795064399.7892385,
+        "fp_ended": 1795064436.3564568
+      },
+      "3": {
+        "last_md_completed": 1795064508.5398765,
+        "fp_registered": 1795064519.4880426,
+        "fp_started": 1795064520.033025,
+        "fp_ended": 1795064559.931298
+      },
+      "4": {
+        "last_md_completed": 1795064629.816119,
+        "fp_registered": 1795064640.6037226,
+        "fp_started": 1795064641.1491144,
+        "fp_ended": 1795064677.6639714
+      },
+      "5": {
+        "last_md_completed": 1795064749.857553,
+        "fp_registered": 1795064760.834531,
+        "fp_started": 1795064761.3787532,
+        "fp_ended": 1795064798.3726563
+      },
+      "6": {
+        "last_md_completed": 1795064869.0390878,
+        "fp_registered": 1795064879.9066718,
+        "fp_started": 1795064880.448109,
+        "fp_ended": 1795064916.2753856
+      },
+      "7": {
+        "last_md_completed": 1795064987.7540483,
+        "fp_registered": 1795064998.3931837,
+        "fp_started": 1795064998.9352803,
+        "fp_ended": 1795065036.6757727
+      }
+    },
+    "eta_mape": 0.4064798596709716,
+    "cold_start": 3
+  },
+  {
+    "case": "stageweave_p3c/tie_fix/case_1166836",
+    "task_count": 40,
+    "makespan_task_span_s": 1016.179678440094,
+    "epochs": 1768,
+    "first_selected": [
+      "iter0.md.task.000.000000",
+      "iter0.md.task.000.000001"
+    ],
+    "systems": {
+      "0": {
+        "last_md_completed": 1795064144.3239982,
+        "fp_registered": 1795064155.054147,
+        "fp_started": 1795064155.593139,
+        "fp_ended": 1795064247.8339317
+      },
+      "1": {
+        "last_md_completed": 1795064268.0703208,
+        "fp_registered": 1795064278.8648098,
+        "fp_started": 1795064279.4016857,
+        "fp_ended": 1795064315.1422648
+      },
+      "2": {
+        "last_md_completed": 1795064387.9677927,
+        "fp_registered": 1795064398.8924336,
+        "fp_started": 1795064399.442357,
+        "fp_ended": 1795064435.7239316
+      },
+      "3": {
+        "last_md_completed": 1795064508.0225558,
+        "fp_registered": 1795064518.817577,
+        "fp_started": 1795064519.351784,
+        "fp_ended": 1795064559.1261916
+      },
+      "4": {
+        "last_md_completed": 1795064628.7512488,
+        "fp_registered": 1795064639.5418217,
+        "fp_started": 1795064640.0749419,
+        "fp_ended": 1795064677.1841497
+      },
+      "5": {
+        "last_md_completed": 1795064749.647655,
+        "fp_registered": 1795064760.2581367,
+        "fp_started": 1795064760.7903893,
+        "fp_ended": 1795064797.512013
+      },
+      "6": {
+        "last_md_completed": 1795064870.1373003,
+        "fp_registered": 1795064881.0400546,
+        "fp_started": 1795064881.571024,
+        "fp_ended": 1795064917.715465
+      },
+      "7": {
+        "last_md_completed": 1795064990.847032,
+        "fp_registered": 1795065001.75018,
+        "fp_started": 1795065002.297282,
+        "fp_ended": 1795065040.5015054
+      }
+    },
+    "eta_mape": 0.4073333893879273,
+    "cold_start": 3
+  },
+  {
+    "case": "stageweave_p3c/tie_fix/case_1166837",
+    "task_count": 40,
+    "makespan_task_span_s": 999.4414801597595,
+    "epochs": 1728,
+    "first_selected": [
+      "iter0.md.task.000.000000",
+      "iter0.md.task.000.000001"
+    ],
+    "systems": {
+      "0": {
+        "last_md_completed": 1795064144.7763386,
+        "fp_registered": 1795064155.5700433,
+        "fp_started": 1795064156.1119905,
+        "fp_ended": 1795064248.3099918
+      },
+      "1": {
+        "last_md_completed": 1795064266.528301,
+        "fp_registered": 1795064277.185899,
+        "fp_started": 1795064277.7279282,
+        "fp_ended": 1795064313.1185958
+      },
+      "2": {
+        "last_md_completed": 1795064385.3613036,
+        "fp_registered": 1795064396.2115128,
+        "fp_started": 1795064396.7528994,
+        "fp_ended": 1795064433.6770496
+      },
+      "3": {
+        "last_md_completed": 1795064503.1255057,
+        "fp_registered": 1795064513.844773,
+        "fp_started": 1795064514.3832223,
+        "fp_ended": 1795064553.9214423
+      },
+      "4": {
+        "last_md_completed": 1795064622.1968272,
+        "fp_registered": 1795064632.960913,
+        "fp_started": 1795064633.49695,
+        "fp_ended": 1795064670.2983418
+      },
+      "5": {
+        "last_md_completed": 1795064739.5118685,
+        "fp_registered": 1795064750.3750591,
+        "fp_started": 1795064750.9122095,
+        "fp_ended": 1795064787.6418376
+      },
+      "6": {
+        "last_md_completed": 1795064856.7585413,
+        "fp_registered": 1795064867.4803932,
+        "fp_started": 1795064868.0139456,
+        "fp_ended": 1795064904.1922758
+      },
+      "7": {
+        "last_md_completed": 1795064975.1749222,
+        "fp_registered": 1795064985.8908732,
+        "fp_started": 1795064986.4265509,
+        "fp_ended": 1795065024.567162
+      }
+    },
+    "eta_mape": 0.4072559511562658,
+    "cold_start": 3
+  }
+]

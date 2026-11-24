@@ -1,0 +1,738 @@
+{
+    "total": 86.3815,
+    "sub": [
+        {
+            "class_name": "Charge",
+            "sub": [
+                {
+                "name": "Broyden_mixing",
+                "cpu_second": 0.00903599999999471,
+                "calls": 6,
+                "cpu_second_per_call": 0.001505999999999,
+                "cpu_second_per_total": 0.000104605680690
+                },
+                {
+                "name": "atomic_rho",
+                "cpu_second": 0.0487000000000105,
+                "calls": 2,
+                "cpu_second_per_call": 0.024350000000005,
+                "cpu_second_per_total": 0.000563777849671
+                },
+                {
+                "name": "mix_rho",
+                "cpu_second": 0.0680499999999924,
+                "calls": 6,
+                "cpu_second_per_call": 0.011341666666665,
+                "cpu_second_per_total": 0.000787784038400
+                },
+                {
+                "name": "set_rho_core",
+                "cpu_second": 0.000151000000000012,
+                "calls": 1,
+                "cpu_second_per_call": 0.000151000000000,
+                "cpu_second_per_total": 0.000001748058630
+                }
+            ]
+        },
+        {
+            "class_name": "Charge_Mixing",
+            "sub": [
+                {
+                "name": "get_drho",
+                "cpu_second": 0.108232999999995,
+                "calls": 8,
+                "cpu_second_per_call": 0.013529124999999,
+                "cpu_second_per_total": 0.001252964435388
+                },
+                {
+                "name": "init_mixing",
+                "cpu_second": 4.49999999998646e-05,
+                "calls": 2,
+                "cpu_second_per_call": 0.000022500000000,
+                "cpu_second_per_total": 0.000000520944625
+                },
+                {
+                "name": "inner_product_recip_hartree",
+                "cpu_second": 0.00815300000004271,
+                "calls": 30,
+                "cpu_second_per_call": 0.000271766666668,
+                "cpu_second_per_total": 0.000094383589495
+                },
+                {
+                "name": "inner_product_recip_rho",
+                "cpu_second": 0.00230399999998099,
+                "calls": 8,
+                "cpu_second_per_call": 0.000287999999998,
+                "cpu_second_per_total": 0.000026672364797
+                }
+            ]
+        },
+        {
+            "class_name": "DiagoCG",
+            "sub": [
+                {
+                "name": "diag_once",
+                "cpu_second": 68.978017,
+                "calls": 8,
+                "cpu_second_per_call": 8.622252124999999,
+                "cpu_second_per_total": 0.798527271022784
+                }
+            ]
+        },
+        {
+            "class_name": "DiagoCG_New",
+            "sub": [
+                {
+                "name": "hpsi_func",
+                "cpu_second": 60.7537219999998,
+                "calls": 4622,
+                "cpu_second_per_call": 0.013144466032021,
+                "cpu_second_per_total": 0.703318331594495
+                },
+                {
+                "name": "spsi_func",
+                "cpu_second": 0.120146000001233,
+                "calls": 9244,
+                "cpu_second_per_call": 0.000012997187365,
+                "cpu_second_per_total": 0.001390875842448
+                }
+            ]
+        },
+        {
+            "class_name": "DiagoIterAssist",
+            "sub": [
+                {
+                "name": "diagH_LAPACK",
+                "cpu_second": 0.113323000000014,
+                "calls": 7,
+                "cpu_second_per_call": 0.016189000000002,
+                "cpu_second_per_total": 0.001311889060744
+                },
+                {
+                "name": "diagH_subspace",
+                "cpu_second": 9.469879,
+                "calls": 7,
+                "cpu_second_per_call": 1.352839857142857,
+                "cpu_second_per_total": 0.109628501422214
+                }
+            ]
+        },
+        {
+            "class_name": "Driver",
+            "sub": [
+                {
+                "name": "driver_line",
+                "cpu_second": 86.336919,
+                "calls": 1,
+                "cpu_second_per_call": 86.336918999999995,
+                "cpu_second_per_total": 0.999483419733350
+                },
+                {
+                "name": "reading",
+                "cpu_second": 0.044524,
+                "calls": 1,
+                "cpu_second_per_call": 0.044524000000000,
+                "cpu_second_per_total": 0.000515434188475
+                }
+            ]
+        },
+        {
+            "class_name": "ESolver_KS_PW",
+            "sub": [
+                {
+                "name": "after_scf",
+                "cpu_second": 0.0626820000000095,
+                "calls": 1,
+                "cpu_second_per_call": 0.062682000000009,
+                "cpu_second_per_total": 0.000725641132917
+                },
+                {
+                "name": "before_scf",
+                "cpu_second": 1.807237,
+                "calls": 1,
+                "cpu_second_per_call": 1.807237000000000,
+                "cpu_second_per_total": 0.020921564470336
+                },
+                {
+                "name": "hamilt2density_single",
+                "cpu_second": 81.351735,
+                "calls": 8,
+                "cpu_second_per_call": 10.168966875000002,
+                "cpu_second_per_total": 0.941772201751157
+                },
+                {
+                "name": "runner",
+                "cpu_second": 84.676009,
+                "calls": 1,
+                "cpu_second_per_call": 84.676009000000008,
+                "cpu_second_per_total": 0.980255816688246
+                }
+            ]
+        },
+        {
+            "class_name": "ElecStatePW",
+            "sub": [
+                {
+                "name": "psiToRho",
+                "cpu_second": 4.11918300000001,
+                "calls": 8,
+                "cpu_second_per_call": 0.514897875000002,
+                "cpu_second_per_total": 0.047685916512118
+                }
+            ]
+        },
+        {
+            "class_name": "FS_Nonlocal_tools",
+            "sub": [
+                {
+                "name": "cal_becp",
+                "cpu_second": 0.64555,
+                "calls": 1,
+                "cpu_second_per_call": 0.645550000000000,
+                "cpu_second_per_total": 0.007473240058623
+                }
+            ]
+        },
+        {
+            "class_name": "Forces",
+            "sub": [
+                {
+                "name": "cal_force",
+                "cpu_second": 0.591036000000003,
+                "calls": 1,
+                "cpu_second_per_call": 0.591036000000003,
+                "cpu_second_per_total": 0.006842156163408
+                },
+                {
+                "name": "cal_force_cc",
+                "cpu_second": 9.99999997475243e-07,
+                "calls": 1,
+                "cpu_second_per_call": 0.000000999999997,
+                "cpu_second_per_total": 0.000000011576547
+                },
+                {
+                "name": "cal_force_ew",
+                "cpu_second": 0.100487999999999,
+                "calls": 1,
+                "cpu_second_per_call": 0.100487999999999,
+                "cpu_second_per_total": 0.001163304077160
+                },
+                {
+                "name": "cal_force_loc",
+                "cpu_second": 0.108290999999994,
+                "calls": 1,
+                "cpu_second_per_call": 0.108290999999994,
+                "cpu_second_per_total": 0.001253635875127
+                },
+                {
+                "name": "cal_force_nl",
+                "cpu_second": 0.259080999999995,
+                "calls": 1,
+                "cpu_second_per_call": 0.259080999999995,
+                "cpu_second_per_total": 0.002999263430606
+                },
+                {
+                "name": "cal_force_scc",
+                "cpu_second": 0.122904000000005,
+                "calls": 1,
+                "cpu_second_per_call": 0.122904000000005,
+                "cpu_second_per_total": 0.001422803959670
+                }
+            ]
+        },
+        {
+            "class_name": "HSolverPW",
+            "sub": [
+                {
+                "name": "solve",
+                "cpu_second": 81.33966,
+                "calls": 8,
+                "cpu_second_per_call": 10.167457499999999,
+                "cpu_second_per_total": 0.941632414943461
+                }
+            ]
+        },
+        {
+            "class_name": "H_Ewald_pw",
+            "sub": [
+                {
+                "name": "compute_ewald",
+                "cpu_second": 0.00590099999999999,
+                "calls": 1,
+                "cpu_second_per_call": 0.005901000000000,
+                "cpu_second_per_total": 0.000068313205152
+                }
+            ]
+        },
+        {
+            "class_name": "H_Hartree_pw",
+            "sub": [
+                {
+                "name": "v_hartree",
+                "cpu_second": 0.127474999999997,
+                "calls": 8,
+                "cpu_second_per_call": 0.015934375000000,
+                "cpu_second_per_total": 0.001475720357018
+                }
+            ]
+        },
+        {
+            "class_name": "Input_Conv",
+            "sub": [
+                {
+                "name": "Convert",
+                "cpu_second": 8.00000000000106e-06,
+                "calls": 1,
+                "cpu_second_per_call": 0.000008000000000,
+                "cpu_second_per_total": 0.000000092612378
+                }
+            ]
+        },
+        {
+            "class_name": "Ions",
+            "sub": [
+                {
+                "name": "opt_ions",
+                "cpu_second": 86.104229,
+                "calls": 1,
+                "cpu_second_per_call": 86.104229000000004,
+                "cpu_second_per_total": 0.996789672960457
+                }
+            ]
+        },
+        {
+            "class_name": "ModuleIO",
+            "sub": [
+                {
+                "name": "write_istate_info",
+                "cpu_second": 0.00585200000000441,
+                "calls": 1,
+                "cpu_second_per_call": 0.005852000000004,
+                "cpu_second_per_total": 0.000067745954338
+                },
+                {
+                "name": "write_rhog",
+                "cpu_second": 0.0321890000000025,
+                "calls": 1,
+                "cpu_second_per_call": 0.032189000000002,
+                "cpu_second_per_total": 0.000372637478502
+                }
+            ]
+        },
+        {
+            "class_name": "Nonlocal",
+            "sub": [
+                {
+                "name": "add_nonlocal_pp",
+                "cpu_second": 11.5973530000001,
+                "calls": 4629,
+                "cpu_second_per_call": 0.002505368978181,
+                "cpu_second_per_total": 0.134257304645014
+                },
+                {
+                "name": "getvnl",
+                "cpu_second": 0.153336999999999,
+                "calls": 9,
+                "cpu_second_per_call": 0.017037444444444,
+                "cpu_second_per_total": 0.001775113021252
+                }
+            ]
+        },
+        {
+            "class_name": "Operator",
+            "sub": [
+                {
+                "name": "EkineticPW",
+                "cpu_second": 0.0948529999998758,
+                "calls": 4629,
+                "cpu_second_per_call": 0.000020491034781,
+                "cpu_second_per_total": 0.001098070233568
+                },
+                {
+                "name": "NonlocalPW",
+                "cpu_second": 24.3021729999997,
+                "calls": 4629,
+                "cpu_second_per_call": 0.005249983365738,
+                "cpu_second_per_total": 0.281335253311405
+                },
+                {
+                "name": "VeffPW",
+                "cpu_second": 44.665209,
+                "calls": 4629,
+                "cpu_second_per_call": 0.009648997407647,
+                "cpu_second_per_total": 0.517068901131679
+                },
+                {
+                "name": "hPsi",
+                "cpu_second": 69.0775719999997,
+                "calls": 4629,
+                "cpu_second_per_call": 0.014922785050767,
+                "cpu_second_per_total": 0.799679774181383
+                }
+            ]
+        },
+        {
+            "class_name": "PSIInit",
+            "sub": [
+                {
+                "name": "initialize_psi",
+                "cpu_second": 1.578254,
+                "calls": 1,
+                "cpu_second_per_call": 1.578254000000000,
+                "cpu_second_per_total": 0.018270731957992
+                }
+            ]
+        },
+        {
+            "class_name": "PW_Basis",
+            "sub": [
+                {
+                "name": "setup_struc_factor",
+                "cpu_second": 0.121749,
+                "calls": 1,
+                "cpu_second_per_call": 0.121749000000000,
+                "cpu_second_per_total": 0.001409433047630
+                }
+            ]
+        },
+        {
+            "class_name": "PW_Basis_K",
+            "sub": [
+                {
+                "name": "distributeg",
+                "cpu_second": 0.000910000000000008,
+                "calls": 1,
+                "cpu_second_per_call": 0.000910000000000,
+                "cpu_second_per_total": 0.000010534657971
+                },
+                {
+                "name": "gatherp_scatters",
+                "cpu_second": 0.237552000000159,
+                "calls": 5518,
+                "cpu_second_per_call": 0.000043050380573,
+                "cpu_second_per_total": 0.002750031945484
+                },
+                {
+                "name": "gathers_scatterp",
+                "cpu_second": 2.04546799999979,
+                "calls": 6542,
+                "cpu_second_per_call": 0.000312667074289,
+                "cpu_second_per_total": 0.023679456891378
+                },
+                {
+                "name": "real2recip",
+                "cpu_second": 19.9268570000002,
+                "calls": 5518,
+                "cpu_second_per_call": 0.003611246284886,
+                "cpu_second_per_total": 0.230684201029894
+                },
+                {
+                "name": "recip2real",
+                "cpu_second": 26.980291,
+                "calls": 6542,
+                "cpu_second_per_call": 0.004124165545705,
+                "cpu_second_per_total": 0.312338612802259
+                },
+                {
+                "name": "setuptransform",
+                "cpu_second": 0.002891,
+                "calls": 1,
+                "cpu_second_per_call": 0.002891000000000,
+                "cpu_second_per_total": 0.000033467798016
+                }
+            ]
+        },
+        {
+            "class_name": "PW_Basis_Sup",
+            "sub": [
+                {
+                "name": "distributeg",
+                "cpu_second": 0.00135,
+                "calls": 1,
+                "cpu_second_per_call": 0.001350000000000,
+                "cpu_second_per_total": 0.000015628338749
+                },
+                {
+                "name": "gatherp_scatters",
+                "cpu_second": 0.0149280000000521,
+                "calls": 71,
+                "cpu_second_per_call": 0.000210253521127,
+                "cpu_second_per_total": 0.000172814696918
+                },
+                {
+                "name": "gathers_scatterp",
+                "cpu_second": 0.0254399999999899,
+                "calls": 52,
+                "cpu_second_per_call": 0.000489230769231,
+                "cpu_second_per_total": 0.000294507361306
+                },
+                {
+                "name": "real2recip",
+                "cpu_second": 0.467466000000034,
+                "calls": 71,
+                "cpu_second_per_call": 0.006584028169015,
+                "cpu_second_per_total": 0.005411642223289
+                },
+                {
+                "name": "recip2real",
+                "cpu_second": 0.390367999999976,
+                "calls": 52,
+                "cpu_second_per_call": 0.007507076923076,
+                "cpu_second_per_total": 0.004519113585631
+                },
+                {
+                "name": "setuptransform",
+                "cpu_second": 0.006492,
+                "calls": 1,
+                "cpu_second_per_call": 0.006492000000000,
+                "cpu_second_per_total": 0.000075154944560
+                }
+            ]
+        },
+        {
+            "class_name": "PotLocal",
+            "sub": [
+                {
+                "name": "cal_fixed_v",
+                "cpu_second": 0.00843100000000002,
+                "calls": 1,
+                "cpu_second_per_call": 0.008431000000000,
+                "cpu_second_per_total": 0.000097601869622
+                }
+            ]
+        },
+        {
+            "class_name": "PotXC",
+            "sub": [
+                {
+                "name": "cal_v_eff",
+                "cpu_second": 1.30855100000001,
+                "calls": 8,
+                "cpu_second_per_call": 0.163568875000001,
+                "cpu_second_per_total": 0.015148502442802
+                }
+            ]
+        },
+        {
+            "class_name": "Potential",
+            "sub": [
+                {
+                "name": "cal_fixed_v",
+                "cpu_second": 0.00860499999999997,
+                "calls": 1,
+                "cpu_second_per_call": 0.008605000000000,
+                "cpu_second_per_total": 0.000099616188838
+                },
+                {
+                "name": "cal_v_eff",
+                "cpu_second": 1.44106200000001,
+                "calls": 8,
+                "cpu_second_per_call": 0.180132750000002,
+                "cpu_second_per_total": 0.016682522291626
+                },
+                {
+                "name": "init_pot",
+                "cpu_second": 0.19584,
+                "calls": 1,
+                "cpu_second_per_call": 0.195840000000000,
+                "cpu_second_per_total": 0.002267151007793
+                },
+                {
+                "name": "interpolate_vrs",
+                "cpu_second": 0.00168000000000434,
+                "calls": 8,
+                "cpu_second_per_call": 0.000210000000001,
+                "cpu_second_per_total": 0.000019448599332
+                },
+                {
+                "name": "update_from_charge",
+                "cpu_second": 1.45138399999999,
+                "calls": 8,
+                "cpu_second_per_call": 0.181422999999999,
+                "cpu_second_per_total": 0.016802015412042
+                }
+            ]
+        },
+        {
+            "class_name": "Stress_Func",
+            "sub": [
+                {
+                "name": "stress_cc",
+                "cpu_second": 9.99999997475243e-07,
+                "calls": 1,
+                "cpu_second_per_call": 0.000000999999997,
+                "cpu_second_per_total": 0.000000011576547
+                },
+                {
+                "name": "stress_ewa",
+                "cpu_second": 0.109983,
+                "calls": 1,
+                "cpu_second_per_call": 0.109983000000000,
+                "cpu_second_per_total": 0.001273223393025
+                },
+                {
+                "name": "stress_gga",
+                "cpu_second": 0.104366999999996,
+                "calls": 1,
+                "cpu_second_per_call": 0.104366999999996,
+                "cpu_second_per_total": 0.001208209503831
+                },
+                {
+                "name": "stress_har",
+                "cpu_second": 0.00956800000000158,
+                "calls": 1,
+                "cpu_second_per_call": 0.009568000000002,
+                "cpu_second_per_total": 0.000110764403812
+                },
+                {
+                "name": "stress_kin",
+                "cpu_second": 0.00674899999999923,
+                "calls": 1,
+                "cpu_second_per_call": 0.006748999999999,
+                "cpu_second_per_total": 0.000078130117196
+                },
+                {
+                "name": "stress_loc",
+                "cpu_second": 0.0325670000000002,
+                "calls": 1,
+                "cpu_second_per_call": 0.032567000000000,
+                "cpu_second_per_total": 0.000377013413352
+                },
+                {
+                "name": "stress_nl",
+                "cpu_second": 0.57312499999999,
+                "calls": 1,
+                "cpu_second_per_call": 0.573124999999990,
+                "cpu_second_per_total": 0.006634808626130
+                }
+            ]
+        },
+        {
+            "class_name": "Stress_PW",
+            "sub": [
+                {
+                "name": "cal_stress",
+                "cpu_second": 0.836468999999994,
+                "calls": 1,
+                "cpu_second_per_call": 0.836468999999994,
+                "cpu_second_per_total": 0.009683422877540
+                }
+            ]
+        },
+        {
+            "class_name": "Structure_Factor",
+            "sub": [
+                {
+                "name": "get_sk",
+                "cpu_second": 0.0589769999999848,
+                "calls": 11,
+                "cpu_second_per_call": 0.005361545454544,
+                "cpu_second_per_total": 0.000682750025462
+                }
+            ]
+        },
+        {
+            "class_name": "UnitCell",
+            "sub": [
+                {
+                "name": "check_tau",
+                "cpu_second": 5.99999999999906e-06,
+                "calls": 1,
+                "cpu_second_per_call": 0.000006000000000,
+                "cpu_second_per_total": 0.000000069459283
+                }
+            ]
+        },
+        {
+            "class_name": "WF_atomic",
+            "sub": [
+                {
+                "name": "init_at_1",
+                "cpu_second": 1.30000000000408e-05,
+                "calls": 1,
+                "cpu_second_per_call": 0.000013000000000,
+                "cpu_second_per_total": 0.000000150495114
+                }
+            ]
+        },
+        {
+            "class_name": "XC_Functional",
+            "sub": [
+                {
+                "name": "v_xc",
+                "cpu_second": 1.30662700000002,
+                "calls": 8,
+                "cpu_second_per_call": 0.163328375000002,
+                "cpu_second_per_total": 0.015126229165949
+                }
+            ]
+        },
+        {
+            "class_name": "mymath",
+            "sub": [
+                {
+                "name": "heapsort",
+                "cpu_second": 0.01524,
+                "calls": 1,
+                "cpu_second_per_call": 0.015240000000000,
+                "cpu_second_per_total": 0.000176426579651
+                }
+            ]
+        },
+        {
+            "class_name": "pp_cell_vnl",
+            "sub": [
+                {
+                "name": "getvnl",
+                "cpu_second": 0.153315,
+                "calls": 9,
+                "cpu_second_per_call": 0.017035000000000,
+                "cpu_second_per_total": 0.001774858337213
+                }
+            ]
+        },
+        {
+            "class_name": "ppcell_vl",
+            "sub": [
+                {
+                "name": "init_vloc",
+                "cpu_second": 0.011439,
+                "calls": 1,
+                "cpu_second_per_call": 0.011439000000000,
+                "cpu_second_per_total": 0.000132424123663
+                }
+            ]
+        },
+        {
+            "class_name": "ppcell_vnl",
+            "sub": [
+                {
+                "name": "init",
+                "cpu_second": 0.010813,
+                "calls": 1,
+                "cpu_second_per_call": 0.010813000000000,
+                "cpu_second_per_total": 0.000125177205102
+                },
+                {
+                "name": "init_vnl",
+                "cpu_second": 0.023134,
+                "calls": 1,
+                "cpu_second_per_call": 0.023134000000000,
+                "cpu_second_per_total": 0.000267811843414
+                }
+            ]
+        },
+        {
+            "class_name": "wavefunc",
+            "sub": [
+                {
+                "name": "wfcinit",
+                "cpu_second": 8.99999999998125e-06,
+                "calls": 1,
+                "cpu_second_per_call": 0.000009000000000,
+                "cpu_second_per_total": 0.000000104188925
+                }
+            ]
+        }
+    ]
+}

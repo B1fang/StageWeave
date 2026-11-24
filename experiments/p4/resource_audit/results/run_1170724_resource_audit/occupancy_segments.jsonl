@@ -1,0 +1,83 @@
+{"active": ["iter0.train.000"], "duration_s": 0.15352630615234375, "end": 1795085581.5822709, "start": 1795085581.4287446, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.train.001", "iter0.train.000"], "duration_s": 71.81264233589172, "end": 1795085653.3949132, "start": 1795085581.5822709, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.train.000"], "duration_s": 2.1561098098754883, "end": 1795085655.551023, "start": 1795085653.3949132, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": [], "duration_s": 16.520515203475952, "end": 1795085672.0715382, "start": 1795085655.551023, "used": {"cpus": 0, "dcus": 0, "memory_mib": 0}}
+{"active": ["iter0.md.task.000.000000"], "duration_s": 0.09274554252624512, "end": 1795085672.1642838, "start": 1795085672.0715382, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.md.task.000.000001", "iter0.md.task.000.000000"], "duration_s": 50.48501968383789, "end": 1795085722.6493034, "start": 1795085672.1642838, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.md.task.000.000000"], "duration_s": 0.09253311157226562, "end": 1795085722.7418365, "start": 1795085722.6493034, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.md.task.000.000000", "iter0.md.task.000.000002"], "duration_s": 1.0297291278839111, "end": 1795085723.7715657, "start": 1795085722.7418365, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.md.task.000.000002"], "duration_s": 0.10341811180114746, "end": 1795085723.8749838, "start": 1795085723.7715657, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.md.task.000.000003", "iter0.md.task.000.000002"], "duration_s": 51.539374589920044, "end": 1795085775.4143584, "start": 1795085723.8749838, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.md.task.000.000002"], "duration_s": 0.09778165817260742, "end": 1795085775.51214, "start": 1795085775.4143584, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.md.task.000.000002", "iter0.md.task.001.000000"], "duration_s": 0.3328390121459961, "end": 1795085775.844979, "start": 1795085775.51214, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.md.task.001.000000"], "duration_s": 0.10029053688049316, "end": 1795085775.9452696, "start": 1795085775.844979, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.md.task.001.000000", "iter0.md.task.001.000001"], "duration_s": 50.75148558616638, "end": 1795085826.6967552, "start": 1795085775.9452696, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.md.task.001.000001"], "duration_s": 0.10827994346618652, "end": 1795085826.805035, "start": 1795085826.6967552, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.md.task.001.000001", "iter0.md.task.001.000002"], "duration_s": 0.8470361232757568, "end": 1795085827.6520712, "start": 1795085826.805035, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.md.task.001.000002"], "duration_s": 0.09874939918518066, "end": 1795085827.7508206, "start": 1795085827.6520712, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.md.task.001.000003", "iter0.md.task.001.000002"], "duration_s": 50.46093416213989, "end": 1795085878.2117548, "start": 1795085827.7508206, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.md.task.001.000002"], "duration_s": 0.09609174728393555, "end": 1795085878.3078465, "start": 1795085878.2117548, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.md.task.001.000002", "iter0.md.task.002.000000"], "duration_s": 0.3098475933074951, "end": 1795085878.6176941, "start": 1795085878.3078465, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.md.task.002.000000"], "duration_s": 0.09808802604675293, "end": 1795085878.7157822, "start": 1795085878.6176941, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.md.task.002.000000", "iter0.md.task.002.000001"], "duration_s": 51.50896072387695, "end": 1795085930.224743, "start": 1795085878.7157822, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.md.task.002.000001"], "duration_s": 0.10759806632995605, "end": 1795085930.332341, "start": 1795085930.224743, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.md.task.002.000001", "iter0.md.task.002.000002"], "duration_s": 0.5560581684112549, "end": 1795085930.8883991, "start": 1795085930.332341, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.md.task.002.000002"], "duration_s": 0.0938410758972168, "end": 1795085930.9822402, "start": 1795085930.8883991, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.md.task.002.000003", "iter0.md.task.002.000002"], "duration_s": 50.794724464416504, "end": 1795085981.7769647, "start": 1795085930.9822402, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.md.task.002.000002"], "duration_s": 0.10258340835571289, "end": 1795085981.879548, "start": 1795085981.7769647, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.md.task.002.000002", "iter0.md.task.003.000000"], "duration_s": 0.33284974098205566, "end": 1795085982.2123978, "start": 1795085981.879548, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.md.task.003.000000"], "duration_s": 0.10479974746704102, "end": 1795085982.3171976, "start": 1795085982.2123978, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.md.task.003.000000", "iter0.md.task.003.000001"], "duration_s": 52.20086145401001, "end": 1795086034.518059, "start": 1795085982.3171976, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.md.task.003.000001"], "duration_s": 0.0727851390838623, "end": 1795086034.5908442, "start": 1795086034.518059, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": [], "duration_s": 0.09106779098510742, "end": 1795086034.681912, "start": 1795086034.5908442, "used": {"cpus": 0, "dcus": 0, "memory_mib": 0}}
+{"active": ["iter0.md.task.003.000002"], "duration_s": 0.08949756622314453, "end": 1795086034.7714095, "start": 1795086034.681912, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.md.task.003.000002", "iter0.md.task.003.000003"], "duration_s": 52.17511820793152, "end": 1795086086.9465277, "start": 1795086034.7714095, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.md.task.003.000003"], "duration_s": 0.08243155479431152, "end": 1795086087.0289593, "start": 1795086086.9465277, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": [], "duration_s": 0.1157386302947998, "end": 1795086087.144698, "start": 1795086087.0289593, "used": {"cpus": 0, "dcus": 0, "memory_mib": 0}}
+{"active": ["iter0.md.task.004.000000"], "duration_s": 0.12158417701721191, "end": 1795086087.266282, "start": 1795086087.144698, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.md.task.004.000001", "iter0.md.task.004.000000"], "duration_s": 51.122406005859375, "end": 1795086138.388688, "start": 1795086087.266282, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.md.task.004.000000"], "duration_s": 0.11469602584838867, "end": 1795086138.503384, "start": 1795086138.388688, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.md.task.004.000000", "iter0.md.task.004.000002"], "duration_s": 1.068387746810913, "end": 1795086139.5717719, "start": 1795086138.503384, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.md.task.004.000002"], "duration_s": 0.09641170501708984, "end": 1795086139.6681836, "start": 1795086139.5717719, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.md.task.004.000002", "iter0.md.task.004.000003"], "duration_s": 50.886258363723755, "end": 1795086190.554442, "start": 1795086139.6681836, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.md.task.004.000003"], "duration_s": 0.09401392936706543, "end": 1795086190.6484559, "start": 1795086190.554442, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.md.task.004.000003", "iter0.md.task.005.000000"], "duration_s": 1.812697410583496, "end": 1795086192.4611533, "start": 1795086190.6484559, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.md.task.005.000000"], "duration_s": 0.0920870304107666, "end": 1795086192.5532403, "start": 1795086192.4611533, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.md.task.005.000000", "iter0.md.task.005.000001"], "duration_s": 49.40951609611511, "end": 1795086241.9627564, "start": 1795086192.5532403, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.md.task.005.000001"], "duration_s": 0.09876441955566406, "end": 1795086242.0615208, "start": 1795086241.9627564, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.md.task.005.000001", "iter0.md.task.005.000002"], "duration_s": 3.051175594329834, "end": 1795086245.1126964, "start": 1795086242.0615208, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.md.task.005.000002"], "duration_s": 0.09949707984924316, "end": 1795086245.2121935, "start": 1795086245.1126964, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.md.task.005.000002", "iter0.md.task.005.000003"], "duration_s": 47.84760308265686, "end": 1795086293.0597966, "start": 1795086245.2121935, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.md.task.005.000003"], "duration_s": 0.094635009765625, "end": 1795086293.1544316, "start": 1795086293.0597966, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.md.task.005.000003", "iter0.md.task.006.000000"], "duration_s": 4.343788385391235, "end": 1795086297.49822, "start": 1795086293.1544316, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.md.task.006.000000"], "duration_s": 0.10136628150939941, "end": 1795086297.5995862, "start": 1795086297.49822, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.md.task.006.000000", "iter0.md.task.006.000001"], "duration_s": 48.32353234291077, "end": 1795086345.9231186, "start": 1795086297.5995862, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.md.task.006.000001"], "duration_s": 0.1161494255065918, "end": 1795086346.039268, "start": 1795086345.9231186, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.md.task.006.000001", "iter0.md.task.006.000002"], "duration_s": 4.9034154415130615, "end": 1795086350.9426835, "start": 1795086346.039268, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.md.task.006.000002"], "duration_s": 0.09056854248046875, "end": 1795086351.033252, "start": 1795086350.9426835, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.md.task.006.000002", "iter0.md.task.006.000003"], "duration_s": 47.14405155181885, "end": 1795086398.1773036, "start": 1795086351.033252, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.md.task.006.000003"], "duration_s": 0.10699009895324707, "end": 1795086398.2842937, "start": 1795086398.1773036, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.md.task.006.000003", "iter0.md.task.007.000000"], "duration_s": 5.0587592124938965, "end": 1795086403.3430529, "start": 1795086398.2842937, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.md.task.007.000000"], "duration_s": 0.09238600730895996, "end": 1795086403.4354389, "start": 1795086403.3430529, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.md.task.007.000000", "iter0.md.task.007.000001"], "duration_s": 46.763460636138916, "end": 1795086450.1988995, "start": 1795086403.4354389, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.md.task.007.000001"], "duration_s": 0.09533190727233887, "end": 1795086450.2942314, "start": 1795086450.1988995, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.md.task.007.000001", "iter0.md.task.007.000002"], "duration_s": 5.610061407089233, "end": 1795086455.9042928, "start": 1795086450.2942314, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.md.task.007.000002"], "duration_s": 0.0979006290435791, "end": 1795086456.0021935, "start": 1795086455.9042928, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.md.task.007.000002", "iter0.md.task.007.000003"], "duration_s": 46.527076959609985, "end": 1795086502.5292704, "start": 1795086456.0021935, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.md.task.007.000003"], "duration_s": 0.10076904296875, "end": 1795086502.6300395, "start": 1795086502.5292704, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.md.task.007.000003", "iter0.fp.task.000.000000"], "duration_s": 6.097083806991577, "end": 1795086508.7271233, "start": 1795086502.6300395, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.fp.task.000.000000"], "duration_s": 0.10189366340637207, "end": 1795086508.829017, "start": 1795086508.7271233, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.fp.task.000.000000", "iter0.fp.task.001.000000"], "duration_s": 11.230071306228638, "end": 1795086520.0590882, "start": 1795086508.829017, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.fp.task.001.000000"], "duration_s": 0.13013887405395508, "end": 1795086520.189227, "start": 1795086520.0590882, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.fp.task.001.000000", "iter0.fp.task.002.000000"], "duration_s": 4.773108243942261, "end": 1795086524.9623353, "start": 1795086520.189227, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.fp.task.002.000000"], "duration_s": 0.09657692909240723, "end": 1795086525.0589123, "start": 1795086524.9623353, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.fp.task.002.000000", "iter0.fp.task.003.000000"], "duration_s": 11.150672912597656, "end": 1795086536.2095852, "start": 1795086525.0589123, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.fp.task.003.000000"], "duration_s": 0.09383225440979004, "end": 1795086536.3034174, "start": 1795086536.2095852, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.fp.task.003.000000", "iter0.fp.task.004.000000"], "duration_s": 4.6651506423950195, "end": 1795086540.968568, "start": 1795086536.3034174, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.fp.task.004.000000"], "duration_s": 0.09604263305664062, "end": 1795086541.0646107, "start": 1795086540.968568, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.fp.task.004.000000", "iter0.fp.task.005.000000"], "duration_s": 11.299695014953613, "end": 1795086552.3643057, "start": 1795086541.0646107, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.fp.task.005.000000"], "duration_s": 0.10167264938354492, "end": 1795086552.4659784, "start": 1795086552.3643057, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.fp.task.005.000000", "iter0.fp.task.006.000000"], "duration_s": 4.363595962524414, "end": 1795086556.8295743, "start": 1795086552.4659784, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.fp.task.006.000000"], "duration_s": 0.09281396865844727, "end": 1795086556.9223883, "start": 1795086556.8295743, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}
+{"active": ["iter0.fp.task.006.000000", "iter0.fp.task.007.000000"], "duration_s": 11.000608682632446, "end": 1795086567.922997, "start": 1795086556.9223883, "used": {"cpus": 16, "dcus": 2, "memory_mib": 40960}}
+{"active": ["iter0.fp.task.007.000000"], "duration_s": 5.331115961074829, "end": 1795086573.254113, "start": 1795086567.922997, "used": {"cpus": 8, "dcus": 1, "memory_mib": 20480}}

@@ -1,0 +1,16 @@
+{
+  "phase": "complete",
+  "next_select": 8,
+  "completed_md": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "cursor": 400,
+  "rng_state": "/public/home/scnethpc26111/stageweave_p3b/run_1162627/lpt_1/rng.after_7.pkl"
+}

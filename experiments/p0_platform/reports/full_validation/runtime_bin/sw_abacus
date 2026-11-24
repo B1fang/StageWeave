@@ -1,0 +1,2 @@
+#!/bin/bash
+exec singularity exec --cleanenv --env OMP_NUM_THREADS=1,OPENBLAS_NUM_THREADS=1,MKL_NUM_THREADS=1 /public/software/apps/sag-tool/matsoft/abacus/abacus.sif abacus "$@"

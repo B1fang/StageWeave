@@ -1,0 +1,8 @@
+{"time": 1795005287.0387385, "kind": "operation_start", "mode": "md"}
+{"time": 1795005537.0791252, "kind": "operation_complete", "mode": "md"}
+{"time": 1795005537.0842264, "kind": "operation_start", "mode": "select"}
+{"time": 1795005542.0984519, "kind": "operation_complete", "mode": "select"}
+{"time": 1795005542.10014, "kind": "operation_start", "mode": "fp"}
+{"time": 1795005669.1742022, "kind": "operation_complete", "mode": "fp"}
+{"time": 1795005669.1813931, "kind": "operation_start", "mode": "finalize"}
+{"time": 1795005674.2695775, "kind": "operation_complete", "mode": "finalize"}

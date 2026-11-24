@@ -1,0 +1,30 @@
+{
+  "allocation_id": "1188457",
+  "nodes": [
+    {
+      "capacity": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 32768
+      },
+      "name": "f13r2n20"
+    },
+    {
+      "capacity": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 32768
+      },
+      "name": "f13r3n01"
+    }
+  ],
+  "source": {
+    "environment": {
+      "SLURM_GPUS_ON_NODE": "1",
+      "SLURM_JOB_CPUS_PER_NODE": "8(x2)",
+      "SLURM_JOB_NODELIST": "f13r2n20,f13r3n01",
+      "SLURM_MEM_PER_NODE": "16384"
+    },
+    "job_text": "JobId=1188457 JobName=stageweave_p5d_mpi\n   UserId=scnethpc26111(115021) GroupId=scnethpc26111(115021) MCS_label=N/A\n   Priority=1116 Nice=0 Account=scnethpc26111 QOS=user_scnethpc26111\n   JobState=RUNNING Reason=None Dependency=(null)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   DerivedExitCode=0:0\n   RunTime=00:00:00 TimeLimit=00:20:00 TimeMin=N/A\n   SubmitTime=2026-11-21T23:48:23 EligibleTime=2026-11-21T23:48:23\n   AccrueTime=2026-11-21T23:48:23\n   StartTime=2026-11-21T23:48:25 EndTime=2026-11-22T00:08:25 Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-11-21T23:48:25 Scheduler=Main\n   Partition=hx1hdnormal01 AllocNode:Sid=zz-login01:3615881\n   ReqNodeList=(null) ExcNodeList=(null)\n   NodeList=f13r2n20,f13r3n01\n   BatchHost=f13r2n20\n   StepMgrEnabled=Yes\n   NumNodes=2 NumCPUs=16 NumTasks=8 CPUs/Task=2 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=16,mem=32G,node=2,billing=16,gres/dcu=2\n   AllocTRES=cpu=16,mem=32G,node=2,billing=16,gres/dcu=2\n   Socks/Node=* NtasksPerN:B:S:C=4:0:*:* CoreSpec=*\n   JOB_GRES=dcu:Hygon:2\n     Nodes=f13r2n20 CPU_IDs=96-103 Mem=16384 GRES=dcu:Hygon:1(IDX:6)\n     Nodes=f13r3n01 CPU_IDs=16-23 Mem=16384 GRES=dcu:Hygon:1(IDX:3)\n   MinCPUsNode=8 MinMemoryNode=16G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null)\n   Command=/public/home/scnethpc26111/stageweave_p5/scripts/p5_d_mpi.sbatch\n   WorkDir=/public/home/scnethpc26111\n   StdErr=/public/home/scnethpc26111/p5d_1188457.err\n   StdIn=/dev/null\n   StdOut=/public/home/scnethpc26111/p5d_1188457.out\n   GresEnforceBind=Yes\n   TresPerNode=gres/dcu:1\n   TresPerTask=cpu=2\n   \n\n"
+  }
+}

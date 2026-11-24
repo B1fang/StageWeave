@@ -1,0 +1,1489 @@
+CMake Deprecation Warning at CMakeLists.txt:18 (cmake_policy):
+  The OLD behavior for policy CMP0109 will be removed from a future version
+  of CMake.
+
+  The cmake-policies(7) manual explains that the OLD behaviors of all
+  policies are deprecated and that a policy should be set to OLD only under
+  specific short-term circumstances.  Projects should be ported to the NEW
+  behavior and not rely on setting a policy to OLD.
+
+
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found Git: /usr/bin/git (found version "2.34.1")
+-- Running check for auto-generated files from make-based build system
+-- Looking for C++ include omp.h
+-- Looking for C++ include omp.h - found
+-- Found CURL: /usr/lib/x86_64-linux-gnu/libcurl.so (found version "7.81.0") found components: HTTP HTTPS
+-- Found JPEG: /usr/lib/x86_64-linux-gnu/libjpeg.so (found version "80")
+-- Found PNG: /usr/lib/x86_64-linux-gnu/libpng.so (found version "1.6.37")
+-- Found ZLIB: /usr/lib/x86_64-linux-gnu/libz.so (found version "1.2.11")
+-- Found GZIP: /usr/bin/gzip
+-- Could NOT find FFMPEG (missing: FFMPEG_EXECUTABLE) 
+-- Looking for C++ include cmath
+-- Looking for C++ include cmath - found
+-- Generating style headers...
+-- Generating package headers...
+-- Generating lmpinstalledpkgs.h...
+-- Found Python: /usr/bin/python3.10 (found version "3.10.12") found components: Interpreter
+-- Found Python3: /usr/bin/python3.10 (found version "3.10.12") found components: Interpreter
+-- Could NOT find ClangFormat (missing: ClangFormat_EXECUTABLE) (Required is at least version "11.0")
+-- The following tools and libraries have been found and configured:
+ * Git
+ * CURL
+ * JPEG
+ * PNG
+ * ZLIB
+ * Python
+ * Python3
+
+-- <<< Build configuration >>>
+   LAMMPS Version:   20240829 
+   Operating System: Linux Ubuntu" 22.04
+   CMake Version:    3.29.0
+   Build type:       Release
+   Install path:     /tmp/sw_gpu_closure_1145823/prefix
+   Generator:        Ninja using /usr/local/bin/ninja
+-- Enabled packages: PLUGIN
+-- <<< Compilers and Flags: >>>
+-- C++ Compiler:     /usr/bin/c++
+      Type:          GNU
+      Version:       11.4.0
+      C++ Standard:  11
+      C++ Flags:    -D_GLIBCXX_USE_CXX11_ABI=1 -O3 -DNDEBUG
+      Defines:       LAMMPS_SMALLBIG;LAMMPS_MEMALIGN=64;LAMMPS_CURL;LAMMPS_JPEG;LAMMPS_PNG;LAMMPS_GZIP;LMP_PLUGIN
+-- <<< Linker flags: >>>
+-- Executable name:  lmp
+-- Shared library flags:    
+-- Configuring done (5.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/sw_gpu_closure_1145823/lammps_build
+[0/2] Re-checking globbed directories...
+[1/405] Generating includes/lammps/atom.h
+[2/405] Generating includes/lammps/bond.h
+[3/405] Generating includes/lammps/citeme.h
+[4/405] Generating includes/lammps/comm.h
+[5/405] Generating includes/lammps/angle.h
+[6/405] Generating includes/lammps/command.h
+[7/405] Generating includes/lammps/compute.h
+[8/405] cd /tmp/sw_gpu_closure_1145823/lammps_build && /usr/local/lib/python3.10/dist-packages/cmake/data/bin/cmake -DLAMMPS_DIR="/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2" -DGIT_EXECUTABLE="/usr/bin/git" -DGIT_FOUND="TRUE" -DLAMMPS_STYLE_HEADERS_DIR="/tmp/sw_gpu_closure_1145823/lammps_build/styles" -P /tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/cmake/Modules/generate_lmpgitversion.cmake
+-- Git Directory: /tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/.git
+-- Generating lmpgitversion.h...
+[9/405] Generating includes/lammps/dihedral.h
+[10/405] Generating includes/lammps/domain.h
+[11/405] Generating includes/lammps/error.h
+[12/405] Generating includes/lammps/exceptions.h
+[13/405] Generating includes/lammps/fix.h
+[14/405] Generating includes/lammps/force.h
+[15/405] Generating includes/lammps/group.h
+[16/405] Generating includes/lammps/improper.h
+[17/405] Generating includes/lammps/input.h
+[18/405] Generating includes/lammps/info.h
+[19/405] Generating includes/lammps/kspace.h
+[20/405] Generating includes/lammps/lammps.h
+[21/405] Generating includes/lammps/library.h
+[22/405] Generating includes/lammps/lattice.h
+[23/405] Generating includes/lammps/lmppython.h
+[24/405] Generating includes/lammps/lmptype.h
+[25/405] Generating includes/lammps/memory.h
+[26/405] Generating includes/lammps/modify.h
+[27/405] Generating includes/lammps/neighbor.h
+[28/405] Generating includes/lammps/neigh_list.h
+[29/405] Generating includes/lammps/output.h
+[30/405] Generating includes/lammps/pair.h
+[31/405] Generating includes/lammps/platform.h
+[32/405] Generating includes/lammps/pointers.h
+[33/405] Generating includes/lammps/region.h
+[34/405] Generating includes/lammps/timer.h
+[35/405] Generating includes/lammps/universe.h
+[36/405] Generating includes/lammps/update.h
+[37/405] Generating includes/lammps/utils.h
+[38/405] Generating includes/lammps/variable.h
+[39/405] Generating includes/lammps/fmt/core.h
+[40/405] Generating includes/lammps/fmt/format.h
+[41/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/arg_info.cpp.o
+[42/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/angle_deprecated.cpp.o
+[43/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/angle_zero.cpp.o
+[44/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/atom_map.cpp.o
+[45/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/angle.cpp.o
+[46/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/angle_hybrid.cpp.o
+[47/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/angle_write.cpp.o
+/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/angle_write.cpp: In member function ‘virtual void LAMMPS_NS::AngleWrite::command(int, char**)’:
+/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/angle_write.cpp:152:12: warning: ignoring return value of ‘char* fgets(char*, int, FILE*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  152 |       fgets(line, MAXLINE, coeffs);
+      |       ~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+[48/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/atom_vec_atomic.cpp.o
+[49/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/atom_vec_charge.cpp.o
+[50/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/atom_vec_body.cpp.o
+[51/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/atom_vec_ellipsoid.cpp.o
+[52/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/atom_vec_line.cpp.o
+[53/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/atom_vec_sphere.cpp.o
+[54/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/body.cpp.o
+[55/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/atom_vec_hybrid.cpp.o
+[56/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/atom_vec_tri.cpp.o
+[57/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/bond_deprecated.cpp.o
+[58/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/bond.cpp.o
+[59/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/bond_zero.cpp.o
+[60/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/bond_hybrid.cpp.o
+[61/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/balance.cpp.o
+[62/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/citeme.cpp.o
+[63/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/atom_vec.cpp.o
+[64/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/change_box.cpp.o
+[65/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute.cpp.o
+[66/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_aggregate_atom.cpp.o
+[67/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/atom.cpp.o
+[68/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_angle.cpp.o
+[69/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/comm.cpp.o
+[70/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/comm_brick.cpp.o
+[71/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_angle_local.cpp.o
+[72/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_bond.cpp.o
+[73/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_angmom_chunk.cpp.o
+[74/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_centro_atom.cpp.o
+[75/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_chunk.cpp.o
+[76/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_bond_local.cpp.o
+[77/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_centroid_stress_atom.cpp.o
+[78/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_cluster_atom.cpp.o
+[79/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_com.cpp.o
+[80/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/comm_tiled.cpp.o
+[81/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_chunk_spread_atom.cpp.o
+[82/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_com_chunk.cpp.o
+[83/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_cna_atom.cpp.o
+[84/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_coord_atom.cpp.o
+[85/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_deprecated.cpp.o
+[86/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_dihedral.cpp.o
+[87/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_count_type.cpp.o
+[88/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_chunk_atom.cpp.o
+[89/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_dipole.cpp.o
+[90/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_dihedral_local.cpp.o
+[91/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_dipole_chunk.cpp.o
+[92/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_erotate_sphere.cpp.o
+[93/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_erotate_sphere_atom.cpp.o
+[94/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_displace_atom.cpp.o
+[95/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_fragment_atom.cpp.o
+[96/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_gyration.cpp.o
+[97/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_group_group.cpp.o
+[98/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_gyration_chunk.cpp.o
+[99/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_heat_flux.cpp.o
+[100/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_improper.cpp.o
+[101/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_global_atom.cpp.o
+[102/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_inertia_chunk.cpp.o
+[103/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_improper_local.cpp.o
+[104/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_ke.cpp.o
+[105/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_ke_atom.cpp.o
+[106/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_msd.cpp.o
+[107/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_msd_chunk.cpp.o
+[108/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_omega_chunk.cpp.o
+[109/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_pair.cpp.o
+[110/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_pe.cpp.o
+[111/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_pair_local.cpp.o
+[112/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_orientorder_atom.cpp.o
+[113/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_pe_atom.cpp.o
+[114/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_property_chunk.cpp.o
+[115/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_pressure.cpp.o
+[116/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_rdf.cpp.o
+[117/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_reduce_chunk.cpp.o
+[118/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_reduce_region.cpp.o
+[119/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_property_local.cpp.o
+[120/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_reduce.cpp.o
+[121/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_slice.cpp.o
+[122/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_property_grid.cpp.o
+[123/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_temp.cpp.o
+[124/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_property_atom.cpp.o
+[125/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_temp_com.cpp.o
+[126/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_stress_atom.cpp.o
+[127/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_temp_chunk.cpp.o
+[128/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_temp_deform.cpp.o
+[129/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_temp_partial.cpp.o
+[130/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_temp_ramp.cpp.o
+[131/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_temp_region.cpp.o
+[132/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_torque_chunk.cpp.o
+[133/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_temp_profile.cpp.o
+[134/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_temp_sphere.cpp.o
+[135/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_vacf.cpp.o
+[136/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/compute_vcm_chunk.cpp.o
+[137/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/deprecated.cpp.o
+[138/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/create_box.cpp.o
+[139/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/dihedral_deprecated.cpp.o
+[140/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/dihedral.cpp.o
+[141/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/create_bonds.cpp.o
+[142/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/dihedral_zero.cpp.o
+[143/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/delete_bonds.cpp.o
+[144/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/delete_atoms.cpp.o
+[145/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/dihedral_hybrid.cpp.o
+[146/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/dihedral_write.cpp.o
+/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/dihedral_write.cpp: In member function ‘virtual void LAMMPS_NS::DihedralWrite::command(int, char**)’:
+/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/dihedral_write.cpp:153:12: warning: ignoring return value of ‘char* fgets(char*, int, FILE*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  153 |       fgets(line, MAXLINE, coeffs);
+      |       ~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+[147/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/displace_atoms.cpp.o
+[148/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/create_atoms.cpp.o
+[149/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/dump_deprecated.cpp.o
+[150/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/dump_cfg.cpp.o
+[151/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/dump_grid_vtk.cpp.o
+[152/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/dump_atom.cpp.o
+[153/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/dump.cpp.o
+[154/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/dump_movie.cpp.o
+[155/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/dump_grid.cpp.o
+[156/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/dump_xyz.cpp.o
+[157/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/domain.cpp.o
+[158/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/dump_local.cpp.o
+[159/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/error.cpp.o
+[160/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix.cpp.o
+[161/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/finish.cpp.o
+[162/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_addforce.cpp.o
+[163/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/dump_image.cpp.o
+[164/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_ave_atom.cpp.o
+[165/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/dump_custom.cpp.o
+[166/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_adapt.cpp.o
+[167/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_ave_histo_weight.cpp.o
+[168/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_ave_correlate.cpp.o
+[169/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_ave_chunk.cpp.o
+[170/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_balance.cpp.o
+[171/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_aveforce.cpp.o
+[172/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_ave_histo.cpp.o
+[173/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_bond_history.cpp.o
+[174/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_deprecated.cpp.o
+[175/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_ave_grid.cpp.o
+[176/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_ave_time.cpp.o
+[177/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_dummy.cpp.o
+[178/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_dt_reset.cpp.o
+[179/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_box_relax.cpp.o
+[180/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_deposit.cpp.o
+[181/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_enforce2d.cpp.o
+[182/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_efield.cpp.o
+[183/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_external.cpp.o
+[184/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_evaporate.cpp.o
+[185/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_gravity.cpp.o
+[186/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_group.cpp.o
+[187/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_deform.cpp.o
+[188/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_halt.cpp.o
+[189/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_heat.cpp.o
+[190/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_lineforce.cpp.o
+[191/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_minimize.cpp.o
+[192/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_momentum.cpp.o
+[193/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_indent.cpp.o
+[194/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_nh_sphere.cpp.o
+[195/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_neigh_history.cpp.o
+[196/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_nph.cpp.o
+[197/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_nph_sphere.cpp.o
+[198/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_move.cpp.o
+[199/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_npt.cpp.o
+[200/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_npt_sphere.cpp.o
+[201/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_nve.cpp.o
+[202/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_nve_limit.cpp.o
+[203/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_nve_noforce.cpp.o
+[204/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_nvt.cpp.o
+[205/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_nvt_sphere.cpp.o
+[206/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_nve_sphere.cpp.o
+[207/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_nvt_sllod.cpp.o
+[208/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_planeforce.cpp.o
+[209/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_pair.cpp.o
+[210/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_nh.cpp.o
+[211/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_read_restart.cpp.o
+[212/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_print.cpp.o
+[213/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_respa.cpp.o
+[214/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_press_berendsen.cpp.o
+[215/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_recenter.cpp.o
+[216/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_langevin.cpp.o
+[217/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_press_langevin.cpp.o
+[218/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_property_atom.cpp.o
+[219/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_setforce.cpp.o
+[220/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_spring.cpp.o
+[221/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_spring_self.cpp.o
+[222/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_spring_chunk.cpp.o
+[223/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_restrain.cpp.o
+[224/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_store_atom.cpp.o
+[225/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_store_force.cpp.o
+[226/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_store_global.cpp.o
+[227/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_store_local.cpp.o
+[228/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_temp_berendsen.cpp.o
+[229/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_temp_rescale.cpp.o
+[230/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_viscous.cpp.o
+[231/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_thermal_conductivity.cpp.o
+[232/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_wall_harmonic.cpp.o
+[233/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_vector.cpp.o
+[234/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_wall_lj1043.cpp.o
+[235/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_wall_lj126.cpp.o
+[236/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_wall_lj93.cpp.o
+[237/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_wall_morse.cpp.o
+[238/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_wall.cpp.o
+[239/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_store_state.cpp.o
+[240/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_wall_region.cpp.o
+[241/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_wall_reflect.cpp.o
+[242/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/hashlittle.cpp.o
+[243/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fix_wall_table.cpp.o
+[244/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fmtlib_os.cpp.o
+[245/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/imbalance.cpp.o
+[246/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/imbalance_group.cpp.o
+[247/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/grid2d.cpp.o
+[248/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/grid3d.cpp.o
+[249/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/image.cpp.o
+[250/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/imbalance_neigh.cpp.o
+[251/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/imbalance_store.cpp.o
+[252/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/imbalance_time.cpp.o
+[253/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/imbalance_var.cpp.o
+[254/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/improper_deprecated.cpp.o
+[255/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/improper.cpp.o
+[256/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/force.cpp.o
+[257/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/improper_zero.cpp.o
+[258/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/group.cpp.o
+[259/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/improper_hybrid.cpp.o
+[260/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/integrate.cpp.o
+[261/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/kspace_deprecated.cpp.o
+[262/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/irregular.cpp.o
+[263/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/kspace.cpp.o
+[264/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/lmppython.cpp.o
+[265/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/label_map.cpp.o
+[266/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/lattice.cpp.o
+[267/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/math_extra.cpp.o
+[268/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/math_special.cpp.o
+[269/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/fmtlib_format.cpp.o
+[270/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/math_eigen.cpp.o
+[271/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/memory.cpp.o
+[272/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/min_cg.cpp.o
+[273/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/input.cpp.o
+[274/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/min_deprecated.cpp.o
+[275/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/min.cpp.o
+[276/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/min_quickmin.cpp.o
+[277/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/min_linesearch.cpp.o
+[278/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/min_sd.cpp.o
+[279/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/min_hftn.cpp.o
+[280/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/minimize.cpp.o
+[281/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/min_fire.cpp.o
+[282/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/info.cpp.o
+[283/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/my_pool_chunk.cpp.o
+[284/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/my_page.cpp.o
+[285/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/library.cpp.o
+[286/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/nbin.cpp.o
+[287/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/nbin_multi.cpp.o
+[288/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/nbin_standard.cpp.o
+[289/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/neigh_list.cpp.o
+[290/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/neigh_request.cpp.o
+[291/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/npair_copy.cpp.o
+[292/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/npair.cpp.o
+[293/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/npair_bin_ghost.cpp.o
+[294/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/npair_halffull.cpp.o
+[295/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/npair_bin.cpp.o
+[296/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/npair_multi_old.cpp.o
+[297/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/molecule.cpp.o
+[298/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/modify.cpp.o
+[299/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/npair_nsq_ghost.cpp.o
+[300/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/npair_multi.cpp.o
+[301/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/npair_nsq.cpp.o
+[302/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/npair_skip.cpp.o
+[303/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/neighbor.cpp.o
+[304/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/npair_skip_size_off2on.cpp.o
+[305/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/npair_respa_bin.cpp.o
+[306/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/npair_skip_respa.cpp.o
+[307/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/npair_respa_nsq.cpp.o
+[308/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/npair_trim.cpp.o
+[309/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/npair_skip_size_off2on_oneside.cpp.o
+[310/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/nstencil_ghost_bin.cpp.o
+[311/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/nstencil_bin.cpp.o
+[312/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/nstencil.cpp.o
+[313/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/nstencil_multi_old.cpp.o
+[314/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/nstencil_multi.cpp.o
+[315/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/ntopo.cpp.o
+[316/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/ntopo_angle_all.cpp.o
+[317/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/ntopo_angle_partial.cpp.o
+[318/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/ntopo_angle_template.cpp.o
+[319/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/ntopo_bond_all.cpp.o
+[320/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/ntopo_bond_partial.cpp.o
+[321/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/ntopo_bond_template.cpp.o
+[322/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/ntopo_dihedral_all.cpp.o
+[323/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/ntopo_dihedral_partial.cpp.o
+[324/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/ntopo_dihedral_template.cpp.o
+[325/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/ntopo_improper_all.cpp.o
+[326/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/ntopo_improper_partial.cpp.o
+[327/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/ntopo_improper_template.cpp.o
+[328/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/pair_born.cpp.o
+[329/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/pair_buck.cpp.o
+[330/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/pair_coul_debye.cpp.o
+[331/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/pair_coul_cut.cpp.o
+[332/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/pair_buck_coul_cut.cpp.o
+[333/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/lammps.cpp.o
+[334/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/pair_coul_dsf.cpp.o
+[335/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/output.cpp.o
+[336/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/pair_deprecated.cpp.o
+[337/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/pair_coul_wolf.cpp.o
+[338/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/pair.cpp.o
+[339/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/pair_hybrid_molecular.cpp.o
+[340/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/pair_hybrid_overlay.cpp.o
+[341/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/pair_lj_cut_coul_cut.cpp.o
+[342/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/pair_soft.cpp.o
+[343/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/pair_lj_cut.cpp.o
+[344/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/pair_morse.cpp.o
+[345/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/pair_lj_expand.cpp.o
+[346/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/pair_hybrid.cpp.o
+[347/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/pair_hybrid_scaled.cpp.o
+[348/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/pair_table.cpp.o
+[349/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/pair_yukawa.cpp.o
+[350/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/pair_zero.cpp.o
+[351/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/pair_zbl.cpp.o
+[352/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/potential_file_reader.cpp.o
+[353/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/random_mars.cpp.o
+[354/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/random_park.cpp.o
+[355/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/reader.cpp.o
+[356/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/platform.cpp.o
+[357/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/procmap.cpp.o
+[358/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/rcb.cpp.o
+[359/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/reader_xyz.cpp.o
+[360/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/read_dump.cpp.o
+[361/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/reader_native.cpp.o
+[362/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/region.cpp.o
+[363/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/read_restart.cpp.o
+[364/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/region_block.cpp.o
+[365/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/region_deprecated.cpp.o
+[366/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/region_cone.cpp.o
+[367/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/region_plane.cpp.o
+[368/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/region_cylinder.cpp.o
+[369/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/region_intersect.cpp.o
+[370/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/region_ellipsoid.cpp.o
+[371/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/region_prism.cpp.o
+[372/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/region_sphere.cpp.o
+[373/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/region_union.cpp.o
+[374/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/rerun.cpp.o
+[375/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/reset_atoms_image.cpp.o
+[376/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/reset_atoms_id.cpp.o
+[377/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/reset_atoms_mol.cpp.o
+[378/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/replicate.cpp.o
+[379/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/tabular_function.cpp.o
+[380/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/run.cpp.o
+[381/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/table_file_reader.cpp.o
+[382/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/respa.cpp.o
+[383/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/text_file_reader.cpp.o
+[384/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/read_data.cpp.o
+[385/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/universe.cpp.o
+[386/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/tokenizer.cpp.o
+[387/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/special.cpp.o
+[388/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/update.cpp.o
+[389/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/verlet.cpp.o
+[390/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/timer.cpp.o
+[391/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/velocity.cpp.o
+[392/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/thermo.cpp.o
+[393/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/write_dump.cpp.o
+[394/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/write_coeff.cpp.o
+[395/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/STUBS/mpi.cpp.o
+[396/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/set.cpp.o
+[397/405] Building CXX object CMakeFiles/lmp.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/main.cpp.o
+[398/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/write_data.cpp.o
+[399/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/write_restart.cpp.o
+[400/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/utils.cpp.o
+[401/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/PLUGIN/plugin.cpp.o
+[402/405] Building CXX object CMakeFiles/lammps.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/variable.cpp.o
+/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/variable.cpp: In member function ‘int LAMMPS_NS::Variable::next(int, char**)’:
+/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/variable.cpp:799:14: warning: ignoring return value of ‘size_t fread(void*, size_t, size_t, FILE*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  799 |         fread(buf,1,64,fp);
+      |         ~~~~~^~~~~~~~~~~~~
+[403/405] Linking CXX shared library liblammps.so.0
+[404/405] Creating library symlink liblammps.so
+[405/405] Linking CXX executable lmp
+-- Install configuration: "Release"
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/bin/lmp
+-- Set non-toolchain portion of runtime path of "/tmp/sw_gpu_closure_1145823/prefix/bin/lmp" to "/tmp/sw_gpu_closure_1145823/prefix/lib"
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/angle.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/atom.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/bond.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/citeme.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/comm.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/command.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/compute.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/dihedral.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/domain.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/error.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/exceptions.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/fix.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/force.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/group.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/improper.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/input.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/info.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/kspace.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/lammps.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/lattice.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/library.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/lmppython.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/lmptype.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/memory.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/modify.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/neighbor.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/neigh_list.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/output.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/pair.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/platform.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/pointers.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/region.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/timer.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/universe.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/update.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/utils.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/variable.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/fmt/core.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/lammps/fmt/format.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/lib/liblammps.so.0
+-- Set non-toolchain portion of runtime path of "/tmp/sw_gpu_closure_1145823/prefix/lib/liblammps.so.0" to "/tmp/sw_gpu_closure_1145823/prefix/lib"
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/lib/liblammps.so
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/lib/pkgconfig/liblammps.pc
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/lib/cmake/LAMMPS/LAMMPS_Targets.cmake
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/lib/cmake/LAMMPS/LAMMPS_Targets-release.cmake
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/lib/cmake/LAMMPS/LAMMPSConfig.cmake
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/lib/cmake/LAMMPS/LAMMPSConfigVersion.cmake
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/man/man1/lmp.1
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/log.6Oct16.chute.fixed.icc.4
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/data.rhodo
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/log.6Oct16.chute.scaled.icc.4
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/in.eam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/log.6Oct16.lj.scaled.icc.4
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/log.6Oct16.lj.fixed.icc.4
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/log.6Oct16.chain.scaled.icc.4
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/log.6Oct16.chain.fixed.icc.4
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/README
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/log.6Oct16.lj.fixed.icc.1
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/log.6Oct16.rhodo.scaled.icc.4
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/log.6Oct16.eam.fixed.icc.1
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/log.6Oct16.rhodo.fixed.icc.1
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/log.6Oct16.eam.scaled.icc.4
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/data.chain
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/in.rhodo.scaled
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/log.6Oct16.chain.fixed.icc.1
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/log.6Oct16.eam.fixed.icc.4
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/log.6Oct16.chute.fixed.icc.1
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/data.chute
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/Cu_u3.eam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/in.rhodo
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/in.chute.scaled
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/in.lj
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/in.chain
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/log.6Oct16.rhodo.fixed.icc.4
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/Si.tersoff
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/data.rebo
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/data.eim
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.comb.1
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/ffield.reax
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.eim.4
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/CdTe.bop.table
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/data.gb
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/Ni.adp
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/Ni.meam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/in.bop
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.dpd.4
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.tersoff.1
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/in.tersoff
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/in.meam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.granular.1
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.granular.4
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/in.reaxc
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.meam.4
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/ffield.comb
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/in.eam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/ffield.eim
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/in.sw
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.peri.4
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.lj.4
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.rebo.1
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.rebo.4
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/in.eff
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.tersoff.4
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.reaxc.4
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.reaxc.1
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.eff.4
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.lj.1
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/data.protein
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/README
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.sw.1
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/in.dpd
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.protein.4
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/Si.sw
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/data.airebo
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.airebo.4
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/data.comb
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.eam.4
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.meam.1
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.adp.1
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.protein.1
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/in.gb
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/CH.airebo
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/in.spce
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.bop.4
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/in.peri
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.eam.1
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/in.airebo
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/data.granular
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/in.adp
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.eim.1
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.gb.1
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.fene.4
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/in.protein
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/in.granular
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/Cu_u3.eam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/in.eim
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.eff.1
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.gb.4
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/CH.rebo
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/data.eff
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.sw.4
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/in.rebo
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/data.fene
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/library.meam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.spce.1
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.adp.4
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.spce.4
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/in.comb
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.fene.1
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/data.reax
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/in.lj
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.dpd.1
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/in.fene
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.comb.4
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.bop.1
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/data.spce
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.airebo.1
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/POTENTIALS/log.9Oct20.peri.1
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/in.chain.scaled
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/bench/in.chute
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Si.tersoff
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ta06A.nn.mliap.model
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Si_Zuo_JPCA2020.snap
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/GaAs.bop.table
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/README.reax
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/WBe_Wood_PRB2019.mliap.descriptor
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/SiC.meam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/WBe_Wood_PRB2019.snapparam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/CdTeZn.bop.table
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Mo_Zuo_JPCA2020.snapcoeff
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/AlCu.bop.table
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/CuH.bop.table
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/WBe_Wood_PRB2019.snap
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/WBe_Wood_PRB2019.snapcoeff
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/InP_JCPA2020.snapparam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/CC.KC
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/AlO.streitz
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/PSiO.nb3b.screened
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ni_Mo.mliap.model
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/GaN.sw
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/library_2nn.meam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/BNC_MBD_bulk.ILP
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/COH.DMC.aip.water.2dm
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ni_Zuo_JPCA2020.quadratic.snapcoeff
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/InP_JCPA2020.mliap.model
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Li_Zuo_JPCA2020.quadratic.snapcoeff
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ti.meam.sw.spline
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ni_Zuo_JPCA2020.snapcoeff
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/VFe_mm.eam.fs
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ti.rann
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ta4.mgpt.parmin
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/SiC.vashishta
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/W_2940_2017_2.snap
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Si_Zuo_JPCA2020.snapcoeff
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/PdHHe.eam.he
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/SiC_1989.tersoff
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/CuZr_mm.eam.fs
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/CdTe.bop.table
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Si.edip
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Si_1.meam.spline
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Au_u3.eam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/charmm36.cmap
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ni.adp
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/InP_JCPA2020.mliap.descriptor
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/SiGeH.sw.quip
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ta_param.pod
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Cu-PBE-core-rep.ace
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Pt_u3.eam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Cu_Zuo_JPCA2020.snapcoeff
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/MOH.nb3b.harmonic
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ni.meam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ta_coeff.pod
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Nb.uf3
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/CoAl.eam.alloy
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/ffield.reax.Fe_O_C_H
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/W_2940_2017_2.snapparam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/C_SNAP_2021.10.15.quadratic.snapcoeff
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ni_u3.eam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/ffield.smtbq.Al2O3
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/SiC.edip
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Si.nn.mliap.model
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Al_zhou.eam.alloy
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/ffield.reax.V_O_C_H
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/TiO.meam.spline
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/V6.1.mgpt.parmin
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ta06A.nn.mliap
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/ffield.reax.budzien
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/ffield.comb
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Zr_mm.eam.fs
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ti.meam.spline
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/oxdna2_real.cgdna
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/SiCGe.tersoff
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/W_2940_2017_2.snapcoeff
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/AlCu.adp
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/InP_JCPA2020.snapcoeff
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/GaN_tersoff.poly
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/C.lcbop
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/ffield.comb3
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Fe_mm.eam.fs
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/SiC_1990.tersoff
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Si_Zuo_JPCA2020.quadratic.snapparam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/ffield.eim
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/C.drip
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/ffield.reax.lg
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/W.quadratic.mliap.descriptor
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Al_prb.agni
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/AlSiMgCuFe.meam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Al_jnp.eam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Cu_Zuo_JPCA2020.snapparam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ni_Zuo_JPCA2020.snapparam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Zn.rann
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/oxrna2_real.cgdna
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Cu.meam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/oxdna_real.cgdna
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Si.tersoff.mod
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Si_Zuo_JPCA2020.quadratic.snapcoeff
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Bi.meam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ta6.8x.mgpt.potin
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/ffield.ci-reax.CH
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Mo_Chen_PRM2017.snap
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/MoS.rebomos
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Si_Zuo_JPCA2020.snapparam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/oxrna2_lj.cgdna
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Al_jpc.agni
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/CdTe.sw
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Mo5.2.mgpt.parmin
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Mo_Zuo_JPCA2020.quadratic.snapparam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/README
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/SiC.tersoff.zbl
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/charmm22.cmap
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Mo_Zuo_JPCA2020.snapparam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/CdZnTe_v2.bop.table
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/WBe_Wood_PRB2019.mliap.model
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/ffield.smtbq.Al
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/library.msmeam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Cu_Zuo_JPCA2020.quadratic.snapparam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/He_He_JW2013.table
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Mo_Zuo_JPCA2020.quadratic.snapcoeff
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/FeP_mm.eam.fs
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Cu.nn.mliap.model
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/CuTa_eam.poly
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Cu_Zuo_JPCA2020.quadratic.snap
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Al_mm.eam.fs
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Mo_Chen_PRM2017.snapparam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ta06A.snapcoeff
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Si.sw
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/CH_taper.KC
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/ffield.reax.mattsson
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ta06A.snapparam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ta06A.mliap
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/ci-reaxFF_ZBL.dat
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/BNC_TS_bulk.ILP
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/CC.KC-full
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ge_Zuo_JPCA2020.snapparam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/TlBr_msw.poly
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Mo_Zuo_JPCA2020.snap
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/SiO.1994.vashishta
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/CdTeSe.bop.table
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/BNC.tersoff
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/BNCH-old.ILP
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/TMD.ILP
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Cu_Huan_2019_fp1.agni
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/SiC_Erhart-Albe.tersoff
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/W.quadratic.mliap
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Cu_Zuo_JPCA2020.quadratic.snapcoeff
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/AlO.eam.alloy
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Mo_Zuo_JPCA2020.quadratic.snap
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/W_zhou.eam.alloy
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ni_Zuo_JPCA2020.quadratic.snap
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Cu_Zuo_JPCA2020.snap
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/MoS2.ILP
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/BN.extep
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/CH.airebo-m
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ta06A.snap
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/ffield.reax.rdx
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Cu_mishin1.eam.alloy
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Si_Zuo_JPCA2020.quadratic.snap
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ge_Zuo_JPCA2020.snap
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/CH.airebo
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Zr.rann
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/ffield.reax.AuO
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/W.quadratic.mliap.model
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/tmd.sw.mod
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Mg_mm.eam.fs
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ta4.mgpt.README
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/WBe_Wood_PRB2019.mliap
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ta06A.mliap.model
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ta06A.mliap.descriptor
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/InP.vashishta
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/InP_JCPA2020.snap
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/GaN_sw.poly
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ni_Mo.mliap.descriptor
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/ffield.reax.AB
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/V6.1.mgpt.README
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/WL.meam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/FeCr.cdeam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/SiC.tersoff
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Cu_Huan_2019_fp2.agni
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/BNCH.ILP
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ta06A.pytorch.mliap
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Cu_u3.eam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/AlCu.eam.alloy
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ni_Zuo_JPCA2020.snap
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Mo5.2.mgpt.potin
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ni_Zuo_JPCA2020.quadratic.snapparam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/CdZnTe_v1.bop.table
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Si_2.meam.spline
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/TiZr_2.rann
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/C_SNAP_2021.10.15.quadratic.snapparam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/SiC.gw
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/FeCH_BOP_I.poly
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/AlFe_mm.eam.fs
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/CH.rebo
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/NiAlH_jea.eam.fs
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Mo_Chen_PRM2017.snapcoeff
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ta6.8x.mgpt.parmin
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/SiO.1997.vashishta
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/ffield.smtbq.TiO2
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/library.meam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/SiO.1990.vashishta
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Li_Zuo_JPCA2020.snapparam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/oxdna_lj.cgdna
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Pd_u3.eam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/AlCuH.bop.table
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Li_Zuo_JPCA2020.snapcoeff
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ge_Zuo_JPCA2020.quadratic.snapparam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/SiC.gw.zbl
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/acks2_ff.water
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/CuNi.eam.alloy
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Si.tersoff.modc
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/NiAlH_jea.eam.alloy
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ge.tersoff
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Mo5.2.mgpt.README
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/CC.Lebedeva
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/V6.1.mgpt.potin
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Cu.snap.mliap.descriptor
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ni_smf7.eam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/W_He_JW2013.table
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/CBNOH.aip.water.2dm
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/ffield.reax.FC
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Cu_u6.eam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/oxdna2_lj.cgdna
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Al_Batra_2019.agni
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/SiO.tersoff
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/InP_JCPA2020.mliap
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Si.nn.mliap.descriptor
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/W_2940_2017_2_He_JW2013.snap
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Li_Zuo_JPCA2020.quadratic.snap
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/CCu_v2.bop.table
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/MgAl.rann
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ge_Zuo_JPCA2020.snapcoeff
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/CuTa.eam.alloy
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/CH.KC
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/MoCoNiVFeAlCr_2nn.meam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/ffield.reax.cho
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ta6.8x.mgpt.README
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Li_Zuo_JPCA2020.quadratic.snapparam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/SiC_1994.tersoff
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ge_Zuo_JPCA2020.quadratic.snap
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Li_Zuo_JPCA2020.snap
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/ffield.reax.ZnOH
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/GaN.tersoff
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/HGa.msmeam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Pt_Chapman_2020.agni
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ag_u3.eam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/FeCH_BOP_II.poly
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Cu_smf7.eam
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ta4.mgpt.potin
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/lib.comb3
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Si.b.meam.sw.spline
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Ge_Zuo_JPCA2020.quadratic.snapcoeff
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/Cu_zhou.eam.alloy
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/CdTeZnSeHgS0.sw
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/lammps/potentials/CHAu.ILP
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/etc/profile.d/lammps.sh
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/etc/profile.d/lammps.csh
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found Git: /usr/bin/git (found version "2.34.1")
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+-- Supported model version: 1.1 
+-- Will not build nv GPU support
+-- Will not build AMD GPU support
+-- Found Python: /usr/bin/python3.10 (found version "3.10.12") found components: Interpreter
+-- Caffe2: Found gflags with new-style gflags target.
+-- Caffe2: Found glog with new-style glog target.
+Building PyTorch for GPU arch: gfx906;gfx926;gfx928;gfx936;gfx938
+-- Found HIP: /opt/dtk/hip (found suitable version "6.3.26045", minimum required is "1.0")
+-- The HIP compiler identification is Clang 17.0.0
+HIP VERSION: 6.3.26045
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- clang_version is 17.0.0
+-- System architecture is x86_64
+hip VERSION: 5.3.26045
+-- Could NOT find rocm-core (missing: rocm-core_DIR)
+-- Reading ROCM version from: /opt/dtk/include/rocm-core/rocm_version.h
+-- Content: 
+
+***** ROCm version from rocm_version.h ****
+
+ROCM_VERSION_DEV: 6.3.3
+ROCM_VERSION_DEV_MAJOR: 6
+ROCM_VERSION_DEV_MINOR: 3
+ROCM_VERSION_DEV_PATCH: 3
+ROCM_VERSION_DEV_INT:   60303
+HIP_VERSION_MAJOR: 6
+HIP_VERSION_MINOR: 3
+TORCH_HIP_VERSION: 603
+
+***** Library versions from cmake find_package *****
+
+amd_comgr VERSION: 2.6.0
+-- clang_version is 17.0.0
+-- System architecture is x86_64
+rocrand VERSION: 3.2.0
+hiprand VERSION: 2.11.0
+rocblas VERSION: 4.3.0
+hipblas VERSION: 2.3.0
+miopen VERSION: 2.18.0
+hipfft VERSION: 1.0.14
+hipsparse VERSION: 3.1.2
+rocprim VERSION: 3.3.0
+hipcub VERSION: 3.3.0
+rocthrust VERSION: 3.3.0
+hipsolver VERSION: 1.6.0
+rocsolver VERSION: 3.20.0
+hipblaslt VERSION: 0.10.0
+-- clang_version is 17.0.0
+-- System architecture is x86_64
+rccl VERSION: 2.22.3
+hsa-runtime64 VERSION: 1.11.0
+CMake Warning at /usr/local/lib/python3.10/dist-packages/torch/share/cmake/Caffe2/public/LoadHIP.cmake:67 (find_package):
+  By not providing "Findhipsparselt.cmake" in CMAKE_MODULE_PATH this project
+  has asked CMake to find a package configuration file provided by
+  "hipsparselt", but CMake did not find one.
+
+  Could not find a package configuration file provided by "hipsparselt" with
+  any of the following names:
+
+    hipsparseltConfig.cmake
+    hipsparselt-config.cmake
+
+  Add the installation prefix of "hipsparselt" to CMAKE_PREFIX_PATH or set
+  "hipsparselt_DIR" to a directory containing one of the above files.  If
+  "hipsparselt" provides a separate development package or SDK, be sure it
+  has been installed.
+Call Stack (most recent call first):
+  /usr/local/lib/python3.10/dist-packages/torch/share/cmake/Caffe2/public/LoadHIP.cmake:194 (find_package_and_print_version)
+  /usr/local/lib/python3.10/dist-packages/torch/share/cmake/Caffe2/Caffe2Config.cmake:74 (include)
+  /usr/local/lib/python3.10/dist-packages/torch/share/cmake/Torch/TorchConfig.cmake:68 (find_package)
+  CMakeLists.txt:337 (find_package)
+
+
+Optional package hipsparselt not found
+hipblaslt is using scale pointer outer vec
+CMake Warning at /usr/local/lib/python3.10/dist-packages/torch/share/cmake/Torch/TorchConfig.cmake:22 (message):
+  static library kineto_LIBRARY-NOTFOUND not found.
+Call Stack (most recent call first):
+  /usr/local/lib/python3.10/dist-packages/torch/share/cmake/Torch/TorchConfig.cmake:125 (append_torchlib_if_found)
+  CMakeLists.txt:337 (find_package)
+
+
+-- Found Torch: /usr/local/lib/python3.10/dist-packages/torch/lib/libtorch.so
+-- Enabled backends:
+-- - PyTorch
+-- Found OpenMP_C: -fopenmp (found version "4.5")
+-- Found OpenMP_CXX: -fopenmp (found version "4.5")
+-- Found OpenMP: TRUE (found version "4.5")
+-- enable LAMMPS plugin mode
+-- LAMMPS_HEADER_DIR is /tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src
+-- LAMMPS version is 20240829
+-- Build GROMACS plugin
+-- Configuring done (12.3s)
+CMake Warning at op/pt/CMakeLists.txt:3 (add_library):
+  Cannot generate a safe runtime search path for target deepmd_op_pt because
+  files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libunwind.so.8] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+      /opt/dtk-26.04/lib
+
+  Some of these libraries may not be found correctly.
+
+
+CMake Warning at api_cc/CMakeLists.txt:9 (add_library):
+  Cannot generate a safe runtime search path for target deepmd_cc because
+  files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libunwind.so.8] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+      /opt/dtk-26.04/lib
+
+  Some of these libraries may not be found correctly.
+
+
+CMake Warning at api_c/CMakeLists.txt:7 (add_library):
+  Cannot generate a safe runtime search path for target deepmd_c because
+  files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libunwind.so.8] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+      /opt/dtk-26.04/lib
+
+  Some of these libraries may not be found correctly.
+
+
+CMake Warning at api_c/CMakeLists.txt:7 (add_library):
+  Cannot generate a safe dependent library path for target deepmd_c because
+  files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libunwind.so.8] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+      /opt/dtk-26.04/lib
+
+  Some of these libraries may not be found correctly.
+
+
+CMake Warning at lmp/plugin/CMakeLists.txt:117 (add_library):
+  Cannot generate a safe runtime search path for target deepmd_lmp because
+  files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libunwind.so.8] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+      /opt/dtk-26.04/lib
+
+  Some of these libraries may not be found correctly.
+
+
+CMake Warning at lmp/plugin/CMakeLists.txt:117 (add_library):
+  Cannot generate a safe dependent library path for target deepmd_lmp because
+  files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libunwind.so.8] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+      /opt/dtk-26.04/lib
+
+  Some of these libraries may not be found correctly.
+
+
+CMake Warning at ipi/CMakeLists.txt:13 (add_executable):
+  Cannot generate a safe runtime search path for target dp_ipi because files
+  in some directories may conflict with libraries in implicit directories:
+
+    runtime library [libunwind.so.8] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+      /opt/dtk-26.04/lib
+
+  Some of these libraries may not be found correctly.
+
+
+CMake Warning at ipi/CMakeLists.txt:13 (add_executable):
+  Cannot generate a safe dependent library path for target dp_ipi because
+  files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libunwind.so.8] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+      /opt/dtk-26.04/lib
+
+  Some of these libraries may not be found correctly.
+
+
+CMake Warning at gmx/CMakeLists.txt:13 (add_library):
+  Cannot generate a safe runtime search path for target deepmd_gromacs
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libunwind.so.8] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+      /opt/dtk-26.04/lib
+
+  Some of these libraries may not be found correctly.
+
+
+CMake Warning at gmx/CMakeLists.txt:13 (add_library):
+  Cannot generate a safe dependent library path for target deepmd_gromacs
+  because files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libunwind.so.8] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+      /opt/dtk-26.04/lib
+
+  Some of these libraries may not be found correctly.
+
+
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/sw_gpu_closure_1145823/deepmd_build
+[1/76] Building CXX object lib/CMakeFiles/deepmd.dir/src/env_mat_nvnmd.cc.o
+[2/76] Building CXX object lib/CMakeFiles/deepmd.dir/src/coord.cc.o
+[3/76] Building CXX object lib/CMakeFiles/deepmd.dir/src/SimulationRegion.cpp.o
+[4/76] Building CXX object lib/CMakeFiles/deepmd.dir/src/env_mat.cc.o
+[5/76] Building CXX object lib/CMakeFiles/deepmd.dir/src/map_aparam.cc.o
+[6/76] Building CXX object lib/CMakeFiles/deepmd.dir/src/gelu.cc.o
+[7/76] Building CXX object lib/CMakeFiles/deepmd.dir/src/ewald.cc.o
+[8/76] Building CXX object lib/CMakeFiles/deepmd.dir/src/fmt_nlist.cc.o
+[9/76] Building CXX object lib/CMakeFiles/deepmd.dir/src/pair_tab.cc.o
+[10/76] Building CXX object lib/CMakeFiles/deepmd.dir/src/neighbor_list.cc.o
+[11/76] Building CXX object lib/CMakeFiles/deepmd.dir/src/pairwise.cc.o
+[12/76] Building CXX object lib/CMakeFiles/deepmd.dir/src/prod_env_mat_nvnmd.cc.o
+[13/76] Building CXX object lib/CMakeFiles/deepmd.dir/src/prod_force.cc.o
+[14/76] Building CXX object lib/CMakeFiles/deepmd.dir/src/prod_env_mat.cc.o
+[15/76] Building CXX object lib/CMakeFiles/deepmd.dir/src/prod_force_grad.cc.o
+[16/76] Building CXX object lib/CMakeFiles/deepmd.dir/src/prod_virial.cc.o
+[17/76] Building CXX object lib/CMakeFiles/deepmd.dir/src/prod_virial_grad.cc.o
+[18/76] Building CXX object lib/CMakeFiles/deepmd.dir/src/region.cc.o
+[19/76] Building CXX object lib/CMakeFiles/deepmd.dir/src/soft_min_switch.cc.o
+[20/76] Building CXX object lib/CMakeFiles/deepmd.dir/src/soft_min_switch_virial_grad.cc.o
+[21/76] Building CXX object lib/CMakeFiles/deepmd.dir/src/soft_min_switch_force.cc.o
+[22/76] Building CXX object lib/CMakeFiles/deepmd.dir/src/soft_min_switch_force_grad.cc.o
+[23/76] Building CXX object lib/CMakeFiles/deepmd.dir/src/soft_min_switch_virial.cc.o
+[24/76] Building CXX object lib/CMakeFiles/deepmd.dir/src/utilities.cc.o
+[25/76] Building CXX object lib/CMakeFiles/deepmd.dir/src/tabulate.cc.o
+[26/76] Linking CXX shared library lib/libdeepmd.so
+[27/76] Building CXX object api_cc/CMakeFiles/deepmd_cc.dir/cmake_pch.hxx.gch
+cc1plus: warning: command-line option ‘-Wno-duplicate-decl-specifier’ is valid for C/ObjC but not for C++
+[28/76] Building CXX object api_cc/CMakeFiles/deepmd_cc.dir/src/AtomMap.cc.o
+cc1plus: warning: command-line option ‘-Wno-duplicate-decl-specifier’ is valid for C/ObjC but not for C++
+[29/76] Building CXX object api_cc/CMakeFiles/deepmd_cc.dir/src/DataModifier.cc.o
+cc1plus: warning: command-line option ‘-Wno-duplicate-decl-specifier’ is valid for C/ObjC but not for C++
+[30/76] Building CXX object api_cc/CMakeFiles/deepmd_cc.dir/src/DataModifierTF.cc.o
+cc1plus: warning: command-line option ‘-Wno-duplicate-decl-specifier’ is valid for C/ObjC but not for C++
+[31/76] Building CXX object api_cc/CMakeFiles/deepmd_cc.dir/src/DeepBaseModel.cc.o
+cc1plus: warning: command-line option ‘-Wno-duplicate-decl-specifier’ is valid for C/ObjC but not for C++
+[32/76] Building CXX object op/pt/CMakeFiles/deepmd_op_pt.dir/print_summary.cc.o
+cc1plus: warning: command-line option ‘-Wno-duplicate-decl-specifier’ is valid for C/ObjC but not for C++
+[33/76] Building CXX object api_cc/CMakeFiles/deepmd_cc.dir/src/DeepPotJAX.cc.o
+cc1plus: warning: command-line option ‘-Wno-duplicate-decl-specifier’ is valid for C/ObjC but not for C++
+[34/76] Building CXX object api_cc/CMakeFiles/deepmd_cc.dir/src/DeepPotPD.cc.o
+cc1plus: warning: command-line option ‘-Wno-duplicate-decl-specifier’ is valid for C/ObjC but not for C++
+[35/76] Building CXX object api_cc/CMakeFiles/deepmd_cc.dir/src/DeepPot.cc.o
+cc1plus: warning: command-line option ‘-Wno-duplicate-decl-specifier’ is valid for C/ObjC but not for C++
+[36/76] Building CXX object op/pt/CMakeFiles/deepmd_op_pt.dir/comm.cc.o
+cc1plus: warning: command-line option ‘-Wno-duplicate-decl-specifier’ is valid for C/ObjC but not for C++
+[37/76] Building CXX object api_cc/CMakeFiles/deepmd_cc.dir/src/DeepPotTF.cc.o
+cc1plus: warning: command-line option ‘-Wno-duplicate-decl-specifier’ is valid for C/ObjC but not for C++
+[38/76] Building CXX object op/pt/CMakeFiles/deepmd_op_pt.dir/tabulate_multi_device.cc.o
+cc1plus: warning: command-line option ‘-Wno-duplicate-decl-specifier’ is valid for C/ObjC but not for C++
+[39/76] Linking CXX shared module op/pt/libdeepmd_op_pt.so
+[40/76] Building CXX object api_cc/CMakeFiles/deepmd_cc.dir/src/DeepSpinTF.cc.o
+cc1plus: warning: command-line option ‘-Wno-duplicate-decl-specifier’ is valid for C/ObjC but not for C++
+[41/76] Building CXX object api_cc/CMakeFiles/deepmd_cc.dir/src/DeepPotPT.cc.o
+cc1plus: warning: command-line option ‘-Wno-duplicate-decl-specifier’ is valid for C/ObjC but not for C++
+[42/76] Building CXX object api_cc/CMakeFiles/deepmd_cc.dir/src/DeepSpin.cc.o
+cc1plus: warning: command-line option ‘-Wno-duplicate-decl-specifier’ is valid for C/ObjC but not for C++
+[43/76] Building CXX object api_cc/CMakeFiles/deepmd_cc.dir/src/DeepTensorTF.cc.o
+cc1plus: warning: command-line option ‘-Wno-duplicate-decl-specifier’ is valid for C/ObjC but not for C++
+[44/76] Building CXX object api_cc/CMakeFiles/deepmd_cc.dir/src/common.cc.o
+cc1plus: warning: command-line option ‘-Wno-duplicate-decl-specifier’ is valid for C/ObjC but not for C++
+[45/76] Building CXX object api_cc/CMakeFiles/deepmd_cc.dir/src/DeepTensor.cc.o
+cc1plus: warning: command-line option ‘-Wno-duplicate-decl-specifier’ is valid for C/ObjC but not for C++
+[46/76] Building CXX object api_c/CMakeFiles/deepmd_c.dir/cmake_pch.hxx.gch
+[47/76] Building CXX object api_cc/CMakeFiles/deepmd_cc.dir/src/DeepSpinPT.cc.o
+cc1plus: warning: command-line option ‘-Wno-duplicate-decl-specifier’ is valid for C/ObjC but not for C++
+[48/76] Building CXX object ipi/CMakeFiles/deepmd_ipi.dir/src/Convert.cc.o
+[49/76] Building CXX object lmp/plugin/CMakeFiles/deepmd_lmp.dir/cmake_pch.hxx.gch
+[50/76] Building CXX object ipi/CMakeFiles/deepmd_ipi.dir/src/XyzFileManager.cc.o
+[51/76] Building CXX object lmp/plugin/CMakeFiles/deepmd_lmp.dir/__/compute_deeptensor_atom.cpp.o
+[52/76] Building CXX object lmp/plugin/CMakeFiles/deepmd_lmp.dir/__/pair_base.cpp.o
+[53/76] Building CXX object api_c/CMakeFiles/deepmd_c.dir/src/c_api.cc.o
+[54/76] Building CXX object lmp/plugin/CMakeFiles/deepmd_lmp.dir/__/fix_dplr.cpp.o
+[55/76] Building CXX object lmp/plugin/CMakeFiles/deepmd_lmp.dir/__/pppm_dplr.cpp.o
+[56/76] Building CXX object lmp/plugin/CMakeFiles/deepmd_lmp.dir/deepmdplugin.cpp.o
+[57/76] Building CXX object lmp/plugin/CMakeFiles/deepmd_lmp.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/KSPACE/fft3d.cpp.o
+[58/76] Building CXX object lmp/plugin/CMakeFiles/deepmd_lmp.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/KSPACE/fft3d_wrap.cpp.o
+[59/76] Building CXX object lmp/plugin/CMakeFiles/deepmd_lmp.dir/__/pair_deepmd.cpp.o
+[60/76] Building CXX object lmp/plugin/CMakeFiles/deepmd_lmp.dir/__/pair_deepspin.cpp.o
+[61/76] Building CXX object lmp/plugin/CMakeFiles/deepmd_lmp.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/KSPACE/remap_wrap.cpp.o
+[62/76] Building CXX object lmp/plugin/CMakeFiles/deepmd_lmp.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/KSPACE/remap.cpp.o
+[63/76] Building C object ipi/CMakeFiles/deepmd_ipi.dir/src/sockets.c.o
+[64/76] Linking CXX shared library ipi/libdeepmd_ipi.so
+[65/76] Building CXX object lmp/plugin/CMakeFiles/deepmd_lmp.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/EXTRA-FIX/fix_ttm.cpp.o
+[66/76] Building CXX object lmp/plugin/CMakeFiles/deepmd_lmp.dir/tmp/sw_gpu_closure_1145823/lammps-stable_29Aug2024_update2/src/KSPACE/pppm.cpp.o
+[67/76] Building CXX object ipi/CMakeFiles/dp_ipi.dir/cmake_pch.hxx.gch
+[68/76] Building CXX object gmx/CMakeFiles/deepmd_gromacs.dir/cmake_pch.hxx.gch
+[69/76] Building CXX object gmx/CMakeFiles/deepmd_gromacs.dir/src/gmx_plugin.cpp.o
+[70/76] Building CXX object ipi/CMakeFiles/dp_ipi.dir/driver.cc.o
+[71/76] Building CXX object api_cc/CMakeFiles/deepmd_cc.dir/src/DeepTensorPT.cc.o
+cc1plus: warning: command-line option ‘-Wno-duplicate-decl-specifier’ is valid for C/ObjC but not for C++
+[72/76] Linking CXX shared library api_cc/libdeepmd_cc.so
+[73/76] Linking CXX shared library api_c/libdeepmd_c.so
+[74/76] Linking CXX shared library gmx/libdeepmd_gromacs.so
+[75/76] Linking CXX shared module lmp/plugin/libdeepmd_lmp.so
+[76/76] Linking CXX executable ipi/dp_ipi
+-- Install configuration: "Release"
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/lib/libdeepmd.so
+-- Set non-toolchain portion of runtime path of "/tmp/sw_gpu_closure_1145823/prefix/lib/libdeepmd.so" to "$ORIGIN"
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/ComputeDescriptor.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/DeviceFunctor.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/SimulationRegion.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/SimulationRegion_Impl.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/coord.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/device.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/env_mat.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/env_mat_nvnmd.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/errors.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/ewald.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/fmt_nlist.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/gelu.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/gpu_cuda.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/gpu_rocm.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/map_aparam.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/neighbor_list.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/neighbor_stat.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/pair_tab.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/pairwise.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/prod_env_mat.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/prod_env_mat_nvnmd.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/prod_force.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/prod_force_grad.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/prod_virial.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/prod_virial_grad.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/region.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/soft_min_switch.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/soft_min_switch_force.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/soft_min_switch_force_grad.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/soft_min_switch_virial.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/soft_min_switch_virial_grad.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/switcher.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/tabulate.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/utilities.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/lib/libdeepmd_op_pt.so
+-- Set non-toolchain portion of runtime path of "/tmp/sw_gpu_closure_1145823/prefix/lib/libdeepmd_op_pt.so" to "$ORIGIN"
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/lib/libdeepmd_cc.so
+-- Set non-toolchain portion of runtime path of "/tmp/sw_gpu_closure_1145823/prefix/lib/libdeepmd_cc.so" to "$ORIGIN:/usr/local/lib/python3.10/dist-packages/torch/lib:/usr/local/lib/python3.10/dist-packages/torch/lib/../../torch.libs:/lib/intel64:/lib/intel64_win:/lib/win-x64:/opt/dtk-26.04/lib:/opt/dtk/hip/lib"
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/version.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/AtomMap.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/DataModifier.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/DataModifierTF.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/DeepBaseModel.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/DeepPot.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/DeepPotJAX.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/DeepPotPD.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/DeepPotPT.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/DeepPotTF.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/DeepSpin.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/DeepSpinPT.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/DeepSpinTF.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/DeepTensor.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/DeepTensorPT.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/DeepTensorTF.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/common.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/commonTF.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/tf_private.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/tf_public.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/lib/libdeepmd_c.so
+-- Set non-toolchain portion of runtime path of "/tmp/sw_gpu_closure_1145823/prefix/lib/libdeepmd_c.so" to "$ORIGIN:/usr/local/lib/python3.10/dist-packages/torch/lib"
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/c_api.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/deepmd.hpp
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/lib/libdeepmd_lmp.so
+-- Set non-toolchain portion of runtime path of "/tmp/sw_gpu_closure_1145823/prefix/lib/libdeepmd_lmp.so" to "$ORIGIN:/usr/local/lib/python3.10/dist-packages/torch/lib"
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/lib/libdeepmd_ipi.so
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/bin/dp_ipi
+-- Set non-toolchain portion of runtime path of "/tmp/sw_gpu_closure_1145823/prefix/bin/dp_ipi" to "$ORIGIN/../lib:/usr/local/lib/python3.10/dist-packages/torch/lib"
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/bin/dp_gmx_patch
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/deepmd_gromacs_patches
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/deepmd_gromacs_patches/2020.2
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/deepmd_gromacs_patches/2020.2/src
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/deepmd_gromacs_patches/2020.2/src/gromacs
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/deepmd_gromacs_patches/2020.2/src/gromacs/mdlib
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/deepmd_gromacs_patches/2020.2/src/gromacs/mdlib/forcerec.cpp.patch
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/deepmd_gromacs_patches/2020.2/src/gromacs/mdlib/sim_util.cpp.patch
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/deepmd_gromacs_patches/2020.2/src/gromacs/mdlib/forcerec.h.patch
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/share/deepmd_gromacs_patches/2020.2/CMakeLists.txt.patch
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/include/deepmd/gmx_plugin.h
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/lib/libdeepmd_gromacs.so
+-- Set non-toolchain portion of runtime path of "/tmp/sw_gpu_closure_1145823/prefix/lib/libdeepmd_gromacs.so" to "$ORIGIN:/usr/local/lib/python3.10/dist-packages/torch/lib"
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/lib/cmake/DeePMD/DeePMDTargets.cmake
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/lib/cmake/DeePMD/DeePMDTargets-release.cmake
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/lib/cmake/DeePMD/DeePMDConfigVersion.cmake
+-- Installing: /tmp/sw_gpu_closure_1145823/prefix/lib/cmake/DeePMD/DeePMDConfig.cmake
+
+Large-scale Atomic/Molecular Massively Parallel Simulator - 29 Aug 2024 - Update 2
+
+Usage example: /tmp/sw_gpu_closure_1145823/prefix/bin/lmp -var t 300 -echo screen -in in.alloy
+
+List of command line options supported by this LAMMPS executable:
+
+-echo none/screen/log/both  : echoing of input script (-e)
+-help                       : print this help message (-h)
+-in none/filename           : read input from file or stdin (default) (-i)
+-kokkos on/off ...          : turn KOKKOS mode on or off (-k)
+-log none/filename          : where to send log output (-l)
+-mdi '<mdi flags>'          : pass flags to the MolSSI Driver Interface
+-mpicolor color             : which exe in a multi-exe mpirun cmd (-m)
+-cite                       : select citation reminder style (-c)
+-nocite                     : disable citation reminder (-nc)
+-nonbuf                     : disable screen/logfile buffering (-nb)
+-package style ...          : invoke package command (-pk)
+-partition size1 size2 ...  : assign partition sizes (-p)
+-plog basename              : basename for partition logs (-pl)
+-pscreen basename           : basename for partition screens (-ps)
+-restart2data rfile dfile ... : convert restart to data file (-r2data)
+-restart2dump rfile dgroup dstyle dfile ... 
+                            : convert restart to dump file (-r2dump)
+-restart2info rfile         : print info about restart rfile (-r2info)
+-reorder topology-specs     : processor reordering (-r)
+-screen none/filename       : where to send screen output (-sc)
+-skiprun                    : skip loops in run and minimize (-sr)
+-suffix gpu/intel/kk/opt/omp: style suffix to apply (-sf)
+-var varname value          : set index style variable (-v)
+
+OS: Linux "Ubuntu 22.04.5 LTS" 5.10.134-17.1.3.sga8.x86_64 x86_64
+
+Compiler: GNU C++ 11.4.0 with OpenMP not enabled
+C++ standard: C++11
+MPI v1.0: LAMMPS MPI STUBS for LAMMPS version 29 Aug 2024
+
+Accelerator configuration:
+
+
+FFT information:
+
+FFT precision  = double
+FFT engine  = mpiFFT
+FFT library = KISS
+
+Active compile time flags:
+
+-DLAMMPS_GZIP
+-DLAMMPS_PNG
+-DLAMMPS_JPEG
+-DLAMMPS_CURL
+-DLAMMPS_SMALLBIG
+sizeof(smallint): 32-bit
+sizeof(imageint): 32-bit
+sizeof(tagint):   32-bit
+sizeof(bigint):   64-bit
+
+Available compression formats:
+
+Extension: .gz     Command: gzip
+Extension: .bz2    Command: bzip2
+Extension: .xz     Command: xz
+Extension: .lzma   Command: xz
+
+
+Installed packages:
+
+PLUGIN 
+
+List of individual style options included in this LAMMPS executable
+
+* Atom styles:
+
+atomic          body            charge          ellipsoid       hybrid          
+line            sphere          tri             
+
+* Integrate styles:
+
+respa           verlet          
+
+* Minimize styles:
+
+cg              fire/old        fire            hftn            quickmin        
+sd              
+
+* Pair styles:
+
+born            buck            buck/coul/cut   coul/cut        coul/debye      
+coul/dsf        coul/wolf       meam/c          reax            reax/c          
+mesont/tpm      hybrid          hybrid/omp      hybrid/molecular                
+hybrid/molecular/omp            hybrid/overlay  hybrid/overlay/omp              
+hybrid/scaled   hybrid/scaled/omp               lj/cut          lj/cut/coul/cut 
+lj/expand       morse           soft            table           yukawa          
+zbl             zero            
+
+* Bond styles:
+
+hybrid          zero            
+
+* Angle styles:
+
+hybrid          zero            
+
+* Dihedral styles:
+
+hybrid          zero            
+
+* Improper styles:
+
+hybrid          zero            
+
+* KSpace styles:
+
+
+* Fix styles
+
+adapt           addforce        ave/atom        ave/chunk       ave/correlate   
+ave/grid        ave/histo       ave/histo/weight                ave/time        
+aveforce        balance         box/relax       deform          deposit         
+ave/spatial     ave/spatial/sphere              lb/pc           
+lb/rigid/pc/sphere              reax/c/bonds    reax/c/species  dt/reset        
+efield          enforce2d       evaporate       external        gravity         
+halt            heat            indent          langevin        lineforce       
+momentum        move            nph             nph/sphere      npt             
+npt/sphere      nve             nve/limit       nve/noforce     nve/sphere      
+nvt             nvt/sllod       nvt/sphere      pair            planeforce      
+press/berendsen press/langevin  print           property/atom   recenter        
+restrain        setforce        spring          spring/chunk    spring/self     
+store/force     store/state     temp/berendsen  temp/rescale    
+thermal/conductivity            vector          viscous         wall/harmonic   
+wall/lj1043     wall/lj126      wall/lj93       wall/morse      wall/reflect    
+wall/region     wall/table      
+
+* Compute styles:
+
+aggregate/atom  angle           angle/local     angmom/chunk    bond            
+bond/local      centro/atom     centroid/stress/atom            chunk/atom      
+chunk/spread/atom               cluster/atom    cna/atom        com             
+com/chunk       coord/atom      count/type      mesont          dihedral        
+dihedral/local  dipole          dipole/chunk    displace/atom   erotate/sphere  
+erotate/sphere/atom             fragment/atom   global/atom     group/group     
+gyration        gyration/chunk  heat/flux       improper        improper/local  
+inertia/chunk   ke              ke/atom         msd             msd/chunk       
+omega/chunk     orientorder/atom                pair            pair/local      
+pe              pe/atom         pressure        property/atom   property/chunk  
+property/grid   property/local  rdf             reduce          reduce/chunk    
+reduce/region   slice           stress/atom     temp            temp/chunk      
+temp/com        temp/deform     temp/partial    temp/profile    temp/ramp       
+temp/region     temp/sphere     torque/chunk    vacf            vcm/chunk       
+
+* Region styles:
+
+block           cone            cylinder        ellipsoid       intersect       
+plane           prism           sphere          union           
+
+* Dump styles:
+
+atom            cfg             custom          atom/mpiio      cfg/mpiio       
+custom/mpiio    xyz/mpiio       grid            grid/vtk        image           
+local           movie           xyz             
+
+* Command styles
+
+angle_write     balance         change_box      create_atoms    create_bonds    
+create_box      delete_atoms    delete_bonds    box             kim_init        
+kim_interactions                kim_param       kim_property    kim_query       
+reset_ids       reset_atom_ids  reset_mol_ids   message         server          
+dihedral_write  displace_atoms  info            minimize        plugin          
+read_data       read_dump       read_restart    replicate       rerun           
+run             set             velocity        write_coeff     write_data      
+write_dump      write_restart   
+

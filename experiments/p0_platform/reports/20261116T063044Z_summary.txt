@@ -1,0 +1,32 @@
+DP-GEN on Sugon P0 — login-node inventory
+UTC: 20261116T063044Z
+Host: zz-login01
+Evidence: 20261116T063044Z_environment.txt
+This inventory does not execute training, inference, DFT or compute-node probes.
+Slurm/resource/application presence must not be interpreted as P0 PASS.
+Python package absence applies only to the recorded interpreter.
+Missing PATH entries do not prove cluster-wide absence; inspect module inventory.
+CPU task isolation, concurrent steps, accelerator compatibility, training,
+LAMMPS deepmd runtime and a working FP solver remain UNVERIFIED.
+
+Observed findings (login inventory, 2026-11-16):
+- Login: zz-login01; x86_64; glibc 2.28; Hygon C86-4G CPU.
+- Default Python: /usr/local/python3.12/bin/python3, 3.12.6.
+- dpgen, dpdispatcher, deepmd-kit, torch, tensorflow, mpi4py: metadata absent in default Python.
+- Slurm: 24.05.8-3.1.3-668-20260723; hx1hdnormal01; 128 CPU/node; dcu:Hygon:8/node.
+- select/cons_tres; CR_CORE_MEMORY; task/cgroup,task/affinity; proctrack/cgroup.
+- GRES configuration names: dcu,gpu; selected partition advertises dcu.
+- DTK 26.04, GCC 12.2.0 and OpenMPI 4.1.8 modules loaded successfully in a separate shell.
+- hipcc, rocm-smi, mpirun resolve after module loading (see loaded_stack_inventory.txt).
+- Existing lmp build: GPU_API=HIP, HIP_ARCH=gfx936, PKG_GPU=ON.
+- Historical sampled LAMMPS workload uses pair_style lj/cut, NOT proof of DeepMD execution.
+- No deepmd reference found in sampled CMakeCache; plugin support remains unverified.
+- No FP solver found on default PATH; cluster-wide solver availability remains unknown.
+- No relevant DP/FP module name observed in module avail output.
+- singularity/3.7.3 and anaconda modules are listed; usability not tested.
+
+P0 verdict: UNVERIFIED. No compute job submitted in this first-step audit.
+Next: prove two concurrent disjoint CPU steps inside one allocation, then validate
+real DeepMD training/inference + LAMMPS deepmd interface + one actual FP calculation.
+Do not install a CUDA wheel assuming it supports Hygon DCU; backend compatibility
+requires separate evidence. No package installation or system change performed.

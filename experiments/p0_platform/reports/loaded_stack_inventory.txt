@@ -1,0 +1,63 @@
+Currently Loaded Modulefiles:
+compiler/dtk/26.04
+compiler/gcc/12.2.0
+mpi/openmpi/4.1.8/gcc-12.2.0/shca
+/public/software/compiler/dtk-26.04/bin/hipcc
+/public/software/mpi/openmpi/openmpi-4.1.8/bin/mpirun
+/public/software/compiler/dtk-26.04/bin/rocm-smi
+	linux-vdso.so.1 (0x00007ffe276d4000)
+	libjpeg.so.62 => /lib64/libjpeg.so.62 (0x00007fb73ec00000)
+	libpng16.so.16 => /lib64/libpng16.so.16 (0x00007fb73e800000)
+	libz.so.1 => /lib64/libz.so.1 (0x00007fb73e400000)
+	libgomp.so.1 => /public/software/compiler/gcc-12.2.0/lib64/libgomp.so.1 (0x00007fb73e000000)
+	libpthread.so.0 => /lib64/libpthread.so.0 (0x00007fb73dc00000)
+	libmpi.so.40 => /public/software/mpi/openmpi/openmpi-4.1.8/lib/libmpi.so.40 (0x00007fb73d800000)
+	libgalaxyhip.so.5 => /public/software/compiler/dtk-26.04/hip/lib/libgalaxyhip.so.5 (0x00007fb73c800000)
+	libdl.so.2 => /lib64/libdl.so.2 (0x00007fb73c400000)
+	libstdc++.so.6 => /public/software/compiler/gcc-12.2.0/lib64/libstdc++.so.6 (0x00007fb73be00000)
+	libm.so.6 => /lib64/libm.so.6 (0x00007fb73ba00000)
+	libgcc_s.so.1 => /public/software/compiler/gcc-12.2.0/lib64/libgcc_s.so.1 (0x00007fb73b600000)
+	libc.so.6 => /lib64/libc.so.6 (0x00007fb73b200000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007fb73f000000)
+	libopen-rte.so.40 => /public/software/mpi/openmpi/openmpi-4.1.8/lib/libopen-rte.so.40 (0x00007fb73ae00000)
+	libopen-pal.so.40 => /public/software/mpi/openmpi/openmpi-4.1.8/lib/libopen-pal.so.40 (0x00007fb73aa00000)
+	librt.so.1 => /lib64/librt.so.1 (0x00007fb73a600000)
+	libutil.so.1 => /lib64/libutil.so.1 (0x00007fb73a200000)
+	libhwloc.so.15 => /opt/hpc/software/mpi/hwloc/2.12.0/lib/libhwloc.so.15 (0x00007fb739e00000)
+	libpciaccess.so.0 => /lib64/libpciaccess.so.0 (0x00007fb739a00000)
+	libevent_core-2.1.so.6 => /lib64/libevent_core-2.1.so.6 (0x00007fb739600000)
+	libevent_pthreads-2.1.so.6 => /lib64/libevent_pthreads-2.1.so.6 (0x00007fb739200000)
+	libnuma.so.1 => /lib64/libnuma.so.1 (0x00007fb738e00000)
+	libcrypto.so.1.1 => /lib64/libcrypto.so.1.1 (0x00007fb738800000)
+GPU_API:STRING=HIP
+//HIP target architecture
+HIP_ARCH:STRING=gfx936
+HIP_CLANG_INCLUDE_PATH:PATH=/public/software/compiler/dtk-26.04/llvm/lib/clang/17.0.0/include
+HIP_PATH:UNINITIALIZED=/public/software/compiler/dtk-26.04/hip
+//HIP Platform used during compilation
+HIP_PLATFORM:PATH=amd
+HIP_USE_DEVICE_SORT:BOOL=OFF
+PKG_GPU:BOOL=ON
+PKG_ML-HDNNP:BOOL=OFF
+PKG_ML-IAP:BOOL=OFF
+PKG_ML-PACE:BOOL=OFF
+PKG_ML-POD:BOOL=OFF
+PKG_ML-QUIP:BOOL=OFF
+PKG_ML-RANN:BOOL=OFF
+PKG_ML-SNAP:BOOL=OFF
+PKG_ML-UF3:BOOL=OFF
+units lj
+atom_style atomic
+lattice fcc 0.8442
+region box block 0 ${side} 0 ${side} 0 ${side}
+create_box 1 box
+create_atoms 1 box
+mass 1 1.0
+velocity all create 1.44 87287 loop geom
+pair_style lj/cut 2.5
+pair_coeff 1 1 1.0 1.0 2.5
+neighbor 0.3 bin
+neigh_modify delay 0 every 1 check yes
+fix 1 all nve
+thermo 100
+run ${steps}

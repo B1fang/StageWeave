@@ -1,0 +1,60 @@
+2.9.0 6.3.26024 True True
+/usr/local/lib/python3.10/dist-packages/torch/share/cmake
+/usr/local/bin/cmake
+/usr/bin/g++
+/usr/local/bin/ninja
+cmake version 3.29.0
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+drwxrwxr-x  6 scnethpc26111 scnethpc26111      8192 Oct 15 16:23 /public/home/scnethpc26111/lammps-bw-20261015/Perfbench
+-rw-rw-r--  1 scnethpc26111 scnethpc26111       703 Oct 15 16:13 /public/home/scnethpc26111/lammps-bw-20261015/application.slurm
+drwxrwxr-x  7 scnethpc26111 scnethpc26111      8192 Oct 15 16:12 /public/home/scnethpc26111/lammps-bw-20261015/build
+-rw-rw-r--  1 scnethpc26111 scnethpc26111       266 Oct 15 16:06 /public/home/scnethpc26111/lammps-bw-20261015/build-924265.err
+-rw-rw-r--  1 scnethpc26111 scnethpc26111      3677 Oct 15 16:06 /public/home/scnethpc26111/lammps-bw-20261015/build-924265.out
+-rw-rw-r--  1 scnethpc26111 scnethpc26111     61149 Oct 15 16:11 /public/home/scnethpc26111/lammps-bw-20261015/build-924291.err
+-rw-rw-r--  1 scnethpc26111 scnethpc26111     90210 Oct 15 16:11 /public/home/scnethpc26111/lammps-bw-20261015/build-924291.out
+-rw-rw-r--  1 scnethpc26111 scnethpc26111       289 Oct 15 16:11 /public/home/scnethpc26111/lammps-bw-20261015/build-924293.err
+-rw-rw-r--  1 scnethpc26111 scnethpc26111     65696 Oct 15 16:11 /public/home/scnethpc26111/lammps-bw-20261015/build-924293.out
+-rw-rw-r--  1 scnethpc26111 scnethpc26111      1022 Oct 15 16:22 /public/home/scnethpc26111/lammps-bw-20261015/build.slurm
+-rw-rw-r--  1 scnethpc26111 scnethpc26111      2032 Oct 15 16:25 /public/home/scnethpc26111/lammps-bw-20261015/checksums.sha256
+-rw-rw-r--  1 scnethpc26111 scnethpc26111      4247 Oct 15 16:15 /public/home/scnethpc26111/lammps-bw-20261015/cli.log
+drwxrwxr-x  3 scnethpc26111 scnethpc26111      8192 Oct 15 16:23 /public/home/scnethpc26111/lammps-bw-20261015/cli_final
+-rw-rw-r--  1 scnethpc26111 scnethpc26111      4265 Oct 15 16:23 /public/home/scnethpc26111/lammps-bw-20261015/cli_final.log
+drwxrwxr-x  3 scnethpc26111 scnethpc26111      8192 Oct 15 16:15 /public/home/scnethpc26111/lammps-bw-20261015/cli_run
+-rw-rw-r--  1 scnethpc26111 scnethpc26111       153 Oct 15 15:59 /public/home/scnethpc26111/lammps-bw-20261015/clone.log
+-rw-rw-r--  1 scnethpc26111 scnethpc26111      1265 Oct 15 16:04 /public/home/scnethpc26111/lammps-bw-20261015/deps.log
+-rw-rw-r--  1 scnethpc26111 scnethpc26111  10290336 Oct 15 16:25 /public/home/scnethpc26111/lammps-bw-20261015/evidence.tar.gz
+-rw-rw-r--  1 scnethpc26111 scnethpc26111        82 Oct 15 16:25 /public/home/scnethpc26111/lammps-bw-20261015/evidence.tar.gz.sha256
+-rw-rw-r--  1 scnethpc26111 scnethpc26111       292 Oct 15 16:23 /public/home/scnethpc26111/lammps-bw-20261015/final_tests.log
+-rw-rw-r--  1 scnethpc26111 scnethpc26111       224 Oct 15 16:23 /public/home/scnethpc26111/lammps-bw-20261015/help.stderr
+-rw-rw-r--  1 scnethpc26111 scnethpc26111       449 Oct 15 16:11 /public/home/scnethpc26111/lammps-bw-20261015/in.lj
+-rw-rw-r--  1 scnethpc26111 scnethpc26111      1230 Oct 15 16:25 /public/home/scnethpc26111/lammps-bw-20261015/job_accounting.txt
+drwxrwxr-x 13 scnethpc26111 scnethpc26111      8192 Mar 17  2025 /public/home/scnethpc26111/lammps-bw-20261015/lammps-stable_29Aug2024_update2
+-rw-rw-r--  1 scnethpc26111 scnethpc26111 142223423 Oct 15 16:02 /public/home/scnethpc26111/lammps-bw-20261015/lammps-stable_29Aug2024_update2.tar.gz
+-rw-rw-r--  1 scnethpc26111 scnethpc26111      2001 Oct 15 16:23 /public/home/scnethpc26111/lammps-bw-20261015/lammps_help.txt
+-rw-rw-r--  1 scnethpc26111 scnethpc26111         0 Oct 15 16:14 /public/home/scnethpc26111/lammps-bw-20261015/measure-924310.err
+-rw-rw-r--  1 scnethpc26111 scnethpc26111      2440 Oct 15 16:20 /public/home/scnethpc26111/lammps-bw-20261015/measure-924310.out
+-rw-rw-r--  1 scnethpc26111 scnethpc26111      3634 Oct 15 16:13 /public/home/scnethpc26111/lammps-bw-20261015/measure.py
+-rw-rw-r--  1 scnethpc26111 scnethpc26111       681 Oct 15 16:13 /public/home/scnethpc26111/lammps-bw-20261015/measure.slurm
+-rw-rw-r--  1 scnethpc26111 scnethpc26111      1141 Oct 15 16:14 /public/home/scnethpc26111/lammps-bw-20261015/measurement_environment.txt
+drwxrwxr-x  3 scnethpc26111 scnethpc26111      8192 Oct 15 16:07 /public/home/scnethpc26111/lammps-bw-20261015/microcheck
+-rw-rw-r--  1 scnethpc26111 scnethpc26111       820 Oct 15 16:07 /public/home/scnethpc26111/lammps-bw-20261015/microcheck-collection.log
+-rw-rw-r--  1 scnethpc26111 scnethpc26111     43573 Oct 15 16:07 /public/home/scnethpc26111/lammps-bw-20261015/microcheck-summary.json
+drwxrwxr-x  4 scnethpc26111 scnethpc26111      8192 Oct 15 16:20 /public/home/scnethpc26111/lammps-bw-20261015/overhead
+-rw-rw-r--  1 scnethpc26111 scnethpc26111      1283 Oct 15 16:24 /public/home/scnethpc26111/lammps-bw-20261015/package_evidence.sh
+-rw-rw-r--  1 scnethpc26111 scnethpc26111   1552259 Oct 15 16:22 /public/home/scnethpc26111/lammps-bw-20261015/perfbench-final.tar.gz
+-rw-rw-r--  1 scnethpc26111 scnethpc26111   1537956 Oct 15 16:11 /public/home/scnethpc26111/lammps-bw-20261015/perfbench-patched.tar.gz
+drwxrwxr-x 12 scnethpc26111 scnethpc26111      8192 Oct 15 16:04 /public/home/scnethpc26111/lammps-bw-20261015/python_deps
+-rw-rw-r--  1 scnethpc26111 scnethpc26111      2162 Oct 15 16:12 /public/home/scnethpc26111/lammps-bw-20261015/relink-924304.err
+-rw-rw-r--  1 scnethpc26111 scnethpc26111      1503 Oct 15 16:12 /public/home/scnethpc26111/lammps-bw-20261015/relink-924304.out
+-rw-rw-r--  1 scnethpc26111 scnethpc26111        97 Oct 15 16:34 /public/home/scnethpc26111/lammps-bw-20261015/two-card-tests.log
+-rw-rw-r--  1 scnethpc26111 scnethpc26111       452 Oct 15 16:31 /public/home/scnethpc26111/lammps-bw-20261015/two-cards-924411.err
+-rw-rw-r--  1 scnethpc26111 scnethpc26111         0 Oct 15 16:31 /public/home/scnethpc26111/lammps-bw-20261015/two-cards-924411.out
+-rw-rw-r--  1 scnethpc26111 scnethpc26111         0 Oct 15 16:33 /public/home/scnethpc26111/lammps-bw-20261015/two-cards-924433.err
+-rw-rw-r--  1 scnethpc26111 scnethpc26111       395 Oct 15 16:33 /public/home/scnethpc26111/lammps-bw-20261015/two-cards-924433.out
+drwxrwxr-x  3 scnethpc26111 scnethpc26111      4096 Oct 15 16:31 /public/home/scnethpc26111/lammps-bw-20261015/two_cards
+-rw-rw-r--  1 scnethpc26111 scnethpc26111      2129 Oct 15 16:33 /public/home/scnethpc26111/lammps-bw-20261015/two_cards.slurm
+drwxrwxr-x  3 scnethpc26111 scnethpc26111      8192 Oct 15 16:33 /public/home/scnethpc26111/lammps-bw-20261015/two_cards_924433
+-rw-rw-r--  1 scnethpc26111 scnethpc26111      2040 Oct 15 16:25 /public/home/scnethpc26111/lammps-bw-20261015/verification.json
+-rw-rw-r--  1 scnethpc26111 scnethpc26111      2041 Oct 15 16:25 /public/home/scnethpc26111/lammps-bw-20261015/verification.log
+-rw-rw-r--  1 scnethpc26111 scnethpc26111      2837 Oct 15 16:23 /public/home/scnethpc26111/lammps-bw-20261015/verify.py

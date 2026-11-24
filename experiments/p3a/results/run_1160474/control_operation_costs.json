@@ -1,0 +1,86 @@
+[
+  {
+    "case": "T1",
+    "directory": ".",
+    "mode": "plan_md",
+    "seconds": 5.007392168045044
+  },
+  {
+    "case": "T1",
+    "directory": ".",
+    "mode": "capture_md",
+    "seconds": 4.94477391242981
+  },
+  {
+    "case": "T2",
+    "directory": ".",
+    "mode": "plan_md",
+    "seconds": 4.977712869644165
+  },
+  {
+    "case": "T2",
+    "directory": ".",
+    "mode": "capture_md",
+    "seconds": 4.882938861846924
+  },
+  {
+    "case": "T2",
+    "directory": "system_views/000",
+    "mode": "select",
+    "seconds": 4.901549339294434
+  },
+  {
+    "case": "T2",
+    "directory": "system_views/000",
+    "mode": "capture_fp",
+    "seconds": 4.827397584915161
+  },
+  {
+    "case": "T3",
+    "directory": ".",
+    "mode": "plan_md",
+    "seconds": 5.02770471572876
+  },
+  {
+    "case": "T3",
+    "directory": ".",
+    "mode": "capture_md",
+    "seconds": 5.010690450668335
+  },
+  {
+    "case": "T3",
+    "directory": ".",
+    "mode": "plan_fp",
+    "seconds": 4.876655101776123
+  },
+  {
+    "case": "T3",
+    "directory": ".",
+    "mode": "finalize",
+    "seconds": 5.131686449050903
+  },
+  {
+    "case": "T3",
+    "directory": "system_views/001",
+    "mode": "select",
+    "seconds": 4.9397101402282715
+  },
+  {
+    "case": "T3",
+    "directory": "system_views/001",
+    "mode": "capture_fp",
+    "seconds": 5.023040294647217
+  },
+  {
+    "case": "T3",
+    "directory": "system_views/000",
+    "mode": "select",
+    "seconds": 5.126520156860352
+  },
+  {
+    "case": "T3",
+    "directory": "system_views/000",
+    "mode": "capture_fp",
+    "seconds": 5.0457704067230225
+  }
+]

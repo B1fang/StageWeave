@@ -1,0 +1,8 @@
+{
+  "torch": "2.9.0",
+  "hip": "6.3.26024",
+  "device_count": 1,
+  "device": "_CudaDeviceProperties(name='BW', major=9, minor=3, gcnArchName='gfx936:sramecc+:xnack-', total_memory=65520MB, multi_processor_count=80, uuid=30303134-6234-6564-3161-616533393231, pci_bus_id=54, pci_device_id=0, pci_domain_id=0, L2_cache_size=8MB)",
+  "arch": "gfx936:sramecc+:xnack-",
+  "value": 690880.0
+}

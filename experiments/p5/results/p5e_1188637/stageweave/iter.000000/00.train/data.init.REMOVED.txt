@@ -1,0 +1,5 @@
+data.init was a DP-GEN symlink to the case root (init_data_prefix).
+When the run was copied from the cluster the link was dereferenced and the
+case directory was copied into itself recursively (~0.5-13 GB of duplicates).
+The recursive copy was removed on 2026-11-24; the real initial data is in
+../../../initial/ of this case.

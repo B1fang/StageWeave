@@ -1,0 +1,7 @@
+{
+  "ensemble": "nve",
+  "press": -1,
+  "temps": 20,
+  "model_devi_dt": 1e-05,
+  "nsteps": 24000
+}

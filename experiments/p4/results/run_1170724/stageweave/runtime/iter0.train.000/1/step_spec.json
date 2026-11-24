@@ -1,0 +1,14 @@
+{
+  "task_id": "iter0.train.000",
+  "attempt": 1,
+  "command": "/bin/sh -c '{ if [ ! -f model.ckpt.pt ]; then bash /public/home/scnethpc26111/stageweave_p4/scripts/task_exec_p4.sh train --pt train input.json; else bash /public/home/scnethpc26111/stageweave_p4/scripts/task_exec_p4.sh train --pt train input.json --restart model.ckpt; fi }'&&bash /public/home/scnethpc26111/stageweave_p4/scripts/task_exec_p4.sh train --pt freeze",
+  "cwd": "/public/home/scnethpc26111/stageweave_p4/run_1170724/stageweave/runtime/iter0.train.000/1/stage/000",
+  "outlog": "train.log",
+  "errlog": "train.log",
+  "resources": {
+    "cpus": 8,
+    "memory_mib": 20480,
+    "dcus": 1
+  },
+  "host_metadata": "/public/home/scnethpc26111/stageweave_p4/run_1170724/stageweave/runtime/iter0.train.000/1/step.json"
+}

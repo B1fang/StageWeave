@@ -1,0 +1,24 @@
+{
+  "phase": "complete",
+  "train_done": true,
+  "md_systems": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "fp_systems": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ]
+}

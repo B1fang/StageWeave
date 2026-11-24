@@ -1,0 +1,450 @@
+{
+  "passed": true,
+  "tasks": [
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/003/rep_1/fp_cpu",
+      "kind": "fp_cpu",
+      "correct": true,
+      "energy_ev": [
+        -3409.7000483
+      ],
+      "max_force_ev_a": 0.2728248584
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/003/rep_1/fp_gpu",
+      "kind": "fp_gpu",
+      "correct": true,
+      "energy_ev": [
+        -3409.7000483
+      ],
+      "max_force_ev_a": 0.2728248588
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/003/rep_1/md",
+      "kind": "md",
+      "correct": true
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/003/rep_2/fp_cpu",
+      "kind": "fp_cpu",
+      "correct": true,
+      "energy_ev": [
+        -3409.7000483
+      ],
+      "max_force_ev_a": 0.2728248584,
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/003/rep_2/fp_gpu",
+      "kind": "fp_gpu",
+      "correct": true,
+      "energy_ev": [
+        -3409.7000483
+      ],
+      "max_force_ev_a": 0.2728248588,
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/003/rep_2/md",
+      "kind": "md",
+      "correct": true,
+      "max_abs_difference_from_first_same_kind": 1.3877800000000042e-17
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/003/rep_3/fp_cpu",
+      "kind": "fp_cpu",
+      "correct": true,
+      "energy_ev": [
+        -3409.7000483
+      ],
+      "max_force_ev_a": 0.2728248584,
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/003/rep_3/fp_gpu",
+      "kind": "fp_gpu",
+      "correct": true,
+      "energy_ev": [
+        -3409.7000483
+      ],
+      "max_force_ev_a": 0.2728248588,
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/003/rep_3/md",
+      "kind": "md",
+      "correct": true,
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/003b/rep_1/fp_gpu128",
+      "kind": "fp_gpu128",
+      "correct": true,
+      "energy_ev": [
+        -13713.549915
+      ],
+      "max_force_ev_a": 0.2836835657
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/003b/rep_1/train",
+      "kind": "train",
+      "correct": true,
+      "header": "# step       rmse_trn    rmse_e_trn    rmse_f_trn   lr      "
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/003b/rep_2/fp_gpu128",
+      "kind": "fp_gpu128",
+      "correct": true,
+      "energy_ev": [
+        -13713.549915
+      ],
+      "max_force_ev_a": 0.2836835657,
+      "max_abs_difference_from_first_same_kind": 1.5988632640073774e-10
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/003b/rep_2/train",
+      "kind": "train",
+      "correct": true,
+      "header": "# step       rmse_trn    rmse_e_trn    rmse_f_trn   lr      ",
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/003b/rep_2/train_cpu",
+      "kind": "train_cpu",
+      "correct": true,
+      "header": "# step       rmse_trn    rmse_e_trn    rmse_f_trn   lr      "
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/003b/rep_3/fp_gpu128",
+      "kind": "fp_gpu128",
+      "correct": true,
+      "energy_ev": [
+        -13713.549915
+      ],
+      "max_force_ev_a": 0.2836835657,
+      "max_abs_difference_from_first_same_kind": 1.0000000003410059e-10
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/003b/rep_3/train",
+      "kind": "train",
+      "correct": true,
+      "header": "# step       rmse_trn    rmse_e_trn    rmse_f_trn   lr      ",
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/003b/rep_3/train_cpu",
+      "kind": "train_cpu",
+      "correct": true,
+      "header": "# step       rmse_trn    rmse_e_trn    rmse_f_trn   lr      ",
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/003c/rep_1/train_cpu",
+      "kind": "train_cpu",
+      "correct": true,
+      "header": "# step       rmse_trn    rmse_e_trn    rmse_f_trn   lr      ",
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_1/colocate/fp_cpu",
+      "kind": "fp_cpu",
+      "correct": true,
+      "energy_ev": [
+        -3409.7000483
+      ],
+      "max_force_ev_a": 0.2728248584,
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_1/colocate/md",
+      "kind": "md",
+      "correct": true,
+      "max_abs_difference_from_first_same_kind": 1.3877800000000042e-17
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_1/serial/fp_cpu",
+      "kind": "fp_cpu",
+      "correct": true,
+      "energy_ev": [
+        -3409.7000483
+      ],
+      "max_force_ev_a": 0.2728248584,
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_1/serial/md",
+      "kind": "md",
+      "correct": true,
+      "max_abs_difference_from_first_same_kind": 1.3877800000000042e-17
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_2/colocate/fp_cpu",
+      "kind": "fp_cpu",
+      "correct": true,
+      "energy_ev": [
+        -3409.7000483
+      ],
+      "max_force_ev_a": 0.2728248584,
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_2/colocate/md",
+      "kind": "md",
+      "correct": true,
+      "max_abs_difference_from_first_same_kind": 1.3877800000000042e-17
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_2/serial/fp_cpu",
+      "kind": "fp_cpu",
+      "correct": true,
+      "energy_ev": [
+        -3409.7000483
+      ],
+      "max_force_ev_a": 0.2728248584,
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_2/serial/md",
+      "kind": "md",
+      "correct": true,
+      "max_abs_difference_from_first_same_kind": 1.3877800000000042e-17
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_3/colocate/fp_cpu",
+      "kind": "fp_cpu",
+      "correct": true,
+      "energy_ev": [
+        -3409.7000483
+      ],
+      "max_force_ev_a": 0.2728248584,
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_3/colocate/md",
+      "kind": "md",
+      "correct": true,
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_3/serial/fp_cpu",
+      "kind": "fp_cpu",
+      "correct": true,
+      "energy_ev": [
+        -3409.7000483
+      ],
+      "max_force_ev_a": 0.2728248584,
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_3/serial/md",
+      "kind": "md",
+      "correct": true,
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_1/colocate/fp_gpu128",
+      "kind": "fp_gpu128",
+      "correct": true,
+      "energy_ev": [
+        -13713.549915
+      ],
+      "max_force_ev_a": 0.2836835657,
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_1/colocate/train_cpu",
+      "kind": "train_cpu",
+      "correct": true,
+      "header": "# step       rmse_trn    rmse_e_trn    rmse_f_trn   lr      ",
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_1/serial/fp_gpu128",
+      "kind": "fp_gpu128",
+      "correct": true,
+      "energy_ev": [
+        -13713.549915
+      ],
+      "max_force_ev_a": 0.2836835657,
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_1/serial/train_cpu",
+      "kind": "train_cpu",
+      "correct": true,
+      "header": "# step       rmse_trn    rmse_e_trn    rmse_f_trn   lr      ",
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_2/colocate/fp_gpu128",
+      "kind": "fp_gpu128",
+      "correct": true,
+      "energy_ev": [
+        -13713.549915
+      ],
+      "max_force_ev_a": 0.2836835657,
+      "max_abs_difference_from_first_same_kind": 1.0000000003410059e-10
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_2/colocate/train_cpu",
+      "kind": "train_cpu",
+      "correct": true,
+      "header": "# step       rmse_trn    rmse_e_trn    rmse_f_trn   lr      ",
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_2/serial/fp_gpu128",
+      "kind": "fp_gpu128",
+      "correct": true,
+      "energy_ev": [
+        -13713.549915
+      ],
+      "max_force_ev_a": 0.2836835657,
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_2/serial/train_cpu",
+      "kind": "train_cpu",
+      "correct": true,
+      "header": "# step       rmse_trn    rmse_e_trn    rmse_f_trn   lr      ",
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_3/colocate/fp_gpu128",
+      "kind": "fp_gpu128",
+      "correct": true,
+      "energy_ev": [
+        -13713.549915
+      ],
+      "max_force_ev_a": 0.2836835657,
+      "max_abs_difference_from_first_same_kind": 1.0000000003410059e-10
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_3/colocate/train_cpu",
+      "kind": "train_cpu",
+      "correct": true,
+      "header": "# step       rmse_trn    rmse_e_trn    rmse_f_trn   lr      ",
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_3/serial/fp_gpu128",
+      "kind": "fp_gpu128",
+      "correct": true,
+      "energy_ev": [
+        -13713.549915
+      ],
+      "max_force_ev_a": 0.2836835657,
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_3/serial/train_cpu",
+      "kind": "train_cpu",
+      "correct": true,
+      "header": "# step       rmse_trn    rmse_e_trn    rmse_f_trn   lr      ",
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_1/colocate/fp_cpu",
+      "kind": "fp_cpu",
+      "correct": true,
+      "energy_ev": [
+        -3409.7000483
+      ],
+      "max_force_ev_a": 0.2728248584,
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_1/colocate/train",
+      "kind": "train",
+      "correct": true,
+      "header": "# step       rmse_trn    rmse_e_trn    rmse_f_trn   lr      ",
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_1/serial/fp_cpu",
+      "kind": "fp_cpu",
+      "correct": true,
+      "energy_ev": [
+        -3409.7000483
+      ],
+      "max_force_ev_a": 0.2728248584,
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_1/serial/train",
+      "kind": "train",
+      "correct": true,
+      "header": "# step       rmse_trn    rmse_e_trn    rmse_f_trn   lr      ",
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_2/colocate/fp_cpu",
+      "kind": "fp_cpu",
+      "correct": true,
+      "energy_ev": [
+        -3409.7000483
+      ],
+      "max_force_ev_a": 0.2728248584,
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_2/colocate/train",
+      "kind": "train",
+      "correct": true,
+      "header": "# step       rmse_trn    rmse_e_trn    rmse_f_trn   lr      ",
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_2/serial/fp_cpu",
+      "kind": "fp_cpu",
+      "correct": true,
+      "energy_ev": [
+        -3409.7000483
+      ],
+      "max_force_ev_a": 0.2728248584,
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_2/serial/train",
+      "kind": "train",
+      "correct": true,
+      "header": "# step       rmse_trn    rmse_e_trn    rmse_f_trn   lr      ",
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_3/colocate/fp_cpu",
+      "kind": "fp_cpu",
+      "correct": true,
+      "energy_ev": [
+        -3409.7000483
+      ],
+      "max_force_ev_a": 0.2728248584,
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_3/colocate/train",
+      "kind": "train",
+      "correct": true,
+      "header": "# step       rmse_trn    rmse_e_trn    rmse_f_trn   lr      ",
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_3/serial/fp_cpu",
+      "kind": "fp_cpu",
+      "correct": true,
+      "energy_ev": [
+        -3409.7000483
+      ],
+      "max_force_ev_a": 0.2728248584,
+      "max_abs_difference_from_first_same_kind": 0.0
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_3/serial/train",
+      "kind": "train",
+      "correct": true,
+      "header": "# step       rmse_trn    rmse_e_trn    rmse_f_trn   lr      ",
+      "max_abs_difference_from_first_same_kind": 0.0
+    }
+  ],
+  "tolerances": "same-kind labels absolute1e-6, train/MD absolute1e-7; relative1e-6; CPU/GPU labels separately reported"
+}

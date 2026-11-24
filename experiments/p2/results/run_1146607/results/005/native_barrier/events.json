@@ -1,0 +1,54 @@
+[
+  {
+    "time": 1794911908.3039098,
+    "event": "launch",
+    "mode": "md",
+    "cwd": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/005/native_barrier"
+  },
+  {
+    "time": 1794912095.7412653,
+    "event": "complete",
+    "mode": "md",
+    "cwd": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/005/native_barrier",
+    "exit_code": 0
+  },
+  {
+    "time": 1794912095.7491202,
+    "event": "launch",
+    "mode": "select",
+    "cwd": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/005/native_barrier"
+  },
+  {
+    "time": 1794912100.7276008,
+    "event": "complete",
+    "mode": "select",
+    "cwd": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/005/native_barrier",
+    "exit_code": 0
+  },
+  {
+    "time": 1794912100.734561,
+    "event": "launch",
+    "mode": "fp",
+    "cwd": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/005/native_barrier"
+  },
+  {
+    "time": 1794912227.917153,
+    "event": "complete",
+    "mode": "fp",
+    "cwd": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/005/native_barrier",
+    "exit_code": 0
+  },
+  {
+    "time": 1794912227.9312892,
+    "event": "launch",
+    "mode": "finalize",
+    "cwd": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/005/native_barrier"
+  },
+  {
+    "time": 1794912233.1938984,
+    "event": "complete",
+    "mode": "finalize",
+    "cwd": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/005/native_barrier",
+    "exit_code": 0
+  }
+]

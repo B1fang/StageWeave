@@ -1,0 +1,48 @@
+{
+  "task_id": "iter0.fp.task.005.000000",
+  "attempt": 1,
+  "srun": [
+    "srun",
+    "--jobid=1166836",
+    "--exclusive",
+    "--exact",
+    "--mpi=none",
+    "--nodes=1",
+    "--ntasks=1",
+    "--cpus-per-task=4",
+    "--mem=8192M",
+    "--gres=none",
+    "--cpu-bind=cores",
+    "--nodelist=f12r1n12",
+    "bash",
+    "/public/home/scnethpc26111/stageweave_p3b/scripts/step_launch.sh",
+    "/public/home/scnethpc26111/stageweave_p3b/run_1166836/joint_2/runtime/iter0.fp.task.005.000000/1/step_spec.json"
+  ],
+  "resources": {
+    "cpus": 4,
+    "memory_mib": 8192,
+    "dcus": 0
+  },
+  "started": 1795064760.7903893,
+  "prepared": 1795064760.855681,
+  "forward_common": [],
+  "forward": [
+    "INPUT",
+    "STRU",
+    "pporb",
+    "KPT"
+  ],
+  "native_cwd": "/public/home/scnethpc26111/stageweave_p3b/run_1166836/joint_2/system_views/005/iter.000000/02.fp/task.005.000000",
+  "execution_cwd": "/public/home/scnethpc26111/stageweave_p3b/run_1166836/joint_2/runtime/iter0.fp.task.005.000000/1/stage/task.005.000000",
+  "backward": [
+    "output",
+    "OUT.ABACUS",
+    "metadata.json",
+    "resources.jsonl",
+    "output.log",
+    "output_timestamps.jsonl"
+  ],
+  "ended": 1795064797.512013,
+  "exit_code": 0,
+  "outputs_validated": true
+}

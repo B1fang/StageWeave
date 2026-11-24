@@ -1,0 +1,106 @@
+                                                                                     
+                              ABACUS v3.9.0.2
+
+               Atomic-orbital Based Ab-initio Computation at UStc                    
+
+                     Website: http://abacus.ustc.edu.cn/                             
+               Documentation: https://abacus.deepmodeling.com/                       
+                  Repository: https://github.com/abacusmodeling/abacus-develop       
+                              https://github.com/deepmodeling/abacus-develop         
+                      Commit: 05a62ed (Wed Mar 19 20:36:49 2025 +0800)
+
+ Mon Nov 16 15:12:45 2026
+ MAKE THE DIR         : OUT.SEED/
+ RUNNING WITH DEVICE  : CPU / Hygon C86 (OPN:7581B)
+ UNIFORM GRID DIM        : 25 * 25 * 25
+ UNIFORM GRID DIM(BIG)   : 25 * 25 * 25
+ DONE(0.0494674  SEC) : SETUP UNITCELL
+ DONE(0.0546132  SEC) : INIT K-POINTS
+ ---------------------------------------------------------
+ Self-consistent calculations for electrons
+ ---------------------------------------------------------
+ SPIN    KPOINTS         PROCESSORS  THREADS     
+ 1       1               1           2           
+ ---------------------------------------------------------
+ Use plane wave basis
+ ---------------------------------------------------------
+ ELEMENT NATOM       XC          
+ Si      2           
+ ---------------------------------------------------------
+ Initial plane wave basis and FFT box
+ ---------------------------------------------------------
+ DONE(0.0605317  SEC) : INIT PLANEWAVE
+ DONE(0.062219   SEC) : LOCAL POTENTIAL
+ DONE(0.0859175  SEC) : NON-LOCAL POTENTIAL
+ MEMORY FOR PSI (MB)  : 0.0914307
+ DONE(0.0864754  SEC) : INIT BASIS
+ -------------------------------------------
+ SELF-CONSISTENT : 
+ -------------------------------------------
+ START CHARGE      : atomic
+ DONE(0.100469   SEC) : INIT SCF
+ ITER       ETOT/eV          EDIFF/eV         DRHO     TIME/s
+ CG1     -1.97111926e+02   0.00000000e+00   3.1591e-01   0.03
+ CG2     -1.97382169e+02  -2.70243248e-01   1.9290e-02   0.02
+ CG3     -1.97473142e+02  -9.09732999e-02   2.4703e-03   0.02
+ CG4     -1.97479979e+02  -6.83695285e-03   1.2848e-04   0.02
+ CG5     -1.97480504e+02  -5.24509303e-04   5.0658e-05   0.03
+ CG6     -1.97480635e+02  -1.31543640e-04   3.6408e-06   0.02
+ CG7     -1.97480651e+02  -1.62949492e-05   7.4513e-07   0.02
+----------------------------------------------------------------
+ TOTAL-STRESS (KBAR)                                            
+----------------------------------------------------------------
+       422.9422585765         0.0027972455        -0.0076796500 
+         0.0027972455       423.5125737564        -8.2257385340 
+        -0.0076796500        -8.2257385340       423.5107806876 
+----------------------------------------------------------------
+ TOTAL-PRESSURE: 423.321871 KBAR
+
+TIME STATISTICS
+---------------------------------------------------------------------
+   CLASS_NAME            NAME          TIME/s  CALLS   AVG/s  PER/%  
+---------------------------------------------------------------------
+                 total                 0.30   15       0.02   100.00 
+ Driver          reading               0.03   1        0.03   10.80  
+ Driver          driver_line           0.27   1        0.27   89.17  
+ ppcell_vnl      init_vnl              0.02   1        0.02   7.62   
+ Ions            opt_ions              0.21   1        0.21   69.83  
+ ESolver_KS_PW   runner                0.20   1        0.20   64.48  
+ ESolver_KS_PW   before_scf            0.01   1        0.01   4.35   
+ PW_Basis_Sup    recip2real            0.01   52       0.00   2.92   
+ Potential       init_pot              0.01   1        0.01   2.18   
+ Potential       update_from_charge    0.05   8        0.01   16.19  
+ Potential       cal_v_eff             0.05   8        0.01   16.10  
+ H_Hartree_pw    v_hartree             0.00   8        0.00   1.05   
+ PW_Basis_Sup    real2recip            0.01   69       0.00   3.26   
+ PotXC           cal_v_eff             0.05   8        0.01   14.97  
+ XC_Functional   v_xc                  0.05   8        0.01   14.96  
+ PSIInit         initialize_psi        0.00   1        0.00   1.61   
+ DiagoIterAssist diagH_subspace        0.03   7        0.00   9.07   
+ Operator        hPsi                  0.09   207      0.00   28.60  
+ Operator        VeffPW                0.04   207      0.00   14.57  
+ PW_Basis_K      recip2real            0.03   312      0.00   8.92   
+ PW_Basis_K      gathers_scatterp      0.00   312      0.00   1.29   
+ PW_Basis_K      real2recip            0.02   256      0.00   6.37   
+ Operator        NonlocalPW            0.04   207      0.00   13.84  
+ Nonlocal        add_nonlocal_pp       0.02   207      0.00   5.56   
+ ESolver_KS_PW   hamilt2density_single 0.11   7        0.02   37.54  
+ HSolverPW       solve                 0.11   7        0.02   37.54  
+ DiagoCG         diag_once             0.08   7        0.01   27.63  
+ DiagoCG_New     hpsi_func             0.07   200      0.00   22.31  
+ ElecStatePW     psiToRho              0.01   7        0.00   1.68   
+ Charge_Mixing   mix_rho               0.00   6        0.00   1.05   
+ ModuleIO        write_rhog            0.01   1        0.01   4.68   
+ ESolver_KS_PW   after_scf             0.00   1        0.00   1.21   
+ Forces          cal_force             0.00   1        0.00   1.24   
+ Stress_PW       cal_stress            0.01   1        0.01   3.82   
+ Stress          stress_gga            0.00   1        0.00   1.21   
+ Stress          stress_nl             0.01   1        0.01   1.74   
+ ModuleIO        write_istate_info     0.00   1        0.00   1.53   
+---------------------------------------------------------------------
+
+
+ START  Time  : Mon Nov 16 15:12:45 2026
+ FINISH Time  : Mon Nov 16 15:12:45 2026
+ TOTAL  Time  : 0
+ SEE INFORMATION IN : OUT.SEED/

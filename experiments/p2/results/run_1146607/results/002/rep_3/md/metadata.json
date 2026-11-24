@@ -1,0 +1,29 @@
+{
+  "start": 1794907146.6834424,
+  "mode": "md",
+  "command": [
+    "/tmp/sw_p2_1146607/prefix/bin/lmp",
+    "-in",
+    "input.lammps"
+  ],
+  "pid": 1272164,
+  "affinity": [
+    48,
+    49,
+    50,
+    51
+  ],
+  "env": {
+    "SLURM_JOB_ID": null,
+    "SLURM_STEP_ID": null,
+    "HIP_VISIBLE_DEVICES": "0",
+    "ROCR_VISIBLE_DEVICES": "0",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "OMP_NUM_THREADS": "1"
+  },
+  "cgroup": "13:cpuset:/slurm/uid_115021/job_1146607/step_12\n12:ioasids:/\n11:memory:/slurm/uid_115021/job_1146607/step_12/task_0\n10:freezer:/slurm/uid_115021/job_1146607/step_12\n9:rdma:/\n8:perf_event:/\n7:devices:/slurm/uid_115021/job_1146607/step_12/task_0\n6:hugetlb:/\n5:cpu,cpuacct:/slurm/uid_115021/job_1146607/step_12/task_0\n4:pids:/system.slice/slurmd.service\n3:net_cls,net_prio:/\n2:blkio:/system.slice/slurmd.service\n1:name=systemd:/system.slice/slurmd.service\n",
+  "end": 1794907197.886146,
+  "exit_code": 0,
+  "maxrss_kib": 5635128,
+  "wall_s": 51.20270371437073
+}

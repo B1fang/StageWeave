@@ -1,0 +1,237 @@
+[
+  {
+    "input_hashes_identical": true,
+    "resource_commands_identical": true,
+    "pair": [
+      "train",
+      "fp_cpu"
+    ],
+    "rep": 1,
+    "serial_e2e_s": 185.78296518325806,
+    "colocate_e2e_s": 95.95284342765808,
+    "e2e_speedup": 1.936190305015044,
+    "e2e_reduction_pct": 48.35218431732463,
+    "serial_compute_union_s": 126.87742257118225,
+    "colocate_compute_union_s": 84.7249915599823,
+    "compute_overlap_s": 42.62763428688049,
+    "application_overlap_s": 90.1552267074585,
+    "compute_slowdown_pct": {
+      "train": 0.9000832412590531,
+      "fp_cpu": 0.09642030092620324
+    },
+    "application_slowdown_pct": {
+      "train": 0.19229501211490696,
+      "fp_cpu": 0.6900052675944623
+    },
+    "disjoint_cpu": true
+  },
+  {
+    "input_hashes_identical": true,
+    "resource_commands_identical": true,
+    "pair": [
+      "train",
+      "fp_cpu"
+    ],
+    "rep": 2,
+    "serial_e2e_s": 185.7601511478424,
+    "colocate_e2e_s": 96.0473906993866,
+    "e2e_speedup": 1.934046826209395,
+    "e2e_reduction_pct": 48.29494371861024,
+    "serial_compute_union_s": 126.50959706306458,
+    "colocate_compute_union_s": 84.91798973083496,
+    "compute_overlap_s": 42.66109347343445,
+    "application_overlap_s": 89.8609893321991,
+    "compute_slowdown_pct": {
+      "train": 0.9778915659099274,
+      "fp_cpu": 0.7749123447987394
+    },
+    "application_slowdown_pct": {
+      "train": 0.3321862972371692,
+      "fp_cpu": 0.37154570406052745
+    },
+    "disjoint_cpu": true
+  },
+  {
+    "input_hashes_identical": true,
+    "resource_commands_identical": true,
+    "pair": [
+      "train",
+      "fp_cpu"
+    ],
+    "rep": 3,
+    "serial_e2e_s": 185.45695304870605,
+    "colocate_e2e_s": 95.76308226585388,
+    "e2e_speedup": 1.9366226385012066,
+    "e2e_reduction_pct": 48.36371422499113,
+    "serial_compute_union_s": 127.04650092124939,
+    "colocate_compute_union_s": 84.32623600959778,
+    "compute_overlap_s": 42.586241245269775,
+    "application_overlap_s": 89.91452431678772,
+    "compute_slowdown_pct": {
+      "train": -0.25916534938956737,
+      "fp_cpu": -0.02408185543407715
+    },
+    "application_slowdown_pct": {
+      "train": 0.5623122068167952,
+      "fp_cpu": 0.27590835671333913
+    },
+    "disjoint_cpu": true
+  },
+  {
+    "input_hashes_identical": true,
+    "resource_commands_identical": true,
+    "pair": [
+      "md",
+      "fp_cpu"
+    ],
+    "rep": 1,
+    "serial_e2e_s": 148.3819944858551,
+    "colocate_e2e_s": 90.36921238899231,
+    "e2e_speedup": 1.6419529457349704,
+    "e2e_reduction_pct": 39.096914890433695,
+    "serial_compute_union_s": 96.01740002632141,
+    "colocate_compute_union_s": 82.80999994277954,
+    "compute_overlap_s": 12.763499975204468,
+    "application_overlap_s": 56.889225244522095,
+    "compute_slowdown_pct": {
+      "md": -1.572405398437604,
+      "fp_cpu": -0.28898255228722025
+    },
+    "application_slowdown_pct": {
+      "md": 0.007065723986565686,
+      "fp_cpu": -0.3873820531126504
+    },
+    "disjoint_cpu": true
+  },
+  {
+    "input_hashes_identical": true,
+    "resource_commands_identical": true,
+    "pair": [
+      "md",
+      "fp_cpu"
+    ],
+    "rep": 2,
+    "serial_e2e_s": 149.27335858345032,
+    "colocate_e2e_s": 90.86845684051514,
+    "e2e_speedup": 1.6427412082659516,
+    "e2e_reduction_pct": 39.126138982318324,
+    "serial_compute_union_s": 96.042799949646,
+    "colocate_compute_union_s": 83.09999990463257,
+    "compute_overlap_s": 12.932399988174438,
+    "application_overlap_s": 56.31291460990906,
+    "compute_slowdown_pct": {
+      "md": -0.4648729232166082,
+      "fp_cpu": 0.06020463858518177
+    },
+    "application_slowdown_pct": {
+      "md": -2.0512580288336246,
+      "fp_cpu": -0.15257697184523078
+    },
+    "disjoint_cpu": true
+  },
+  {
+    "input_hashes_identical": true,
+    "resource_commands_identical": true,
+    "pair": [
+      "md",
+      "fp_cpu"
+    ],
+    "rep": 3,
+    "serial_e2e_s": 148.67064809799194,
+    "colocate_e2e_s": 90.47010040283203,
+    "e2e_speedup": 1.6433125135930327,
+    "e2e_reduction_pct": 39.147302066510605,
+    "serial_compute_union_s": 96.17860007286072,
+    "colocate_compute_union_s": 82.74000000953674,
+    "compute_overlap_s": 13.071799993515015,
+    "application_overlap_s": 56.923473596572876,
+    "compute_slowdown_pct": {
+      "md": 0.48583242597144416,
+      "fp_cpu": -0.5170134259501635
+    },
+    "application_slowdown_pct": {
+      "md": 0.042357594309150315,
+      "fp_cpu": -0.5463875003687391
+    },
+    "disjoint_cpu": true
+  },
+  {
+    "input_hashes_identical": true,
+    "resource_commands_identical": true,
+    "pair": [
+      "train_cpu",
+      "fp_gpu128"
+    ],
+    "rep": 1,
+    "serial_e2e_s": 178.79540085792542,
+    "colocate_e2e_s": 102.75149631500244,
+    "e2e_speedup": 1.7400758847325908,
+    "e2e_reduction_pct": 42.53124195479114,
+    "serial_compute_union_s": 130.3064227104187,
+    "colocate_compute_union_s": 85.7279999256134,
+    "compute_overlap_s": 44.52631616592407,
+    "application_overlap_s": 75.38584041595459,
+    "compute_slowdown_pct": {
+      "train_cpu": 0.08226765481444964,
+      "fp_gpu128": -0.13871536239649096
+    },
+    "application_slowdown_pct": {
+      "train_cpu": -0.28421619729652736,
+      "fp_gpu128": 0.23934506966107882
+    },
+    "disjoint_cpu": true
+  },
+  {
+    "input_hashes_identical": true,
+    "resource_commands_identical": true,
+    "pair": [
+      "train_cpu",
+      "fp_gpu128"
+    ],
+    "rep": 2,
+    "serial_e2e_s": 177.80903005599976,
+    "colocate_e2e_s": 102.94921278953552,
+    "e2e_speedup": 1.7271528867297323,
+    "e2e_reduction_pct": 42.10124606319917,
+    "serial_compute_union_s": 128.9262146949768,
+    "colocate_compute_union_s": 85.34462141990662,
+    "compute_overlap_s": 45.808921575546265,
+    "application_overlap_s": 76.97433972358704,
+    "compute_slowdown_pct": {
+      "train_cpu": 4.460813814597464,
+      "fp_gpu128": -0.4151099382807
+    },
+    "application_slowdown_pct": {
+      "train_cpu": 3.3648166089008447,
+      "fp_gpu128": 0.17404664437981054
+    },
+    "disjoint_cpu": true
+  },
+  {
+    "input_hashes_identical": true,
+    "resource_commands_identical": true,
+    "pair": [
+      "train_cpu",
+      "fp_gpu128"
+    ],
+    "rep": 3,
+    "serial_e2e_s": 179.454656124115,
+    "colocate_e2e_s": 102.14936113357544,
+    "e2e_speedup": 1.7567868671195253,
+    "e2e_reduction_pct": 43.07789870722185,
+    "serial_compute_union_s": 130.92451190948486,
+    "colocate_compute_union_s": 85.08824348449707,
+    "compute_overlap_s": 43.083394050598145,
+    "application_overlap_s": 73.06241178512573,
+    "compute_slowdown_pct": {
+      "train_cpu": -4.9033050235396285,
+      "fp_gpu128": 0.1802299678581587
+    },
+    "application_slowdown_pct": {
+      "train_cpu": -4.047521906338913,
+      "fp_gpu128": -0.5787321515372423
+    },
+    "disjoint_cpu": true
+  }
+]
+validated 54

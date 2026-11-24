@@ -1,0 +1,56 @@
+{
+  "task_id": "p5d.occupier.1",
+  "attempt": 1,
+  "srun": [
+    "srun",
+    "--export=ALL,LD_LIBRARY_PATH=/public/software/mpi/openmpi/openmpi-4.1.8/lib/openmpi:/public/software/mpi/libevent/2.1.8/lib:/public/software/mpi/ucx/1.18.0/dtk-25.04/shca/lib:/public/software/mpi/pmix/4.2.9/lib:/public/software/mpi/hwloc/2.12.0/lib:/public/software/mpi/openmpi/openmpi-4.1.8/lib:/public/software/compiler/gcc-12.2.0/lib:/public/software/compiler/gcc-12.2.0/lib64:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib",
+    "--jobid=1188457",
+    "--exclusive",
+    "--exact",
+    "--nodes=1",
+    "--nodelist=f13r3n01",
+    "--ntasks-per-node=1",
+    "--cpus-per-task=4",
+    "--mem=8192M",
+    "--gres=none",
+    "--cpu-bind=cores",
+    "--mpi=none",
+    "--chdir=/public/home/scnethpc26111/stageweave_p5/results/p5d_1188457/task",
+    "env",
+    "LD_LIBRARY_PATH=/public/software/mpi/openmpi/openmpi-4.1.8/lib/openmpi:/public/software/mpi/libevent/2.1.8/lib:/public/software/mpi/ucx/1.18.0/dtk-25.04/shca/lib:/public/software/mpi/pmix/4.2.9/lib:/public/software/mpi/hwloc/2.12.0/lib:/public/software/mpi/openmpi/openmpi-4.1.8/lib:/public/software/compiler/gcc-12.2.0/lib:/public/software/compiler/gcc-12.2.0/lib64:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib",
+    "bash",
+    "-c",
+    "sleep 10"
+  ],
+  "placement": {
+    "task_id": "p5d.occupier.1",
+    "nodes": [
+      "f13r3n01"
+    ],
+    "request": {
+      "nodes": 1,
+      "resources": {
+        "cpus": 4,
+        "memory_mib": 8192,
+        "dcus": 0
+      },
+      "total_resources": null,
+      "distributed": false,
+      "ranks_per_node": 1,
+      "cpus_per_rank": 4,
+      "launcher": "shell"
+    },
+    "resources_by_node": {
+      "f13r3n01": {
+        "cpus": 4,
+        "memory_mib": 8192,
+        "dcus": 0
+      }
+    }
+  },
+  "started": 1795276105.859295,
+  "directory": "/public/home/scnethpc26111/stageweave_p5/results/p5d_1188457/runtime/p5d.occupier.1/1",
+  "ended": 1795276116.1538503,
+  "exit_code": 0,
+  "outputs_validated": true
+}

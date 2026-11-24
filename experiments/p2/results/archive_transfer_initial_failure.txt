@@ -1,0 +1,1 @@
+Initial E2 archive transfer was started before remote tar completed. Local partial archive failed gzip EOF and was not accepted as evidence. Must retransfer after remote completion and matching SHA256.

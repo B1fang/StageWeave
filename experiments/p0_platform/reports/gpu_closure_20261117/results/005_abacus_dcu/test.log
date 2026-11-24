@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+AssertionError
+srun: error: f11r2n20: task 0: Exited with exit code 1
+srun: Terminating StepId=1145823.10

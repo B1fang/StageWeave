@@ -1,0 +1,721 @@
+                                                                                     
+                              ABACUS v3.9.0
+
+               Atomic-orbital Based Ab-initio Computation at UStc                    
+
+                     Website: http://abacus.ustc.edu.cn/                             
+               Documentation: https://abacus.deepmodeling.com/                       
+                  Repository: https://github.com/abacusmodeling/abacus-develop       
+                              https://github.com/deepmodeling/abacus-develop         
+                      Commit: unknown
+
+    This is SERIES version.
+    Start Time is Wed Nov 18 20:39:10 2026
+                                                                                     
+ ------------------------------------------------------------------------------------
+
+ READING GENERAL INFORMATION
+                           global_out_dir = OUT.ABACUS/
+                           global_in_card = INPUT
+                               pseudo_dir = 
+                              orbital_dir = 
+                                    DRANK = 1
+                                    DSIZE = 1
+                                   DCOLOR = 1
+                                    GRANK = 1
+                                    GSIZE = 1
+
+
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ | Reading atom information in unitcell:                              |
+ | From the input file and the structure file we know the number of   |
+ | different elments in this unitcell, then we list the detail        |
+ | information for each element, especially the zeta and polar atomic |
+ | orbital number for each element. The total atom number is counted. |
+ | We calculate the nearest atom distance for each atom and show the  |
+ | Cartesian and Direct coordinates for each atom. We list the file   |
+ | address for atomic orbitals. The volume and the lattice vectors    |
+ | in real and reciprocal space is also shown.                        |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+
+
+
+ READING UNITCELL INFORMATION
+                                    ntype = 1
+                  lattice constant (Bohr) = 1.88973
+              lattice constant (Angstrom) = 1
+
+ READING ATOM TYPE 1
+                               atom label = Si
+                      L=0, number of zeta = 1
+                      L=1, number of zeta = 1
+                      L=2, number of zeta = 1
+             number of atom for this type = 32
+
+                        TOTAL ATOM NUMBER = 32
+CARTESIAN COORDINATES ( UNIT =       1.889726124626 Bohr ).
+    atom                   x                   y                   z     mag                  vx                  vy                  vz
+tauc_Si1            7.6718439537        0.0083385200        0.0024950900  0.0000        0.0000000000        0.0000000000        0.0000000000
+tauc_Si2            7.6927101781        8.8635746517        6.2813600000  0.0000        0.0000000000        0.0000000000        0.0000000000
+tauc_Si3            1.9274200000        1.1281300000        0.7957400000  0.0000        0.0000000000        0.0000000000        0.0000000000
+tauc_Si4            5.7512400000        3.3348400000        7.0604800000  0.0000        0.0000000000        0.0000000000        0.0000000000
+tauc_Si5            9.6047200000        1.1222300000        3.1434700000  0.0000        0.0000000000        0.0000000000        0.0000000000
+tauc_Si6            9.6097598218        9.9720546517        9.4110800000  0.0000        0.0000000000        0.0000000000        0.0000000000
+tauc_Si7            3.8270400000        2.2285400000        3.9251400000  0.0000        0.0000000000        0.0000000000        0.0000000000
+tauc_Si8            7.6746700000        4.4564500000       10.1904000000  0.0000        0.0000000000        0.0000000000        0.0000000000
+tauc_Si9           17.2735092874        7.7643064344       12.5289888468  0.0000        0.0000000000        0.0000000000        0.0000000000
+tauc_Si10           5.7688800000        5.5378300000        6.2638100000  0.0000        0.0000000000        0.0000000000        0.0000000000
+tauc_Si11           3.8273500000        4.4486800000        0.7911990000  0.0000        0.0000000000        0.0000000000        0.0000000000
+tauc_Si12           7.6901700000        6.6788000000        7.0678800000  0.0000        0.0000000000        0.0000000000        0.0000000000
+tauc_Si13           3.8493900000        4.4364700000        3.1280900000  0.0000        0.0000000000        0.0000000000        0.0000000000
+tauc_Si14           7.6732203563        6.6468200000        9.3937700000  0.0000        0.0000000000        0.0000000000        0.0000000000
+tauc_Si15           5.7505200000        5.5463900000        3.9228000000  0.0000        0.0000000000        0.0000000000        0.0000000000
+tauc_Si16           9.6060700000        7.7767000000       10.1934000000  0.0000        0.0000000000        0.0000000000        0.0000000000
+tauc_Si17           3.8490300000        0.0056615200        0.0044280200  0.0000        0.0000000000        0.0000000000        0.0000000000
+tauc_Si18           7.6705700000        2.2162100000        6.2663100000  0.0000        0.0000000000        0.0000000000        0.0000000000
+tauc_Si19           5.7647700000        1.1209400000        0.8066790000  0.0000        0.0000000000        0.0000000000        0.0000000000
+tauc_Si20           9.6097500000        3.3311200000        7.0654900000  0.0000        0.0000000000        0.0000000000        0.0000000000
+tauc_Si21           5.7582300000        1.1174300000        3.1265700000  0.0000        0.0000000000        0.0000000000        0.0000000000
+tauc_Si22           9.5957200000        3.3399300000        9.3955400000  0.0000        0.0000000000        0.0000000000        0.0000000000
+tauc_Si23           7.6696700000        2.2454000000        3.9292700000  0.0000        0.0000000000        0.0000000000        0.0000000000
+tauc_Si24          11.5090000000        4.4643400000       10.2131000000  0.0000        0.0000000000        0.0000000000        0.0000000000
+tauc_Si25          13.4390896437        7.7484164344       12.5300230468  0.0000        0.0000000000        0.0000000000        0.0000000000
+tauc_Si26           9.5886300000        5.5398900000        6.2827900000  0.0000        0.0000000000        0.0000000000        0.0000000000
+tauc_Si27           7.6930200000        4.4424600000        0.8068660000  0.0000        0.0000000000        0.0000000000        0.0000000000
+tauc_Si28          11.5075000000        6.6637200000        7.0592700000  0.0000        0.0000000000        0.0000000000        0.0000000000
+tauc_Si29           7.6784400000        4.4262200000        3.1411300000  0.0000        0.0000000000        0.0000000000        0.0000000000
+tauc_Si30          11.5161000000        6.6448700000        9.4065900000  0.0000        0.0000000000        0.0000000000        0.0000000000
+tauc_Si31           9.6132000000        5.5482800000        3.9374500000  0.0000        0.0000000000        0.0000000000        0.0000000000
+tauc_Si32          13.4308000000        7.7642700000       10.2139000000  0.0000        0.0000000000        0.0000000000        0.0000000000
+
+
+
+                          Volume (Bohr^3) = 4321.71
+                             Volume (A^3) = 640.411
+
+ Lattice vectors: (Cartesian coordinate: in unit of a_0)
+             +7.67918                  +0                  +0
+             +3.83959            +6.65036                  +0
+             +7.67918            +4.43358              +12.54
+ Reciprocal vectors: (Cartesian coordinate: in unit of 2 pi/a_0)
+            +0.130222          -0.0751838           -0.053163
+                   -0           +0.150368           -0.053163
+                   +0                  -0          +0.0797445
+ The esolver type has been set to : ksdft_pw
+
+ RUNNING WITH DEVICE  : CPU / Hygon C86 (OPN:7581B)
+
+
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ | Reading pseudopotentials files:                                    |
+ | The pseudopotential file is in UPF format. The 'NC' indicates that |
+ | the type of pseudopotential is 'norm conserving'. Functional of    |
+ | exchange and correlation is decided by 4 given parameters in UPF   |
+ | file.  We also read in the 'core correction' if there exists.      |
+ | Also we can read the valence electrons number and the maximal      |
+ | angular momentum used in this pseudopotential. We also read in the |
+ | trail wave function, trail atomic density and local-pseudopotential|
+ | on logrithmic grid. The non-local pseudopotential projector is also|
+ | read in if there is any.                                           |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+
+
+
+                PAO radial cut off (Bohr) = 15
+
+ Read in pseudopotential file is pporb/Si.upf
+                     pseudopotential type = NC
+          exchange-correlation functional = PBE
+                 nonlocal core correction = 0
+                        valence electrons = 4
+                                     lmax = 1
+                           number of zeta = 0
+                     number of projectors = 4
+                           L of projector = 0
+                           L of projector = 0
+                           L of projector = 1
+                           L of projector = 1
+     initial pseudo atomic orbital number = 0
+
+ SETUP THE ELECTRONS NUMBER
+            electron number of element Si = 4
+      total electron number of element Si = 128
+            AUTOSET number of electrons:  = 128
+                           occupied bands = 64
+                                   NBANDS = 128
+                                   NLOCAL = 288
+
+
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ | Setup plane waves of charge/potential:                             |
+ | Use the energy cutoff and the lattice vectors to generate the      |
+ | dimensions of FFT grid. The number of FFT grid on each processor   |
+ | is 'nrxx'. The number of plane wave basis in reciprocal space is   |
+ | different for charege/potential and wave functions. We also set    |
+ | the 'sticks' for the parallel of FFT. The number of plane waves    |
+ | is 'npw' in each processor.                                        |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+
+
+
+
+ SETUP THE PLANE WAVE BASIS
+ energy cutoff for charge/potential (unit:Ry) = 120
+            fft grid for charge/potential = [ 54, 54, 108 ]
+                        fft grid division = [ 1, 1, 1 ]
+        big fft grid for charge/potential = [ 54, 54, 108 ]
+                                     nbxx = 314928
+                                     nrxx = 314928
+
+ SETUP PLANE WAVES FOR CHARGE/POTENTIAL
+                    number of plane waves = 95807
+                         number of sticks = 1735
+
+ PARALLEL PW FOR CHARGE/POTENTIAL
+     PROC   COLUMNS(POT)             PW
+        1           1735          95807
+ --------------- sum -------------------
+        1           1735          95807
+                            number of |g| = 1069
+                                  max |g| = 10.853
+                                  min |g| = 0
+
+----------- Double Check Mixing Parameters Begin ------------
+mixing_type: broyden
+mixing_beta: 0.8
+mixing_gg0: 1
+mixing_gg0_min: 0.1
+mixing_ndim: 8
+----------- Double Check Mixing Parameters End ------------
+ DONE : SETUP UNITCELL Time : 0.090863 (SEC)
+
+
+
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ | Setup K-points                                                     |
+ | We setup the k-points according to input parameters.               |
+ | The reduced k-points are set according to symmetry operations.     |
+ | We treat the spin as another set of k-points.                      |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+
+
+
+
+ SETUP K-POINTS
+                                    nspin = 1
+                   Input type of k points = Monkhorst-Pack(Gamma)
+                                   nkstot = 1
+                               nkstot_ibz = 1
+K-POINTS REDUCTION ACCORDING TO SYMMETRY
+     IBZ    DIRECT_X    DIRECT_Y    DIRECT_Z  WEIGHT  ibz2bz
+       1  0.00000000  0.00000000  0.00000000  1.0000       0
+
+                               nkstot now = 1
+K-POINTS DIRECT COORDINATES
+ KPOINTS    DIRECT_X    DIRECT_Y    DIRECT_Z  WEIGHT
+       1  0.00000000  0.00000000  0.00000000  1.0000
+
+
+K-POINTS CARTESIAN COORDINATES
+ KPOINTS CARTESIAN_X CARTESIAN_Y CARTESIAN_Z  WEIGHT
+       1  0.00000000  0.00000000  0.00000000  2.0000
+
+
+K-POINTS DIRECT COORDINATES
+ KPOINTS    DIRECT_X    DIRECT_Y    DIRECT_Z  WEIGHT
+       1  0.00000000  0.00000000  0.00000000  2.0000
+
+ DONE : INIT K-POINTS Time : 0.096067 (SEC)
+
+
+
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ | Setup plane waves of wave functions:                               |
+ | Use the energy cutoff and the lattice vectors to generate the      |
+ | dimensions of FFT grid. The number of FFT grid on each processor   |
+ | is 'nrxx'. The number of plane wave basis in reciprocal space is   |
+ | different for charege/potential and wave functions. We also set    |
+ | the 'sticks' for the parallel of FFT. The number of plane wave of  |
+ | each k-point is 'npwk[ik]' in each processor                       |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+
+
+
+
+ SETUP PLANE WAVES FOR WAVE FUNCTIONS
+     energy cutoff for wavefunc (unit:Ry) = 30
+              fft grid for wave functions = [ 54, 54, 108 ]
+                    number of plane waves = 11981
+                         number of sticks = 433
+
+ PARALLEL PW FOR WAVE FUNCTIONS
+     PROC   COLUMNS(POT)             PW
+        1            433          11981
+ --------------- sum -------------------
+        1            433          11981
+ DONE : INIT PLANEWAVE Time : 0.100558 (SEC)
+
+ DONE : LOCAL POTENTIAL Time : 0.263434 (SEC)
+
+
+ SETUP NONLOCAL PSEUDOPOTENTIALS IN PLANE WAVE BASIS
+ Si non-local projectors:
+ projector 1 L=0
+ projector 2 L=0
+ projector 3 L=1
+ projector 4 L=1
+      TOTAL NUMBER OF NONLOCAL PROJECTORS = 256
+
+ Warning_Memory_Consuming allocated:  VNL::vkb 46.8008 MB
+
+ Init Non-Local PseudoPotential table : 
+ Init Non-Local-Pseudopotential done.
+ DONE : NON-LOCAL POTENTIAL Time : 0.29839 (SEC)
+
+                                     npwx = 11981
+
+ Warning_Memory_Consuming allocated:  Psi_PW 23.4004 MB
+
+ Make real space PAO into reciprocal space.
+       max mesh points in Pseudopotential = 601
+     dq(describe PAO in reciprocal space) = 0.01
+                                    max q = 662
+
+ number of pseudo atomic orbitals for Si is 0
+ DONE : INIT BASIS Time : 0.298463 (SEC)
+
+
+ -------------------------------------------
+ SELF-CONSISTENT
+ -------------------------------------------
+                                 init_chg = atomic
+
+ Warning_Memory_Consuming allocated:  DiagSub::temp 23.4004 MB
+ DONE : INIT SCF Time : 2.23019 (SEC)
+
+
+ PW ALGORITHM --------------- ION=   1  ELEC=   1--------------------------------
+ Notice: Threshold on eigenvalues was too large.
+ hsover_error=1.28 > DRHO=1.24102
+ Origin diag ethr = 0.01
+ New diag ethr = 0.000969544
+
+ Density error is 1.29425834849
+                          Error Threshold = 0.000969543966534
+----------------------------------------------------------
+     Energy           Rydberg                 eV          
+----------------------------------------------------------
+ E_KohnSham     -250.5168684054      -3408.4568554293     
+ E_Harris       -246.6309842130      -3355.5866886443     
+ E_Fermi        0.4565394679         6.2115381252         
+----------------------------------------------------------
+
+
+ PW ALGORITHM --------------- ION=   1  ELEC=   2--------------------------------
+
+ Density error is 0.0569686239701
+                          Error Threshold = 0.00101113933476
+----------------------------------------------------------
+     Energy           Rydberg                 eV          
+----------------------------------------------------------
+ E_KohnSham     -250.5931335261      -3409.4944956300     
+ E_Harris       -249.7962305494      -3398.6520743935     
+ E_Fermi        0.4851910724         6.6013632031         
+----------------------------------------------------------
+
+
+ PW ALGORITHM --------------- ION=   1  ELEC=   3--------------------------------
+
+ Density error is 0.00143811755597
+                          Error Threshold = 4.45067374767e-05
+----------------------------------------------------------
+     Energy           Rydberg                 eV          
+----------------------------------------------------------
+ E_KohnSham     -250.6043781091      -3409.6474860303     
+ E_Harris       -250.6852331558      -3410.7475753781     
+ E_Fermi        0.4936568000         6.7165453364         
+----------------------------------------------------------
+
+
+ PW ALGORITHM --------------- ION=   1  ELEC=   4--------------------------------
+
+ Density error is 0.000334998323922
+                          Error Threshold = 1.1235293406e-06
+----------------------------------------------------------
+     Energy           Rydberg                 eV          
+----------------------------------------------------------
+ E_KohnSham     -250.6050156071      -3409.6561596350     
+ E_Harris       -250.5737624424      -3409.2309385152     
+ E_Fermi        0.4937051880         6.7172036893         
+----------------------------------------------------------
+
+
+ PW ALGORITHM --------------- ION=   1  ELEC=   5--------------------------------
+
+ Density error is 1.74742053756e-05
+                          Error Threshold = 2.61717440564e-07
+----------------------------------------------------------
+     Energy           Rydberg                 eV          
+----------------------------------------------------------
+ E_KohnSham     -250.6050859307      -3409.6571164376     
+ E_Harris       -250.5905227736      -3409.4589745197     
+ E_Fermi        0.4940328011         6.7216610941         
+----------------------------------------------------------
+
+
+ PW ALGORITHM --------------- ION=   1  ELEC=   6--------------------------------
+
+ Density error is 1.46909057156e-06
+                          Error Threshold = 1.36517229497e-08
+----------------------------------------------------------
+     Energy           Rydberg                 eV          
+----------------------------------------------------------
+ E_KohnSham     -250.6050914351      -3409.6571913289     
+ E_Harris       -250.6032110445      -3409.6316073012     
+ E_Fermi        0.4941532793         6.7233002844         
+----------------------------------------------------------
+
+
+ PW ALGORITHM --------------- ION=   1  ELEC=   7--------------------------------
+
+ Density error is 3.1664048419e-07
+                          Error Threshold = 1.14772700903e-09
+----------------------------------------------------------
+     Energy           Rydberg                 eV          
+----------------------------------------------------------
+ E_KohnSham     -250.6050919290      -3409.6571980477     
+ E_KS(sigma->0) -250.6048388477      -3409.6537547009     
+ E_Harris       -250.6060691054      -3409.6704932149     
+ E_band         13.9021578583        189.1485613690       
+ E_one_elec     76.8092103148        1045.0429191610      
+ E_Hartree      19.0958685336        259.8126203161       
+ E_xc           -77.7472221015       -1057.8052242516     
+ E_Ewald        -268.7624425134      -3656.7006265797     
+ E_entropy(-TS) -0.0005061625        -0.0068866935        
+ E_descf        0.0000000000         0.0000000000         
+ E_exx          0.0000000000         0.0000000000         
+ E_Fermi        0.4941946469         6.7238631185         
+----------------------------------------------------------
+
+
+ charge density convergence is achieved
+ final etot is -3409.657198 eV
+ EFERMI = 6.7238631185 eV
+
+ STATE ENERGY(eV) AND OCCUPATIONS    NSPIN == 1
+ 1/1 kpoint (Cartesian) = 0.0000 0.0000 0.0000 (11981 pws)
+       1       -5.59861        2.00000
+       2       -4.79866        2.00000
+       3       -4.79264        2.00000
+       4       -3.28659        2.00000
+       5       -3.27219        2.00000
+       6       -3.24129        2.00000
+       7       -3.22940        2.00000
+       8       -2.90612        2.00000
+       9       -2.88813        2.00000
+      10       -2.88561        2.00000
+      11       -2.86470        2.00000
+      12       -2.85461        2.00000
+      13       -2.84074        2.00000
+      14       -1.50232        2.00000
+      15       -1.47230        2.00000
+      16       -1.43627        2.00000
+      17       -1.43239        2.00000
+      18       -1.41501        2.00000
+      19       -1.39311        2.00000
+      20      -0.662892        2.00000
+      21      -0.632452        2.00000
+      22      -0.585857        2.00000
+      23      -0.568009        2.00000
+      24     -0.0505475        2.00000
+      25     -0.0419057        2.00000
+      26    -0.00499116        2.00000
+      27      0.0199174        2.00000
+      28      0.0378748        2.00000
+      29      0.0468135        2.00000
+      30        2.42594        2.00000
+      31        2.43388        2.00000
+      32        2.78656        2.00000
+      33        2.80061        2.00000
+      34        2.80355        2.00000
+      35        2.80569        2.00000
+      36        2.81700        2.00000
+      37        2.83546        2.00000
+      38        3.48513        2.00000
+      39        3.50527        2.00000
+      40        3.51542        2.00000
+      41        3.51687        2.00000
+      42        3.52663        2.00000
+      43        3.54008        2.00000
+      44        4.14987        2.00000
+      45        4.16039        2.00000
+      46        4.16876        2.00000
+      47        4.17767        2.00000
+      48        4.19723        2.00000
+      49        4.20335        2.00000
+      50        5.11104        2.00000
+      51        5.14117        2.00000
+      52        5.16019        2.00000
+      53        5.16854        2.00000
+      54        5.21575        2.00000
+      55        5.22062        2.00000
+      56        5.23244        2.00000
+      57        5.25293        2.00000
+      58        5.59163        2.00000
+      59        5.59702        2.00000
+      60        5.68527        2.00000
+      61        5.68886        2.00000
+      62        6.32277        1.99997
+      63        6.40187        1.99918
+      64        6.47846        1.98925
+      65        6.98768     0.00610401
+      66        7.01707     0.00230640
+      67        7.03325     0.00130049
+      68        7.04201    0.000943498
+      69        7.04980    0.000704236
+      70        7.07734    0.000238611
+      71        7.82041        0.00000
+      72        7.83590        0.00000
+      73        7.83950        0.00000
+      74        7.86651        0.00000
+      75        7.86741        0.00000
+      76        7.88053        0.00000
+      77        7.88928        0.00000
+      78        7.89890        0.00000
+      79        7.91033        0.00000
+      80        7.92403        0.00000
+      81        8.37633        0.00000
+      82        8.38119        0.00000
+      83        8.85098        0.00000
+      84        8.89874        0.00000
+      85        8.94466        0.00000
+      86        9.58581        0.00000
+      87        9.59883        0.00000
+      88        9.61564        0.00000
+      89        9.63504        0.00000
+      90        9.68893        0.00000
+      91        9.70435        0.00000
+      92        9.72126        0.00000
+      93        9.73721        0.00000
+      94        9.74534        0.00000
+      95        9.80182        0.00000
+      96        9.80708        0.00000
+      97        9.89579        0.00000
+      98        9.90316        0.00000
+      99        10.7429        0.00000
+     100        10.7478        0.00000
+     101        10.7785        0.00000
+     102        10.7852        0.00000
+     103        10.7979        0.00000
+     104        10.8111        0.00000
+     105        12.0842        0.00000
+     106        12.1066        0.00000
+     107        12.1099        0.00000
+     108        12.1262        0.00000
+     109        12.1538        0.00000
+     110        12.1661        0.00000
+     111        12.2296        0.00000
+     112        12.2368        0.00000
+     113        12.2416        0.00000
+     114        12.2499        0.00000
+     115        12.2583        0.00000
+     116        12.2623        0.00000
+     117        13.2944        0.00000
+     118        13.3065        0.00000
+     119        13.4772        0.00000
+     120        13.4840        0.00000
+     121        13.5121        0.00000
+     122        13.5166        0.00000
+     123        14.0243        0.00000
+     124        14.0457        0.00000
+     125        14.0514        0.00000
+     126        14.0552        0.00000
+     127        14.0709        0.00000
+     128        14.1050        0.00000
+
+
+
+------------------------------------------------------------------------------------------
+ TOTAL-FORCE (eV/Angstrom)                                                                
+------------------------------------------------------------------------------------------
+                       Si1         0.1784544440         0.1636120972         0.0365018042 
+                       Si2        -0.1455809397         0.3280436340        -0.1740480619 
+                       Si3        -0.0791792176        -0.2143633891        -0.0553596447 
+                       Si4         0.2114153698        -0.1168117493         0.0861939200 
+                       Si5        -0.2880452479         0.0096897042        -0.0083638440 
+                       Si6        -0.2624519918         0.4098580349         0.0084063859 
+                       Si7         0.2614904649        -0.0922993849         0.0639575019 
+                       Si8         0.0648867996        -0.2981350326         0.0247678615 
+                       Si9         0.0754856822         0.1233308012         0.1370800699 
+                      Si10        -0.1401752636         0.3437105429         0.1038848257 
+                      Si11         0.1495766132        -0.2061040806        -0.1898022751 
+                      Si12        -0.1826025119        -0.4634265653        -0.1325301444 
+                      Si13        -0.1840307609         0.0668788457         0.0967868818 
+                      Si14         0.0415483367         0.4133306033         0.2365429424 
+                      Si15         0.2263823463         0.0067055953        -0.0460614608 
+                      Si16        -0.1321965635        -0.3631663315        -0.1013460818 
+                      Si17        -0.0472870381         0.1107457779         0.1887647376 
+                      Si18         0.0787921851         0.2371499936         0.1227804100 
+                      Si19        -0.0568941474        -0.1669461029        -0.2656443548 
+                      Si20        -0.1479439250        -0.2181943064        -0.1364931845 
+                      Si21        -0.0498712869         0.0497382861         0.3007953336 
+                      Si22         0.0081187801         0.0110883088         0.2897304741 
+                      Si23         0.0995223758        -0.4183299324        -0.0505414214 
+                      Si24         0.1750883438        -0.5071414040        -0.2007603242 
+                      Si25         0.0109609986         0.3685197772         0.3800563689 
+                      Si26         0.1443862211         0.1754450596        -0.0248477072 
+                      Si27        -0.2308116380        -0.1549012244        -0.2432074288 
+                      Si28         0.1674598466        -0.2969552909        -0.0422668043 
+                      Si29         0.0766292745         0.4284474716         0.0636322965 
+                      Si30         0.0278199621         0.3743837226         0.0215402765 
+                      Si31        -0.1280257888        -0.0649975400        -0.1198189047 
+                      Si32         0.0770782768        -0.0389059218        -0.3703304477 
+------------------------------------------------------------------------------------------
+
+----------------------------------------------------------------
+ TOTAL-STRESS (KBAR)                                            
+----------------------------------------------------------------
+        90.4797797099         0.7197854066         0.4685471962 
+         0.7197854066       100.8192953563        -3.7093878550 
+         0.4685471962        -3.7093878550         0.9303859685 
+----------------------------------------------------------------
+ TOTAL-PRESSURE: 64.076487 KBAR
+
+
+
+ --------------------------------------------
+ !FINAL_ETOT_IS -3409.6571980476815042 eV
+ --------------------------------------------
+
+
+TIME STATISTICS
+-----------------------------------------------------------------------------
+    CLASS_NAME                NAME             TIME/s  CALLS   AVG/s  PER/%  
+-----------------------------------------------------------------------------
+                   total                       90.75  15       6.05   100.00 
+ Driver            reading                     0.05   1        0.05   0.05   
+ Input_Conv        Convert                     0.00   1        0.00   0.00   
+ Driver            driver_line                 90.70  1        90.70  99.95  
+ UnitCell          check_tau                   0.00   1        0.00   0.00   
+ PW_Basis_Sup      setuptransform              0.01   1        0.01   0.01   
+ PW_Basis_Sup      distributeg                 0.00   1        0.00   0.00   
+ mymath            heapsort                    0.02   1        0.02   0.02   
+ Charge_Mixing     init_mixing                 0.00   2        0.00   0.00   
+ PW_Basis_K        setuptransform              0.00   1        0.00   0.00   
+ PW_Basis_K        distributeg                 0.00   1        0.00   0.00   
+ PW_Basis          setup_struc_factor          0.15   1        0.15   0.16   
+ ppcell_vl         init_vloc                   0.01   1        0.01   0.01   
+ ppcell_vnl        init                        0.01   1        0.01   0.01   
+ ppcell_vnl        init_vnl                    0.02   1        0.02   0.03   
+ WF_atomic         init_at_1                   0.00   1        0.00   0.00   
+ wavefunc          wfcinit                     0.00   1        0.00   0.00   
+ Ions              opt_ions                    90.44  1        90.44  99.66  
+ ESolver_KS_PW     runner                      88.99  1        88.99  98.06  
+ ESolver_KS_PW     before_scf                  1.93   1        1.93   2.13   
+ H_Ewald_pw        compute_ewald               0.01   1        0.01   0.01   
+ Charge            set_rho_core                0.00   1        0.00   0.00   
+ Charge            atomic_rho                  0.05   2        0.02   0.05   
+ PW_Basis_Sup      recip2real                  0.40   52       0.01   0.44   
+ PW_Basis_Sup      gathers_scatterp            0.03   52       0.00   0.03   
+ Potential         init_pot                    0.20   1        0.20   0.22   
+ Potential         update_from_charge          1.46   8        0.18   1.61   
+ Potential         cal_fixed_v                 0.01   1        0.01   0.01   
+ PotLocal          cal_fixed_v                 0.01   1        0.01   0.01   
+ Potential         cal_v_eff                   1.45   8        0.18   1.60   
+ H_Hartree_pw      v_hartree                   0.13   8        0.02   0.14   
+ PW_Basis_Sup      real2recip                  0.48   71       0.01   0.52   
+ PW_Basis_Sup      gatherp_scatters            0.02   71       0.00   0.02   
+ PotXC             cal_v_eff                   1.32   8        0.16   1.45   
+ XC_Functional     v_xc                        1.32   8        0.16   1.45   
+ Potential         interpolate_vrs             0.00   8        0.00   0.00   
+ PSIInit           initialize_psi              1.70   1        1.70   1.87   
+ Nonlocal          getvnl                      0.15   9        0.02   0.17   
+ pp_cell_vnl       getvnl                      0.15   9        0.02   0.17   
+ Structure_Factor  get_sk                      0.06   11       0.01   0.06   
+ DiagoIterAssist   diagH_subspace              9.77   7        1.40   10.77  
+ Operator          hPsi                        72.64  4701     0.02   80.05  
+ Operator          EkineticPW                  0.10   4701     0.00   0.11   
+ Operator          VeffPW                      47.65  4701     0.01   52.51  
+ PW_Basis_K        recip2real                  28.40  6614     0.00   31.30  
+ PW_Basis_K        gathers_scatterp            2.25   6614     0.00   2.47   
+ PW_Basis_K        real2recip                  21.34  5590     0.00   23.51  
+ PW_Basis_K        gatherp_scatters            0.28   5590     0.00   0.31   
+ Operator          NonlocalPW                  24.88  4701     0.01   27.41  
+ Nonlocal          add_nonlocal_pp             11.93  4701     0.00   13.15  
+ DiagoIterAssist   diagH_LAPACK                0.11   7        0.02   0.12   
+ ESolver_KS_PW     hamilt2density_single       85.52  8        10.69  94.24  
+ HSolverPW         solve                       85.51  8        10.69  94.23  
+ DiagoCG           diag_once                   72.83  8        9.10   80.25  
+ DiagoCG_New       spsi_func                   0.12   9388     0.00   0.13   
+ DiagoCG_New       hpsi_func                   64.02  4694     0.01   70.55  
+ ElecStatePW       psiToRho                    4.26   8        0.53   4.70   
+ Charge_Mixing     get_drho                    0.11   8        0.01   0.12   
+ Charge_Mixing     inner_product_recip_rho     0.00   8        0.00   0.00   
+ Charge            mix_rho                     0.07   6        0.01   0.08   
+ Charge            Broyden_mixing              0.01   6        0.00   0.01   
+ Charge_Mixing     inner_product_recip_hartree 0.01   30       0.00   0.01   
+ ESolver_KS_PW     after_scf                   0.07   1        0.07   0.07   
+ ModuleIO          write_rhog                  0.04   1        0.04   0.04   
+ Forces            cal_force                   0.59   1        0.59   0.65   
+ Forces            cal_force_loc               0.11   1        0.11   0.12   
+ Forces            cal_force_ew                0.10   1        0.10   0.11   
+ Forces            cal_force_nl                0.26   1        0.26   0.28   
+ FS_Nonlocal_tools cal_becp                    0.67   1        0.67   0.74   
+ Forces            cal_force_cc                0.00   1        0.00   0.00   
+ Forces            cal_force_scc               0.12   1        0.12   0.14   
+ Stress_PW         cal_stress                  0.86   1        0.86   0.95   
+ Stress_Func       stress_kin                  0.01   1        0.01   0.01   
+ Stress_Func       stress_har                  0.01   1        0.01   0.01   
+ Stress_Func       stress_ewa                  0.14   1        0.14   0.15   
+ Stress_Func       stress_gga                  0.10   1        0.10   0.11   
+ Stress_Func       stress_loc                  0.03   1        0.03   0.04   
+ Stress_Func       stress_cc                   0.00   1        0.00   0.00   
+ Stress_Func       stress_nl                   0.57   1        0.57   0.63   
+ ModuleIO          write_istate_info           0.01   1        0.01   0.01   
+-----------------------------------------------------------------------------
+
+
+ NAME-------------------------|MEMORY(MB)--------
+                         total       139.6233
+                      VNL::vkb        46.8008
+                        Psi_PW        23.4004
+                 DiagSub::temp        23.4004
+              Veff<PW>::porter         4.8054
+             Veff<PW>::porter1         4.8054
+              Meta<PW>::porter         4.8054
+                 ElecSPW::wfcr         4.8054
+               ElecSPW::wfcr_a         4.8054
+                      Chg::rho         2.4027
+                 Chg::rho_save         2.4027
+                 Chg::rho_core         2.4027
+                 Pot::veff_fix         2.4027
+                     Pot::veff         2.4027
+              Pot::veff_smooth         2.4027
+                  SF::strucFac         1.4619
+
+ Start  Time  : Wed Nov 18 20:39:10 2026
+ Finish Time  : Wed Nov 18 20:40:40 2026
+ Total  Time  : 0 h 1 mins 30 secs 

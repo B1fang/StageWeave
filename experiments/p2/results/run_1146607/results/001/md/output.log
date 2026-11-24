@@ -1,0 +1,108 @@
+LAMMPS (29 Aug 2024 - Update 2)
+Loaded 1 plugins from /tmp/sw_p2_1146607/prefix/lib/deepmd_lmp
+Reading data file ...
+  triclinic box = (0 0 0) to (3.8395898 3.3251823 3.135012) with tilt (1.9197949 1.9197949 1.1083941)
+WARNING: Triclinic box skew is large. LAMMPS will run inefficiently. (src/domain.cpp:221)
+  1 by 1 by 1 MPI processor grid
+  reading atoms ...
+  2 atoms
+  read_data CPU = 0.001 seconds
+Replication is creating a 2x2x2 = 8 times larger system...
+  triclinic box = (0 0 0) to (7.6791796 6.6503647 6.2700239) with tilt (3.8395898 3.8395898 2.2167882)
+WARNING: Triclinic box skew is large. LAMMPS will run inefficiently. (src/domain.cpp:221)
+  1 by 1 by 1 MPI processor grid
+  16 atoms
+  replicate CPU = 0.000 seconds
+Summary of lammps deepmd module ...
+  >>> Info of deepmd-kit:
+  installed to:       /tmp/sw_gpu_closure_1145823/prefix
+  source:             
+  source branch:      
+  source commit:      
+  source commit at:   
+  support model ver.: 1.1 
+  build variant:      cpu
+  build with pt lib:  torch;torch_library;/usr/local/lib/python3.10/dist-packages/torch/lib/libc10.so
+  set tf intra_op_parallelism_threads: 1
+  set tf inter_op_parallelism_threads: 1
+  >>> Info of lammps module:
+  use deepmd-kit at:  /tmp/sw_gpu_closure_1145823/prefix
+  source:             
+  source branch:      
+  source commit:      
+  source commit at:   
+  build with inc:     /usr/local/lib/python3.10/dist-packages/torch/include;/usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/api/include
+  build with lib:     /usr/local/lib/python3.10/dist-packages/torch/lib
+load model from: graph.000.pth to gpu 0
+load model from: graph.000.pth to gpu 0
+load model from: graph.001.pth to gpu 0
+  >>> Info of model(s):
+  using   2 model(s): graph.000.pth graph.001.pth 
+  rcut in model:      3.5
+  ntypes in model:    1
+
+CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE
+
+Your simulation uses code contributions which should be cited:
+- USER-DEEPMD package:
+The log file lists these citations in BibTeX format.
+
+CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE
+
+Generated 0 of 0 mixed pair_coeff terms from geometric mixing rule
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 4.5
+  ghost atom cutoff = 4.5
+  binsize = 2.25, bins = 7 4 3
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair deepmd, perpetual
+      attributes: full, newton on
+      pair build: full/bin/atomonly
+      stencil: full/bin/3d
+      bin: standard
+Setting up Verlet run ...
+  Unit style    : metal
+  Current step  : 0
+  Time step     : 1e-05
+Per MPI rank memory allocation (min/avg/max) = 3.064 | 3.064 | 3.064 Mbytes
+   Step          Temp          PotEng         KinEng         TotEng         Press          Volume    
+         0   20            -1573.8313      0.038778044   -1573.7925      58529.51       320.20601    
+        20   19.999335     -1573.8313      0.038776753   -1573.7925      58529.51       320.20601    
+        40   19.997494     -1573.8313      0.038773185   -1573.7925      58529.511      320.20601    
+        60   19.994479     -1573.8313      0.038767338   -1573.7925      58529.512      320.20601    
+        80   19.990289     -1573.8313      0.038759214   -1573.7925      58529.515      320.20601    
+       100   19.984925     -1573.8313      0.038748815   -1573.7925      58529.518      320.20601    
+       120   19.97839      -1573.8313      0.038736143   -1573.7925      58529.522      320.20601    
+Loop time of 6.75116 on 1 procs for 120 steps with 16 atoms
+
+Performance: 0.015 ns/day, 1562.770 hours/ns, 17.775 timesteps/s, 284.395 atom-step/s
+80.3% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 6.7505     | 6.7505     | 6.7505     |   0.0 | 99.99
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.0002617  | 0.0002617  | 0.0002617  |   0.0 |  0.00
+Output  | 0.00010011 | 0.00010011 | 0.00010011 |   0.0 |  0.00
+Modify  | 0.00013203 | 0.00013203 | 0.00013203 |   0.0 |  0.00
+Other   |            | 0.0001846  |            |       |  0.00
+
+Nlocal:             16 ave          16 max          16 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:            234 ave         234 max         234 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+FullNghs:          352 ave         352 max         352 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 352
+Ave neighs/atom = 22
+Neighbor list builds = 0
+Dangerous builds = 0
+System init for write_data ...
+Generated 0 of 0 mixed pair_coeff terms from geometric mixing rule
+Total wall time: 0:00:49

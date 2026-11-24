@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+exec srun --exclusive --exact --mpi=none -N1 -n1 -c8 --mem=20G --gres=dcu:1 --cpu-bind=cores bash "$SW_GPU_STAGE/gpu_container_exec.sh" bash "$SW_GPU_STAGE/inside_stage_exec.sh" train "$@"

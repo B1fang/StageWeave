@@ -1,0 +1,12 @@
+{
+  "job": "1135892",
+  "step": "30",
+  "affinity": [
+    48,
+    49
+  ],
+  "hip_status": 0,
+  "visible_dcu": 1,
+  "hip_env": "0",
+  "rocr_env": "0"
+}

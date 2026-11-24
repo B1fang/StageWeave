@@ -1,0 +1,69 @@
+{
+  "task_id": "iter0.fp.task.000.000000",
+  "attempt": 1,
+  "srun": [
+    "srun",
+    "--export=ALL,LD_LIBRARY_PATH=/tmp/sw_p0_1188637/site/lib:/tmp/sw_p0_1188637/site/nvidia/cuda_runtime/lib:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib",
+    "--jobid=1188637",
+    "--exclusive",
+    "--exact",
+    "--nodes=1",
+    "--nodelist=f13r2n20",
+    "--ntasks-per-node=1",
+    "--cpus-per-task=1",
+    "--mem=20480M",
+    "--gres=dcu:1",
+    "--cpu-bind=cores",
+    "--mpi=none",
+    "--chdir=/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/runtime/iter0.fp.task.000.000000/1/stage/task.000.000000",
+    "env",
+    "LD_LIBRARY_PATH=/tmp/sw_p0_1188637/site/lib:/tmp/sw_p0_1188637/site/nvidia/cuda_runtime/lib:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib",
+    "bash",
+    "-c",
+    "bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh fp_cpu > /public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/runtime/iter0.fp.task.000.000000/1/stage/task.000.000000/output 2>&1"
+  ],
+  "placement": {
+    "task_id": "iter0.fp.task.000.000000",
+    "nodes": [
+      "f13r2n20"
+    ],
+    "request": {
+      "nodes": 1,
+      "resources": {
+        "cpus": 8,
+        "memory_mib": 20480,
+        "dcus": 1
+      },
+      "total_resources": null,
+      "distributed": false,
+      "ranks_per_node": 1,
+      "cpus_per_rank": 1,
+      "launcher": "shell"
+    },
+    "resources_by_node": {
+      "f13r2n20": {
+        "cpus": 8,
+        "memory_mib": 20480,
+        "dcus": 1
+      }
+    }
+  },
+  "started": 1795278940.6354904,
+  "directory": "/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/runtime/iter0.fp.task.000.000000/1",
+  "native_cwd": "/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/system_views/000/iter.000000/02.fp/task.000.000000",
+  "execution_cwd": "/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/runtime/iter0.fp.task.000.000000/1/stage/task.000.000000",
+  "forward_common": [],
+  "forward": [
+    "INPUT",
+    "STRU",
+    "pporb",
+    "KPT"
+  ],
+  "ended": 1795278951.331363,
+  "exit_code": 0,
+  "backward": [
+    "output",
+    "OUT.ABACUS"
+  ],
+  "outputs_validated": true
+}

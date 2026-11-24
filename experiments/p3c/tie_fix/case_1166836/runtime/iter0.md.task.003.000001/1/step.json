@@ -1,0 +1,55 @@
+{
+  "start": 1795064388.362739,
+  "task_id": "iter0.md.task.003.000001",
+  "attempt": 1,
+  "env": {
+    "SLURM_JOB_ID": "1166836",
+    "SLURM_STEP_ID": "15",
+    "SLURM_STEP_GPUS": "3",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "ROCR_VISIBLE_DEVICES": "0",
+    "HIP_VISIBLE_DEVICES": "0"
+  },
+  "affinity": [
+    16,
+    17,
+    18,
+    19
+  ],
+  "cgroup": "13:memory:/slurm/uid_115021/job_1166836/step_15/task_0\n12:cpuset:/slurm/uid_115021/job_1166836/step_15\n11:freezer:/slurm/uid_115021/job_1166836/step_15\n10:hugetlb:/\n9:perf_event:/\n8:blkio:/system.slice/slurmd.service\n7:devices:/slurm/uid_115021/job_1166836/step_15/task_0\n6:rdma:/\n5:net_cls,net_prio:/\n4:ioasids:/\n3:pids:/system.slice/slurmd.service\n2:cpu,cpuacct:/slurm/uid_115021/job_1166836/step_15/task_0\n1:name=systemd:/system.slice/slurmd.service\n",
+  "scontrol": "StepId=1166836.14 UserId=115021 StartTime=2026-11-19T12:59:42 TimeLimit=UNLIMITED\n   State=RUNNING Partition=hx1hdnormal01 NodeList=f12r1n12\n   Nodes=1 CPUs=4 Tasks=1 Name=bash Network=(null)\n   TRES=cpu=4,gres/dcu=1,mem=8G,node=1\n   ResvPorts=(null)\n   CPUFreqReq=Default Dist=Cyclic\n   SrunHost:Pid=f12r1n12:3148907\n   TresPerStep=cpu:4\n   TresPerNode=gres/dcu:1\n   TresPerTask=cpu=4,cpu:4\n\nStepId=1166836.15 UserId=115021 StartTime=2026-11-19T12:59:48 TimeLimit=UNLIMITED\n   State=RUNNING Partition=hx1hdnormal01 NodeList=f12r1n12\n   Nodes=1 CPUs=4 Tasks=1 Name=bash Network=(null)\n   TRES=cpu=4,gres/dcu=1,mem=8G,node=1\n   ResvPorts=(null)\n   CPUFreqReq=Default Dist=Cyclic\n   SrunHost:Pid=f12r1n12:3149021\n   TresPerStep=cpu:4\n   TresPerNode=gres/dcu:1\n   TresPerTask=cpu=4,cpu:4\n\n",
+  "memory_cgroup": {
+    "memory.limit_in_bytes": "9223372036854771712",
+    "memory.usage_in_bytes": "6778880",
+    "memory.failcnt": "0",
+    "ancestor_limits": [
+      {
+        "path": "/sys/fs/cgroup/memory/slurm/uid_115021/job_1166836/step_15/task_0",
+        "bytes": 9223372036854771712
+      },
+      {
+        "path": "/sys/fs/cgroup/memory/slurm/uid_115021/job_1166836/step_15",
+        "bytes": 8589934592
+      },
+      {
+        "path": "/sys/fs/cgroup/memory/slurm/uid_115021/job_1166836",
+        "bytes": 42949672960
+      },
+      {
+        "path": "/sys/fs/cgroup/memory/slurm/uid_115021",
+        "bytes": 9223372036854771712
+      },
+      {
+        "path": "/sys/fs/cgroup/memory/slurm",
+        "bytes": 9223372036854771712
+      },
+      {
+        "path": "/sys/fs/cgroup/memory",
+        "bytes": 9223372036854771712
+      }
+    ],
+    "effective_limit_bytes": 8589934592
+  },
+  "end": 1795064448.2903042,
+  "exit_code": 0
+}

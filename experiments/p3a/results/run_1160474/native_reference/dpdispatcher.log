@@ -1,0 +1,18 @@
+LOG INIT:dpdispatcher log direct to /public/home/scnethpc26111/stageweave_p3a/run_1160474/native_reference/dpdispatcher.log
+2026-11-18 20:34:51,645 - INFO : check_all_finished: False
+2026-11-18 20:34:51,754 - INFO : job 3033ec89a090685aa5aa4fa507f6fba0c5708394 was submitted; job_id is 2860780
+2026-11-18 20:34:51,787 - INFO : job 37b2c41bfc9b4efa6921075918cc18ac47ecc70e was submitted; job_id is 2860786
+2026-11-18 20:34:51,815 - INFO : job 1a3ca6c943e4f8443d823f376105232337d4f3ab was submitted; job_id is 2860797
+2026-11-18 20:34:51,851 - INFO : job ca2bd45207adf0a17227de4fa72502364cc0563c was submitted; job_id is 2860803
+2026-11-18 20:35:54,161 - INFO : job: 37b2c41bfc9b4efa6921075918cc18ac47ecc70e 2860786 finished
+2026-11-18 20:38:26,129 - INFO : job: 3033ec89a090685aa5aa4fa507f6fba0c5708394 2860780 finished
+2026-11-18 20:38:56,473 - INFO : job: 1a3ca6c943e4f8443d823f376105232337d4f3ab 2860797 finished
+2026-11-18 20:38:56,538 - INFO : job: ca2bd45207adf0a17227de4fa72502364cc0563c 2860803 finished
+LOG INIT:dpdispatcher log direct to /public/home/scnethpc26111/stageweave_p3a/run_1160474/native_reference/dpdispatcher.log
+LOG INIT:dpdispatcher log direct to /public/home/scnethpc26111/stageweave_p3a/run_1160474/native_reference/dpdispatcher.log
+2026-11-18 20:39:06,683 - INFO : check_all_finished: False
+2026-11-18 20:39:06,772 - INFO : job 4fc021ca8123e5922821f062943a4fb0dea6fd66 was submitted; job_id is 2878025
+2026-11-18 20:39:06,807 - INFO : job 6bd906e22ed417c958e79ffdf0f97a6e1a2e8f72 was submitted; job_id is 2878030
+2026-11-18 20:40:08,420 - INFO : job: 4fc021ca8123e5922821f062943a4fb0dea6fd66 2878025 finished
+2026-11-18 20:41:08,759 - INFO : job: 6bd906e22ed417c958e79ffdf0f97a6e1a2e8f72 2878030 finished
+LOG INIT:dpdispatcher log direct to /public/home/scnethpc26111/stageweave_p3a/run_1160474/native_reference/dpdispatcher.log

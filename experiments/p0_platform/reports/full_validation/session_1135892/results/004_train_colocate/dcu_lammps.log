@@ -1,0 +1,94 @@
+LAMMPS (29 Aug 2024 - Update 2)
+  using 1 OpenMP thread(s) per MPI task
+Lattice spacing in x,y,z = 1.6795962 1.6795962 1.6795962
+Created orthogonal box = (0 0 0) to (20.155154 20.155154 20.155154)
+  1 by 1 by 1 MPI processor grid
+Created 6912 atoms
+  using lattice units in orthogonal box = (0 0 0) to (20.155154 20.155154 20.155154)
+  create_atoms CPU = 0.001 seconds
+
+CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE
+
+Your simulation uses code contributions which should be cited:
+- GPU package (short-range, long-range and three-body potentials): doi:10.1016/j.cpc.2010.12.021, doi:10.1016/j.cpc.2011.10.012, doi:10.1016/j.cpc.2013.08.002, doi:10.1016/j.commatsci.2014.10.068, doi:10.1016/j.cpc.2016.10.020, doi:10.3233/APC200086
+The log file lists these citations in BibTeX format.
+
+CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE
+
+
+--------------------------------------------------------------------------
+- Using acceleration for lj/cut:
+-  with 1 proc(s) per device.
+-  with 1 thread(s) per proc.
+-  Horizontal vector operations: ENABLED
+-  Shared memory system: No
+--------------------------------------------------------------------------
+Device 0: BW, 80 CUs, 63/64 GB, 1.5 GHZ (Double Precision)
+--------------------------------------------------------------------------
+
+Initializing Device and compiling on process 0...Done.
+Initializing Device 0 on core 0...Done.
+
+Generated 0 of 0 mixed pair_coeff terms from geometric mixing rule
+Setting up Verlet run ...
+  Unit style    : lj
+  Current step  : 0
+  Time step     : 0.005
+Per MPI rank memory allocation (min/avg/max) = 3.344 | 3.344 | 3.344 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   1.44          -6.7733681      0             -4.6136806     -5.0198451    
+      5000   0.70008363    -5.6703926      0             -4.6204191      0.72011225   
+     10000   0.6954763     -5.663296       0             -4.6202325      0.78231523   
+     15000   0.69927428    -5.6690371      0             -4.6202774      0.70495998   
+     20000   0.687632      -5.651362       0             -4.6200632      0.81796557   
+Loop time of 5.4841 on 1 procs for 20000 steps with 6912 atoms
+
+Performance: 1575462.691 tau/day, 3646.904 timesteps/s, 25.207 Matom-step/s
+183.5% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 3.3706     | 3.3706     | 3.3706     |   0.0 | 61.46
+Neigh   | 0.030157   | 0.030157   | 0.030157   |   0.0 |  0.55
+Comm    | 1.1424     | 1.1424     | 1.1424     |   0.0 | 20.83
+Output  | 0.00019766 | 0.00019766 | 0.00019766 |   0.0 |  0.00
+Modify  | 0.49418    | 0.49418    | 0.49418    |   0.0 |  9.01
+Other   |            | 0.4466     |            |       |  8.14
+
+Nlocal:           6912 ave        6912 max        6912 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           7549 ave        7549 max        7549 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 0
+Ave neighs/atom = 0
+Neighbor list builds = 2377
+Dangerous builds = 0
+
+
+---------------------------------------------------------------------
+      Device Time Info (average): 
+---------------------------------------------------------------------
+Data Transfer:   0.8284 s.
+Neighbor copy:   0.0986 s.
+Neighbor build:  0.3953 s.
+Force calc:      0.5892 s.
+Device Overhead: 1.4564 s.
+CPU Neighbor:    0.4810 s.
+CPU Cast/Pack:   0.7733 s.
+CPU Driver_Time: 1.2380 s.
+CPU Idle_Time:   0.5501 s.
+Average split:   1.0000.
+Max Mem / Proc:  6.14 MB.
+Prefetch mode:   None.
+Vector width:    64.
+Lanes / atom:    4.
+Pair block:      256.
+Neigh block:     128.
+Neigh mode:      Hybrid (binning on host) - legacy
+---------------------------------------------------------------------
+
+Total wall time: 0:00:05

@@ -1,0 +1,162 @@
+LAMMPS (29 Aug 2024 - Update 2)
+Loaded 1 plugins from /tmp/sw_p2_1146607/prefix/lib/deepmd_lmp
+Reading data file ...
+  triclinic box = (0 0 0) to (3.8395898 3.3251823 3.135012) with tilt (1.9197949 1.9197949 1.1083941)
+WARNING: Triclinic box skew is large. LAMMPS will run inefficiently. (src/domain.cpp:221)
+  1 by 1 by 1 MPI processor grid
+  reading atoms ...
+  2 atoms
+  read_data CPU = 0.001 seconds
+Replication is creating a 2x2x2 = 8 times larger system...
+  triclinic box = (0 0 0) to (7.6791796 6.6503647 6.2700239) with tilt (3.8395898 3.8395898 2.2167882)
+WARNING: Triclinic box skew is large. LAMMPS will run inefficiently. (src/domain.cpp:221)
+  1 by 1 by 1 MPI processor grid
+  16 atoms
+  replicate CPU = 0.000 seconds
+Summary of lammps deepmd module ...
+  >>> Info of deepmd-kit:
+  installed to:       /tmp/sw_gpu_closure_1145823/prefix
+  source:             
+  source branch:      
+  source commit:      
+  source commit at:   
+  support model ver.: 1.1 
+  build variant:      cpu
+  build with pt lib:  torch;torch_library;/usr/local/lib/python3.10/dist-packages/torch/lib/libc10.so
+  set tf intra_op_parallelism_threads: 1
+  set tf inter_op_parallelism_threads: 1
+  >>> Info of lammps module:
+  use deepmd-kit at:  /tmp/sw_gpu_closure_1145823/prefix
+  source:             
+  source branch:      
+  source commit:      
+  source commit at:   
+  build with inc:     /usr/local/lib/python3.10/dist-packages/torch/include;/usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/api/include
+  build with lib:     /usr/local/lib/python3.10/dist-packages/torch/lib
+load model from: graph.000.pth to gpu 0
+load model from: graph.000.pth to gpu 0
+load model from: graph.001.pth to gpu 0
+  >>> Info of model(s):
+  using   2 model(s): graph.000.pth graph.001.pth 
+  rcut in model:      3.5
+  ntypes in model:    1
+
+CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE
+
+Your simulation uses code contributions which should be cited:
+- USER-DEEPMD package:
+The log file lists these citations in BibTeX format.
+
+CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE
+
+Generated 0 of 0 mixed pair_coeff terms from geometric mixing rule
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 4.5
+  ghost atom cutoff = 4.5
+  binsize = 2.25, bins = 7 4 3
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair deepmd, perpetual
+      attributes: full, newton on
+      pair build: full/bin/atomonly
+      stencil: full/bin/3d
+      bin: standard
+Setting up Verlet run ...
+  Unit style    : metal
+  Current step  : 0
+  Time step     : 1e-05
+Per MPI rank memory allocation (min/avg/max) = 3.064 | 3.064 | 3.064 Mbytes
+   Step          Temp          PotEng         KinEng         TotEng         Press          Volume    
+         0   20            -1573.8313      0.038778044   -1573.7925      58529.51       320.20601    
+        20   19.999335     -1573.8313      0.038776753   -1573.7925      58529.51       320.20601    
+        40   19.997494     -1573.8313      0.038773185   -1573.7925      58529.511      320.20601    
+        60   19.994479     -1573.8313      0.038767338   -1573.7925      58529.512      320.20601    
+        80   19.990289     -1573.8313      0.038759214   -1573.7925      58529.515      320.20601    
+       100   19.984925     -1573.8313      0.038748815   -1573.7925      58529.518      320.20601    
+       120   19.97839      -1573.8313      0.038736143   -1573.7925      58529.522      320.20601    
+       140   19.970683     -1573.8312      0.0387212     -1573.7925      58529.527      320.20601    
+       160   19.961807     -1573.8312      0.03870399    -1573.7925      58529.533      320.20601    
+       180   19.951763     -1573.8312      0.038684517   -1573.7925      58529.539      320.20601    
+       200   19.940554     -1573.8312      0.038662784   -1573.7925      58529.546      320.20601    
+       220   19.928183     -1573.8312      0.038638798   -1573.7925      58529.554      320.20601    
+       240   19.914653     -1573.8311      0.038612564   -1573.7925      58529.562      320.20601    
+       260   19.899966     -1573.8311      0.038584087   -1573.7925      58529.571      320.20601    
+       280   19.884126     -1573.8311      0.038553376   -1573.7925      58529.58       320.20601    
+       300   19.867137     -1573.831       0.038520436   -1573.7925      58529.59       320.20601    
+       320   19.849004     -1573.831       0.038485277   -1573.7925      58529.601      320.20601    
+       340   19.82973      -1573.831       0.038447906   -1573.7925      58529.612      320.20601    
+       360   19.80932      -1573.8309      0.038408333   -1573.7925      58529.624      320.20601    
+       380   19.787779     -1573.8309      0.038366567   -1573.7925      58529.636      320.20601    
+       400   19.765112     -1573.8308      0.038322619   -1573.7925      58529.649      320.20601    
+       420   19.741326     -1573.8308      0.038276499   -1573.7925      58529.661      320.20601    
+       440   19.716425     -1573.8307      0.038228219   -1573.7925      58529.675      320.20601    
+       460   19.690416     -1573.8307      0.03817779    -1573.7925      58529.688      320.20601    
+       480   19.663305     -1573.8306      0.038125226   -1573.7925      58529.702      320.20601    
+       500   19.6351       -1573.8306      0.038070538   -1573.7925      58529.717      320.20601    
+       520   19.605806     -1573.8305      0.03801374    -1573.7925      58529.731      320.20601    
+       540   19.575432     -1573.8305      0.037954847   -1573.7925      58529.746      320.20601    
+       560   19.543984     -1573.8304      0.037893873   -1573.7925      58529.76       320.20601    
+       580   19.511471     -1573.8304      0.037830834   -1573.7925      58529.775      320.20601    
+       600   19.4779       -1573.8303      0.037765744   -1573.7925      58529.79       320.20601    
+       620   19.443281     -1573.8302      0.03769862    -1573.7925      58529.805      320.20601    
+       640   19.407621     -1573.8301      0.037629478   -1573.7925      58529.82       320.20601    
+       660   19.370929     -1573.8301      0.037558337   -1573.7925      58529.835      320.20601    
+       680   19.333215     -1573.83        0.037485213   -1573.7925      58529.85       320.20601    
+       700   19.294488     -1573.8299      0.037410125   -1573.7925      58529.865      320.20601    
+       720   19.254758     -1573.8299      0.037333092   -1573.7925      58529.88       320.20601    
+       740   19.214034     -1573.8298      0.037254132   -1573.7925      58529.894      320.20601    
+       760   19.172326     -1573.8297      0.037173265   -1573.7925      58529.908      320.20601    
+       780   19.129646     -1573.8296      0.037090512   -1573.7925      58529.922      320.20601    
+       800   19.086003     -1573.8295      0.037005893   -1573.7925      58529.936      320.20601    
+       820   19.041409     -1573.8294      0.036919429   -1573.7925      58529.949      320.20601    
+       840   18.995874     -1573.8294      0.036831142   -1573.7925      58529.962      320.20601    
+       860   18.949411     -1573.8293      0.036741054   -1573.7925      58529.974      320.20601    
+       880   18.90203      -1573.8292      0.036649187   -1573.7925      58529.986      320.20601    
+       900   18.853744     -1573.8291      0.036555565   -1573.7925      58529.997      320.20601    
+       920   18.804564     -1573.829       0.036460209   -1573.7925      58530.008      320.20601    
+       940   18.754502     -1573.8289      0.036363145   -1573.7925      58530.018      320.20601    
+       960   18.703572     -1573.8288      0.036264397   -1573.7925      58530.027      320.20601    
+       980   18.651786     -1573.8287      0.036163989   -1573.7925      58530.035      320.20601    
+      1000   18.599157     -1573.8286      0.036061945   -1573.7925      58530.043      320.20601    
+      1020   18.545697     -1573.8285      0.035958293   -1573.7925      58530.05       320.20601    
+      1040   18.491421     -1573.8284      0.035853056   -1573.7925      58530.056      320.20601    
+      1060   18.436341     -1573.8283      0.035746262   -1573.7925      58530.061      320.20601    
+      1080   18.380472     -1573.8282      0.035637938   -1573.7925      58530.065      320.20601    
+      1100   18.323827     -1573.828       0.035528109   -1573.7925      58530.068      320.20601    
+      1120   18.266421     -1573.8279      0.035416803   -1573.7925      58530.07       320.20601    
+      1140   18.208267     -1573.8278      0.035304049   -1573.7925      58530.071      320.20601    
+      1160   18.149381     -1573.8277      0.035189874   -1573.7925      58530.07       320.20601    
+      1180   18.089776     -1573.8276      0.035074306   -1573.7925      58530.069      320.20601    
+      1200   18.029467     -1573.8275      0.034957374   -1573.7925      58530.066      320.20601    
+Loop time of 12.7635 on 1 procs for 1200 steps with 16 atoms
+
+Performance: 0.081 ns/day, 295.452 hours/ns, 94.018 timesteps/s, 1.504 katom-step/s
+88.8% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 12.757     | 12.757     | 12.757     |   0.0 | 99.95
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.0023027  | 0.0023027  | 0.0023027  |   0.0 |  0.02
+Output  | 0.00091806 | 0.00091806 | 0.00091806 |   0.0 |  0.01
+Modify  | 0.0012421  | 0.0012421  | 0.0012421  |   0.0 |  0.01
+Other   |            | 0.001595   |            |       |  0.01
+
+Nlocal:             16 ave          16 max          16 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:            234 ave         234 max         234 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+FullNghs:          352 ave         352 max         352 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 352
+Ave neighs/atom = 22
+Neighbor list builds = 0
+Dangerous builds = 0
+System init for write_data ...
+Generated 0 of 0 mixed pair_coeff terms from geometric mixing rule
+Total wall time: 0:00:54

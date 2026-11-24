@@ -1,0 +1,10 @@
+{
+  "recorded_before_v2_utc": "2026-11-17T10:52:26.805820+00:00",
+  "reason": "First strict gate failed solely due to unsorted glob(data.*) training dataset order; ignoring order is forbidden. Both v2 flows use identical sorted enumeration only while calling native make_train, then compare exact inputs to original unmodified native reference. No candidate, solver, label, seed, dataset membership or parameters changed.",
+  "source_sha256": {
+    "scripts/e3_native_worker_v2.py": "93ac0891314379307417da636a02641586a3897084e0e565685078c75b670e14",
+    "scripts/e3_driver_v2.py": "95c00b8b0dd33773d255ff509f38eb4074ae74a4acfb340a7b675d8139118e79",
+    "scripts/008_e3_deterministic_order.sh": "c024829d9bc81bc1d1d17ed170a13899912792d389766a687e71da6a7c55dd41",
+    "scripts/009_validate_e3_v2.sh": "efe977edc24b0f776ecce75b7f7b0422a362aa47e03a840fe7fef3cff633d55c"
+  }
+}

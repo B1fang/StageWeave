@@ -1,0 +1,4 @@
+Captured actual sbatch error for initial 16 CPU / 64GiB request:
+sbatch: error: Batch job submission failed: Job submission failed because too much memory was requested relative to the number of CPUs requested. The requested memory:CPU should be kept no more than DefMemPerCPU
+sbatch: ======= Tips: reduce job's request memory (--mem or --memory-per-cpu) =======
+Changed only requested memory to 40GiB; submitted allocation1146607 successfully.

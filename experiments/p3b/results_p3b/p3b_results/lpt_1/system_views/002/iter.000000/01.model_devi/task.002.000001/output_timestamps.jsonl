@@ -1,0 +1,106 @@
+{"time": 1795023163.6412706, "line": "LAMMPS (29 Aug 2024 - Update 2)"}
+{"time": 1795023198.936683, "line": "Loaded 1 plugins from /tmp/sw_p3b_1162627/prefix/lib/deepmd_lmp"}
+{"time": 1795023198.936764, "line": ""}
+{"time": 1795023198.936779, "line": "The 'box' command has been removed and will be ignored"}
+{"time": 1795023198.9367898, "line": ""}
+{"time": 1795023198.9367988, "line": "Reading data file ..."}
+{"time": 1795023198.9368079, "line": "  triclinic box = (0 0 0) to (7.7098964 6.6769661 6.295104) with tilt (3.8549482 3.8549482 2.2256554)"}
+{"time": 1795023198.936818, "line": "WARNING: Triclinic box skew is large. LAMMPS will run inefficiently. (src/domain.cpp:221)"}
+{"time": 1795023198.9368277, "line": "  1 by 1 by 1 MPI processor grid"}
+{"time": 1795023198.9368367, "line": "  reading atoms ..."}
+{"time": 1795023198.936845, "line": "  16 atoms"}
+{"time": 1795023198.9368536, "line": "  read_data CPU = 0.001 seconds"}
+{"time": 1795023198.9368632, "line": "Changing box ..."}
+{"time": 1795023198.9368718, "line": "WARNING: Triclinic box skew is large. LAMMPS will run inefficiently. (src/domain.cpp:221)"}
+{"time": 1795023198.93688, "line": "  triclinic box = (0 0 0) to (7.7098964 6.6769661 6.295104) with tilt (3.8549482 3.8549482 2.2256554)"}
+{"time": 1795023198.9368887, "line": "Summary of lammps deepmd module ..."}
+{"time": 1795023198.9368968, "line": "  >>> Info of deepmd-kit:"}
+{"time": 1795023198.936906, "line": "  installed to:       /tmp/sw_gpu_closure_1145823/prefix"}
+{"time": 1795023198.9369144, "line": "  source:"}
+{"time": 1795023198.9369226, "line": "  source branch:"}
+{"time": 1795023198.9369307, "line": "  source commit:"}
+{"time": 1795023198.9369388, "line": "  source commit at:"}
+{"time": 1795023198.9369469, "line": "  support model ver.: 1.1"}
+{"time": 1795023198.9369552, "line": "  build variant:      cpu"}
+{"time": 1795023198.936963, "line": "  build with pt lib:  torch;torch_library;/usr/local/lib/python3.10/dist-packages/torch/lib/libc10.so"}
+{"time": 1795023198.9369714, "line": "  set tf intra_op_parallelism_threads: 1"}
+{"time": 1795023198.9369798, "line": "  set tf inter_op_parallelism_threads: 1"}
+{"time": 1795023198.9369879, "line": "  >>> Info of lammps module:"}
+{"time": 1795023198.9369972, "line": "  use deepmd-kit at:  /tmp/sw_gpu_closure_1145823/prefix"}
+{"time": 1795023198.937005, "line": "  source:"}
+{"time": 1795023198.9370131, "line": "  source branch:"}
+{"time": 1795023198.9370215, "line": "  source commit:"}
+{"time": 1795023198.9370294, "line": "  source commit at:"}
+{"time": 1795023198.9370377, "line": "  build with inc:     /usr/local/lib/python3.10/dist-packages/torch/include;/usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/api/include"}
+{"time": 1795023198.9370475, "line": "  build with lib:     /usr/local/lib/python3.10/dist-packages/torch/lib"}
+{"time": 1795023198.937056, "line": "load model from: ../graph.000.pth to gpu 0"}
+{"time": 1795023199.2887628, "line": "load model from: ../graph.000.pth to gpu 0"}
+{"time": 1795023199.465986, "line": "load model from: ../graph.001.pth to gpu 0"}
+{"time": 1795023199.645151, "line": "  >>> Info of model(s):"}
+{"time": 1795023199.6451714, "line": "  using   2 model(s): ../graph.000.pth ../graph.001.pth"}
+{"time": 1795023199.6451921, "line": "  rcut in model:      3.5"}
+{"time": 1795023199.6452029, "line": "  ntypes in model:    1"}
+{"time": 1795023222.3084264, "line": ""}
+{"time": 1795023222.3085213, "line": "CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE"}
+{"time": 1795023222.308536, "line": ""}
+{"time": 1795023222.3085456, "line": "Your simulation uses code contributions which should be cited:"}
+{"time": 1795023222.3085546, "line": "- USER-DEEPMD package:"}
+{"time": 1795023222.308564, "line": "The log file lists these citations in BibTeX format."}
+{"time": 1795023222.3085732, "line": ""}
+{"time": 1795023222.3085818, "line": "CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE"}
+{"time": 1795023222.3085907, "line": ""}
+{"time": 1795023222.308599, "line": "Generated 0 of 0 mixed pair_coeff terms from geometric mixing rule"}
+{"time": 1795023222.3086119, "line": "Neighbor list info ..."}
+{"time": 1795023222.3086207, "line": "  update: every = 1 steps, delay = 0 steps, check = yes"}
+{"time": 1795023222.30863, "line": "  max neighbors/atom: 2000, page size: 100000"}
+{"time": 1795023222.3086393, "line": "  master list distance cutoff = 4.5"}
+{"time": 1795023222.308648, "line": "  ghost atom cutoff = 4.5"}
+{"time": 1795023222.3086567, "line": "  binsize = 2.25, bins = 7 4 3"}
+{"time": 1795023222.3086655, "line": "  1 neighbor lists, perpetual/occasional/extra = 1 0 0"}
+{"time": 1795023222.308674, "line": "  (1) pair deepmd, perpetual"}
+{"time": 1795023222.3086824, "line": "      attributes: full, newton on"}
+{"time": 1795023222.308691, "line": "      pair build: full/bin/atomonly"}
+{"time": 1795023222.308699, "line": "      stencil: full/bin/3d"}
+{"time": 1795023222.3087072, "line": "      bin: standard"}
+{"time": 1795023222.3087158, "line": "Setting up Verlet run ..."}
+{"time": 1795023222.308724, "line": "  Unit style    : metal"}
+{"time": 1795023222.3087323, "line": "  Current step  : 0"}
+{"time": 1795023222.3087404, "line": "  Time step     : 1e-05"}
+{"time": 1795023222.3087485, "line": "Per MPI rank memory allocation (min/avg/max) = 3.064 | 3.064 | 3.064 Mbytes"}
+{"time": 1795023222.3087578, "line": "   Step          Temp          PotEng         KinEng         TotEng         Press          Volume           Lx             Ly             Lz             Xy             Xz             Yz"}
+{"time": 1795023222.3087692, "line": "         0   25            -1573.9682      0.048472554   -1573.9197      55479.875      324.06388      7.7098964      6.6769661      6.295104       3.8549482      3.8549482      2.2256554"}
+{"time": 1795023222.3087785, "line": "       200   24.92278      -1573.968       0.048322832   -1573.9197      55479.983      324.06388      7.7098964      6.6769661      6.295104       3.8549482      3.8549482      2.2256554"}
+{"time": 1795023222.308787, "line": "       400   24.694519     -1573.9676      0.047880256   -1573.9197      55480.283      324.06388      7.7098964      6.6769661      6.295104       3.8549482      3.8549482      2.2256554"}
+{"time": 1795023222.308796, "line": "       600   24.320941     -1573.9669      0.047155926   -1573.9197      55480.718      324.06388      7.7098964      6.6769661      6.295104       3.8549482      3.8549482      2.2256554"}
+{"time": 1795023222.3088045, "line": "       800   23.811636     -1573.9659      0.046168432   -1573.9197      55481.217      324.06388      7.7098964      6.6769661      6.295104       3.8549482      3.8549482      2.2256554"}
+{"time": 1795023222.3088133, "line": "      1000   23.179817     -1573.9647      0.044943398   -1573.9197      55481.699      324.06388      7.7098964      6.6769661      6.295104       3.8549482      3.8549482      2.2256554"}
+{"time": 1795023222.3088217, "line": "      1200   22.442006     -1573.9632      0.043512853   -1573.9197      55482.076      324.06388      7.7098964      6.6769661      6.295104       3.8549482      3.8549482      2.2256554"}
+{"time": 1795023222.3088346, "line": "Loop time of 13.1061 on 1 procs for 1200 steps with 16 atoms"}
+{"time": 1795023222.308843, "line": ""}
+{"time": 1795023222.3088512, "line": "Performance: 0.079 ns/day, 303.381 hours/ns, 91.561 timesteps/s, 1.465 katom-step/s"}
+{"time": 1795023222.3088603, "line": "88.3% CPU use with 1 MPI tasks x no OpenMP threads"}
+{"time": 1795023222.3088686, "line": ""}
+{"time": 1795023222.3088763, "line": "MPI task timing breakdown:"}
+{"time": 1795023222.3088844, "line": "Section |  min time  |  avg time  |  max time  |%varavg| %total"}
+{"time": 1795023222.308893, "line": "---------------------------------------------------------------"}
+{"time": 1795023222.308901, "line": "Pair    | 13.067     | 13.067     | 13.067     |   0.0 | 99.70"}
+{"time": 1795023222.3089094, "line": "Neigh   | 0          | 0          | 0          |   0.0 |  0.00"}
+{"time": 1795023222.3089178, "line": "Comm    | 0.0024758  | 0.0024758  | 0.0024758  |   0.0 |  0.02"}
+{"time": 1795023222.3089256, "line": "Output  | 0.033984   | 0.033984   | 0.033984   |   0.0 |  0.26"}
+{"time": 1795023222.3089387, "line": "Modify  | 0.0011833  | 0.0011833  | 0.0011833  |   0.0 |  0.01"}
+{"time": 1795023222.308948, "line": "Other   |            | 0.001627   |            |       |  0.01"}
+{"time": 1795023222.3089564, "line": ""}
+{"time": 1795023222.3089645, "line": "Nlocal:             16 ave          16 max          16 min"}
+{"time": 1795023222.308973, "line": "Histogram: 1 0 0 0 0 0 0 0 0 0"}
+{"time": 1795023222.3089814, "line": "Nghost:            234 ave         234 max         234 min"}
+{"time": 1795023222.30899, "line": "Histogram: 1 0 0 0 0 0 0 0 0 0"}
+{"time": 1795023222.3089983, "line": "Neighs:              0 ave           0 max           0 min"}
+{"time": 1795023222.309007, "line": "Histogram: 1 0 0 0 0 0 0 0 0 0"}
+{"time": 1795023222.3090153, "line": "FullNghs:          256 ave         256 max         256 min"}
+{"time": 1795023222.3090239, "line": "Histogram: 1 0 0 0 0 0 0 0 0 0"}
+{"time": 1795023222.3090322, "line": ""}
+{"time": 1795023222.30904, "line": "Total # of neighbors = 256"}
+{"time": 1795023222.3090484, "line": "Ave neighs/atom = 16"}
+{"time": 1795023222.3090568, "line": "Neighbor list builds = 0"}
+{"time": 1795023222.309065, "line": "Dangerous builds = 0"}
+{"time": 1795023222.3090734, "line": "Total wall time: 0:00:56"}

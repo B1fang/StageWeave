@@ -1,0 +1,626 @@
+-- The CXX compiler identification is Clang 17.0.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /opt/dtk/llvm/bin/clang++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Looking for a CUDA compiler
+-- Looking for a CUDA compiler - NOTFOUND
+-- Found HIP: /opt/dtk/hip (found version "6.3.26045")
+-- The HIP compiler identification is Clang 17.0.0
+-- Performing Test HIP_CLANG_SUPPORTS_PARALLEL_JOBS
+-- Performing Test HIP_CLANG_SUPPORTS_PARALLEL_JOBS - Success
+-- clang_version is 17.0.0
+-- System architecture is x86_64
+-- Found HIP: 6.3.26045
+-- Found FFTW3: /tmp/sw_gpu_closure_1145823/math/usr/lib/x86_64-linux-gnu/libfftw3.so
+-- Looking for sgemm_
+-- Looking for sgemm_ - not found
+-- Looking for sgemm_
+-- Looking for sgemm_ - found
+-- Found BLAS: /usr/lib/x86_64-linux-gnu/libopenblas.so
+-- Looking for cheev_
+-- Looking for cheev_ - found
+-- Found LAPACK: /usr/lib/x86_64-linux-gnu/libopenblas.so;-lm;-ldl
+-- Found ScaLAPACK: /tmp/sw_gpu_closure_1145823/math/usr/lib/x86_64-linux-gnu/libscalapack-openmpi.so
+-- Configuring done (6.7s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/sw_gpu_closure_1145823/abacus_build
+[1/398] Building HIPCC object source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm/device_rocm_generated_nonlocal_op.hip.cu.o
+FAILED: source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm/device_rocm_generated_nonlocal_op.hip.cu.o /tmp/sw_gpu_closure_1145823/abacus_build/source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm/device_rocm_generated_nonlocal_op.hip.cu.o 
+cd /tmp/sw_gpu_closure_1145823/abacus_build/source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm && /usr/local/lib/python3.10/dist-packages/cmake/data/bin/cmake -E make_directory /tmp/sw_gpu_closure_1145823/abacus_build/source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm/. && /usr/local/lib/python3.10/dist-packages/cmake/data/bin/cmake -D verbose:BOOL=OFF -D build_configuration:STRING=RELEASE -D generated_file:STRING=/tmp/sw_gpu_closure_1145823/abacus_build/source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm/./device_rocm_generated_nonlocal_op.hip.cu.o -P /tmp/sw_gpu_closure_1145823/abacus_build/source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm/device_rocm_generated_nonlocal_op.hip.cu.o.cmake
+dcc: warning: argument unused during compilation: '-msram-ecc' [-Wunused-command-line-argument]
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_hamilt_pw/hamilt_pwdft/kernels/rocm/nonlocal_op.hip.cu:4:
+In file included from /opt/dtk/include/thrust/complex.h:30:
+In file included from /opt/dtk/include/thrust/detail/type_traits.h:29:
+In file included from /opt/dtk/include/rocprim/type_traits.hpp:24:
+/opt/dtk/include/rocprim/config.hpp:37:6: error: "rocPRIM requires at least C++14"
+    #error "rocPRIM requires at least C++14"
+     ^
+1 error generated when compiling for host.
+CMake Error at device_rocm_generated_nonlocal_op.hip.cu.o.cmake:126 (message):
+  Error generating
+  /tmp/sw_gpu_closure_1145823/abacus_build/source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm/./device_rocm_generated_nonlocal_op.hip.cu.o
+
+
+[2/398] Building HIPCC object source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm/device_rocm_generated_ekinetic_op.hip.cu.o
+FAILED: source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm/device_rocm_generated_ekinetic_op.hip.cu.o /tmp/sw_gpu_closure_1145823/abacus_build/source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm/device_rocm_generated_ekinetic_op.hip.cu.o 
+cd /tmp/sw_gpu_closure_1145823/abacus_build/source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm && /usr/local/lib/python3.10/dist-packages/cmake/data/bin/cmake -E make_directory /tmp/sw_gpu_closure_1145823/abacus_build/source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm/. && /usr/local/lib/python3.10/dist-packages/cmake/data/bin/cmake -D verbose:BOOL=OFF -D build_configuration:STRING=RELEASE -D generated_file:STRING=/tmp/sw_gpu_closure_1145823/abacus_build/source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm/./device_rocm_generated_ekinetic_op.hip.cu.o -P /tmp/sw_gpu_closure_1145823/abacus_build/source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm/device_rocm_generated_ekinetic_op.hip.cu.o.cmake
+dcc: warning: argument unused during compilation: '-msram-ecc' [-Wunused-command-line-argument]
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_hamilt_pw/hamilt_pwdft/kernels/rocm/ekinetic_op.hip.cu:4:
+In file included from /opt/dtk/include/thrust/complex.h:30:
+In file included from /opt/dtk/include/thrust/detail/type_traits.h:29:
+In file included from /opt/dtk/include/rocprim/type_traits.hpp:24:
+/opt/dtk/include/rocprim/config.hpp:37:6: error: "rocPRIM requires at least C++14"
+    #error "rocPRIM requires at least C++14"
+     ^
+1 error generated when compiling for host.
+CMake Error at device_rocm_generated_ekinetic_op.hip.cu.o.cmake:126 (message):
+  Error generating
+  /tmp/sw_gpu_closure_1145823/abacus_build/source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm/./device_rocm_generated_ekinetic_op.hip.cu.o
+
+
+[3/398] Building HIPCC object source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_stodft/kernels/rocm/device_rocm_generated_hpsi_norm_op.hip.cu.o
+FAILED: source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_stodft/kernels/rocm/device_rocm_generated_hpsi_norm_op.hip.cu.o /tmp/sw_gpu_closure_1145823/abacus_build/source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_stodft/kernels/rocm/device_rocm_generated_hpsi_norm_op.hip.cu.o 
+cd /tmp/sw_gpu_closure_1145823/abacus_build/source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_stodft/kernels/rocm && /usr/local/lib/python3.10/dist-packages/cmake/data/bin/cmake -E make_directory /tmp/sw_gpu_closure_1145823/abacus_build/source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_stodft/kernels/rocm/. && /usr/local/lib/python3.10/dist-packages/cmake/data/bin/cmake -D verbose:BOOL=OFF -D build_configuration:STRING=RELEASE -D generated_file:STRING=/tmp/sw_gpu_closure_1145823/abacus_build/source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_stodft/kernels/rocm/./device_rocm_generated_hpsi_norm_op.hip.cu.o -P /tmp/sw_gpu_closure_1145823/abacus_build/source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_stodft/kernels/rocm/device_rocm_generated_hpsi_norm_op.hip.cu.o.cmake
+dcc: warning: argument unused during compilation: '-msram-ecc' [-Wunused-command-line-argument]
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_hamilt_pw/hamilt_stodft/kernels/rocm/hpsi_norm_op.hip.cu:3:
+In file included from /opt/dtk/include/thrust/complex.h:30:
+In file included from /opt/dtk/include/thrust/detail/type_traits.h:29:
+In file included from /opt/dtk/include/rocprim/type_traits.hpp:24:
+/opt/dtk/include/rocprim/config.hpp:37:6: error: "rocPRIM requires at least C++14"
+    #error "rocPRIM requires at least C++14"
+     ^
+1 error generated when compiling for host.
+CMake Error at device_rocm_generated_hpsi_norm_op.hip.cu.o.cmake:126 (message):
+  Error generating
+  /tmp/sw_gpu_closure_1145823/abacus_build/source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_stodft/kernels/rocm/./device_rocm_generated_hpsi_norm_op.hip.cu.o
+
+
+[4/398] Building HIPCC object source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm/device_rocm_generated_meta_op.hip.cu.o
+FAILED: source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm/device_rocm_generated_meta_op.hip.cu.o /tmp/sw_gpu_closure_1145823/abacus_build/source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm/device_rocm_generated_meta_op.hip.cu.o 
+cd /tmp/sw_gpu_closure_1145823/abacus_build/source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm && /usr/local/lib/python3.10/dist-packages/cmake/data/bin/cmake -E make_directory /tmp/sw_gpu_closure_1145823/abacus_build/source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm/. && /usr/local/lib/python3.10/dist-packages/cmake/data/bin/cmake -D verbose:BOOL=OFF -D build_configuration:STRING=RELEASE -D generated_file:STRING=/tmp/sw_gpu_closure_1145823/abacus_build/source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm/./device_rocm_generated_meta_op.hip.cu.o -P /tmp/sw_gpu_closure_1145823/abacus_build/source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm/device_rocm_generated_meta_op.hip.cu.o.cmake
+dcc: warning: argument unused during compilation: '-msram-ecc' [-Wunused-command-line-argument]
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_hamilt_pw/hamilt_pwdft/kernels/rocm/meta_op.hip.cu:5:
+In file included from /opt/dtk/include/thrust/complex.h:30:
+In file included from /opt/dtk/include/thrust/detail/type_traits.h:29:
+In file included from /opt/dtk/include/rocprim/type_traits.hpp:24:
+/opt/dtk/include/rocprim/config.hpp:37:6: error: "rocPRIM requires at least C++14"
+    #error "rocPRIM requires at least C++14"
+     ^
+1 error generated when compiling for host.
+CMake Error at device_rocm_generated_meta_op.hip.cu.o.cmake:126 (message):
+  Error generating
+  /tmp/sw_gpu_closure_1145823/abacus_build/source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm/./device_rocm_generated_meta_op.hip.cu.o
+
+
+[5/398] Building HIPCC object source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm/device_rocm_generated_veff_op.hip.cu.o
+FAILED: source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm/device_rocm_generated_veff_op.hip.cu.o /tmp/sw_gpu_closure_1145823/abacus_build/source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm/device_rocm_generated_veff_op.hip.cu.o 
+cd /tmp/sw_gpu_closure_1145823/abacus_build/source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm && /usr/local/lib/python3.10/dist-packages/cmake/data/bin/cmake -E make_directory /tmp/sw_gpu_closure_1145823/abacus_build/source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm/. && /usr/local/lib/python3.10/dist-packages/cmake/data/bin/cmake -D verbose:BOOL=OFF -D build_configuration:STRING=RELEASE -D generated_file:STRING=/tmp/sw_gpu_closure_1145823/abacus_build/source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm/./device_rocm_generated_veff_op.hip.cu.o -P /tmp/sw_gpu_closure_1145823/abacus_build/source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm/device_rocm_generated_veff_op.hip.cu.o.cmake
+dcc: warning: argument unused during compilation: '-msram-ecc' [-Wunused-command-line-argument]
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_hamilt_pw/hamilt_pwdft/kernels/rocm/veff_op.hip.cu:4:
+In file included from /opt/dtk/include/thrust/complex.h:30:
+In file included from /opt/dtk/include/thrust/detail/type_traits.h:29:
+In file included from /opt/dtk/include/rocprim/type_traits.hpp:24:
+/opt/dtk/include/rocprim/config.hpp:37:6: error: "rocPRIM requires at least C++14"
+    #error "rocPRIM requires at least C++14"
+     ^
+1 error generated when compiling for host.
+CMake Error at device_rocm_generated_veff_op.hip.cu.o.cmake:126 (message):
+  Error generating
+  /tmp/sw_gpu_closure_1145823/abacus_build/source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm/./device_rocm_generated_veff_op.hip.cu.o
+
+
+[6/398] Building HIPCC object source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm/device_rocm_generated_onsite_op.hip.cu.o
+FAILED: source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm/device_rocm_generated_onsite_op.hip.cu.o /tmp/sw_gpu_closure_1145823/abacus_build/source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm/device_rocm_generated_onsite_op.hip.cu.o 
+cd /tmp/sw_gpu_closure_1145823/abacus_build/source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm && /usr/local/lib/python3.10/dist-packages/cmake/data/bin/cmake -E make_directory /tmp/sw_gpu_closure_1145823/abacus_build/source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm/. && /usr/local/lib/python3.10/dist-packages/cmake/data/bin/cmake -D verbose:BOOL=OFF -D build_configuration:STRING=RELEASE -D generated_file:STRING=/tmp/sw_gpu_closure_1145823/abacus_build/source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm/./device_rocm_generated_onsite_op.hip.cu.o -P /tmp/sw_gpu_closure_1145823/abacus_build/source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm/device_rocm_generated_onsite_op.hip.cu.o.cmake
+dcc: warning: argument unused during compilation: '-msram-ecc' [-Wunused-command-line-argument]
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_hamilt_pw/hamilt_pwdft/kernels/rocm/onsite_op.hip.cu:3:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_container/base/macros/macros.h:10:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_container/base/macros/rocm.h:10:
+In file included from /opt/dtk/include/thrust/complex.h:30:
+In file included from /opt/dtk/include/thrust/detail/type_traits.h:29:
+In file included from /opt/dtk/include/rocprim/type_traits.hpp:24:
+/opt/dtk/include/rocprim/config.hpp:37:6: error: "rocPRIM requires at least C++14"
+    #error "rocPRIM requires at least C++14"
+     ^
+1 error generated when compiling for host.
+CMake Error at device_rocm_generated_onsite_op.hip.cu.o.cmake:126 (message):
+  Error generating
+  /tmp/sw_gpu_closure_1145823/abacus_build/source/CMakeFiles/device_rocm.dir/module_hamilt_pw/hamilt_pwdft/kernels/rocm/./device_rocm_generated_onsite_op.hip.cu.o
+
+
+[7/398] Building CXX object source/CMakeFiles/driver.dir/driver_run.cpp.o
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver_run.cpp:1:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver.h:4:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_cell/unitcell.h:4:
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/global_function.h:179:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/global_function.h:186:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver_run.cpp:1:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver.h:4:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_cell/unitcell.h:6:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_elecstate/magnetism.h:7:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_elecstate/module_charge/charge.h:8:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_basis/module_pw/pw_basis.h:9:
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_basis/module_pw/module_fft/fft_bundle.h:73:72: warning: void function is missing a return statement [-Wreturn-type]
+        void initfftmode(int fft_mode_in){this->fft_mode = fft_mode_in;}
+                                                                       ^
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver_run.cpp:1:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver.h:4:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_cell/unitcell.h:6:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_elecstate/magnetism.h:7:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_elecstate/module_charge/charge.h:8:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_basis/module_pw/pw_basis.h:300:
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_basis/module_pw/pw_basis_big.h:35:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver_run.cpp:1:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver.h:4:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_cell/unitcell.h:6:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_elecstate/magnetism.h:7:
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_elecstate/module_charge/charge.h:144:62: warning: void function is missing a return statement [-Wreturn-type]
+    void set_omega(double* omega_in){this->omega_ = omega_in;};
+                                                             ^
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver_run.cpp:3:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_cell/module_neighbor/sltk_atom_arrange.h:4:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_cell/module_neighbor/sltk_grid.h:5:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_cell/module_neighbor/sltk_atom.h:6:
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/timer.h:63:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/timer.h:72:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver_run.cpp:3:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_cell/module_neighbor/sltk_atom_arrange.h:4:
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_cell/module_neighbor/sltk_grid.h:53:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_cell/module_neighbor/sltk_grid.h:66:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_cell/module_neighbor/sltk_grid.h:72:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver_run.cpp:3:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_cell/module_neighbor/sltk_atom_arrange.h:5:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_cell/module_neighbor/sltk_grid_driver.h:8:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_hamilt_pw/hamilt_pwdft/structure_factor.h:5:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_basis/module_pw/pw_basis_k.h:190:
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_basis/module_pw/./pw_basis_k_big.h:32:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver_run.cpp:3:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_cell/module_neighbor/sltk_atom_arrange.h:5:
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_cell/module_neighbor/sltk_grid_driver.h:37:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver_run.cpp:4:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_hamilt_pw/hamilt_pwdft/global.h:6:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_elecstate/module_charge/charge_mixing.h:4:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_elecstate/module_dm/density_matrix.h:7:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_hamilt_lcao/hamilt_lcaodft/record_adj.h:5:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_hamilt_lcao/module_gint/grid_technique.h:5:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_basis/module_ao/ORB_read.h:4:
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_basis/module_ao/ORB_atomic.h:40:2: warning: void function is missing a return statement [-Wreturn-type]
+        }
+        ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_basis/module_ao/ORB_atomic.h:98:2: warning: void function is missing a return statement [-Wreturn-type]
+        }
+        ^
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver_run.cpp:4:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_hamilt_pw/hamilt_pwdft/global.h:6:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_elecstate/module_charge/charge_mixing.h:5:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_mixing/mixing.h:5:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_mixing/mixing_data.h:5:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_container/ATen/tensor.h:4:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_container/ATen/core/tensor.h:8:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_container/ATen/core/tensor_accessor.h:6:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_container/base/macros/macros.h:10:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_container/base/macros/rocm.h:6:
+/opt/dtk/include/hipblas/hipblas.h:280:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/opt/dtk/include/hipblas/hipblas.h:284:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/opt/dtk/include/hipblas/hipblas.h:325:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/opt/dtk/include/hipblas/hipblas.h:329:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver_run.cpp:4:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_hamilt_pw/hamilt_pwdft/global.h:6:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_elecstate/module_charge/charge_mixing.h:5:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_mixing/mixing.h:5:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_mixing/mixing_data.h:5:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_container/ATen/tensor.h:4:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_container/ATen/core/tensor.h:8:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_container/ATen/core/tensor_accessor.h:6:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_container/base/macros/macros.h:10:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_container/base/macros/rocm.h:7:
+In file included from /opt/dtk/include/hipsolver/hipsolver.h:20:
+In file included from /opt/dtk/include/hipsolver/internal/hipsolver-types.h:22:
+/opt/dtk/include/hipblas.h:16:9: warning: : warning : This file is deprecated. Use the header file from /opt/dtk-26.04/include/hipblas/hipblas.h by using #include <hipblas/hipblas.h> [-W#pragma-messages]
+#pragma message(": warning : This file is deprecated. Use the header file from /opt/dtk-26.04/include/hipblas/hipblas.h by using #include <hipblas/hipblas.h>")
+        ^
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver_run.cpp:4:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_hamilt_pw/hamilt_pwdft/global.h:6:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_elecstate/module_charge/charge_mixing.h:5:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_mixing/mixing.h:5:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_mixing/mixing_data.h:5:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_container/ATen/tensor.h:4:
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_container/ATen/core/tensor.h:607:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver_run.cpp:4:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_hamilt_pw/hamilt_pwdft/global.h:6:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_elecstate/module_charge/charge_mixing.h:5:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_mixing/mixing.h:5:
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_mixing/mixing_data.h:72:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver_run.cpp:4:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_hamilt_pw/hamilt_pwdft/global.h:6:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_elecstate/module_charge/charge_mixing.h:6:
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_mixing/plain_mixing.h:93:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_mixing/plain_mixing.h:101:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver_run.cpp:4:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_hamilt_pw/hamilt_pwdft/global.h:6:
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_elecstate/module_charge/charge_mixing.h:52:71: warning: void function is missing a return statement [-Wreturn-type]
+    void close_kerker_gg0() { mixing_gg0 = 0.0; mixing_gg0_mag = 0.0; }
+                                                                      ^
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver_run.cpp:4:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_hamilt_pw/hamilt_pwdft/global.h:9:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_relax/relax_driver.h:6:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_esolver/esolver_ks.h:3:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_esolver/esolver_fp.h:7:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_elecstate/elecstate.h:6:
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_cell/klist.h:146:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_cell/klist.h:151:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_cell/klist.h:156:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver_run.cpp:4:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_hamilt_pw/hamilt_pwdft/global.h:9:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_relax/relax_driver.h:8:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_relax/relax_old/relax_old.h:4:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_relax/relax_old/ions_move_methods.h:8:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_relax/relax_old/bfgs.h:19:
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/lapack_connector.h:278:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/lapack_connector.h:291:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/lapack_connector.h:304:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/lapack_connector.h:351:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/lapack_connector.h:378:2: warning: void function is missing a return statement [-Wreturn-type]
+        }       
+        ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/lapack_connector.h:384:2: warning: void function is missing a return statement [-Wreturn-type]
+        }       
+        ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/lapack_connector.h:390:2: warning: void function is missing a return statement [-Wreturn-type]
+        }       
+        ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/lapack_connector.h:396:2: warning: void function is missing a return statement [-Wreturn-type]
+        }       
+        ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/lapack_connector.h:405:2: warning: void function is missing a return statement [-Wreturn-type]
+        }       
+        ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/lapack_connector.h:411:2: warning: void function is missing a return statement [-Wreturn-type]
+        }
+        ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/lapack_connector.h:417:2: warning: void function is missing a return statement [-Wreturn-type]
+        }
+        ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/lapack_connector.h:423:2: warning: void function is missing a return statement [-Wreturn-type]
+        }
+        ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/lapack_connector.h:430:2: warning: void function is missing a return statement [-Wreturn-type]
+        }       
+        ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/lapack_connector.h:435:2: warning: void function is missing a return statement [-Wreturn-type]
+        }       
+        ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/lapack_connector.h:442:2: warning: void function is missing a return statement [-Wreturn-type]
+        }       
+        ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/lapack_connector.h:447:2: warning: void function is missing a return statement [-Wreturn-type]
+        }       
+        ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/lapack_connector.h:460:2: warning: void function is missing a return statement [-Wreturn-type]
+        }
+        ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/lapack_connector.h:469:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver_run.cpp:1:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver.h:4:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_cell/unitcell.h:4:
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/global_function.h:127:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_basis/module_pw/pw_basis_big.h:365:33: note: in instantiation of function template specialization 'ModuleBase::GlobalFunc::ZEROS<int, int>' requested here
+        ModuleBase::GlobalFunc::ZEROS(this->numz, this->poolnproc);
+                                ^
+46 warnings generated.
+[8/398] Building CXX object source/CMakeFiles/driver.dir/driver.cpp.o
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver.cpp:1:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver.h:4:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_cell/unitcell.h:4:
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/global_function.h:179:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/global_function.h:186:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver.cpp:1:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver.h:4:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_cell/unitcell.h:6:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_elecstate/magnetism.h:7:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_elecstate/module_charge/charge.h:8:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_basis/module_pw/pw_basis.h:9:
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_basis/module_pw/module_fft/fft_bundle.h:73:72: warning: void function is missing a return statement [-Wreturn-type]
+        void initfftmode(int fft_mode_in){this->fft_mode = fft_mode_in;}
+                                                                       ^
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver.cpp:1:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver.h:4:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_cell/unitcell.h:6:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_elecstate/magnetism.h:7:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_elecstate/module_charge/charge.h:8:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_basis/module_pw/pw_basis.h:300:
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_basis/module_pw/pw_basis_big.h:35:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver.cpp:1:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver.h:4:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_cell/unitcell.h:6:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_elecstate/magnetism.h:7:
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_elecstate/module_charge/charge.h:144:62: warning: void function is missing a return statement [-Wreturn-type]
+    void set_omega(double* omega_in){this->omega_ = omega_in;};
+                                                             ^
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver.cpp:5:
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/timer.h:63:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/timer.h:72:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver.cpp:7:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_hamilt_pw/hamilt_pwdft/global.h:6:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_elecstate/module_charge/charge_mixing.h:4:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_elecstate/module_dm/density_matrix.h:6:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_cell/module_neighbor/sltk_grid_driver.h:8:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_hamilt_pw/hamilt_pwdft/structure_factor.h:5:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_basis/module_pw/pw_basis_k.h:190:
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_basis/module_pw/./pw_basis_k_big.h:32:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver.cpp:7:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_hamilt_pw/hamilt_pwdft/global.h:6:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_elecstate/module_charge/charge_mixing.h:4:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_elecstate/module_dm/density_matrix.h:6:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_cell/module_neighbor/sltk_grid_driver.h:10:
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_cell/module_neighbor/sltk_grid.h:53:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_cell/module_neighbor/sltk_grid.h:66:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_cell/module_neighbor/sltk_grid.h:72:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver.cpp:7:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_hamilt_pw/hamilt_pwdft/global.h:6:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_elecstate/module_charge/charge_mixing.h:4:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_elecstate/module_dm/density_matrix.h:6:
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_cell/module_neighbor/sltk_grid_driver.h:37:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver.cpp:7:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_hamilt_pw/hamilt_pwdft/global.h:6:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_elecstate/module_charge/charge_mixing.h:4:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_elecstate/module_dm/density_matrix.h:7:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_hamilt_lcao/hamilt_lcaodft/record_adj.h:5:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_hamilt_lcao/module_gint/grid_technique.h:5:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_basis/module_ao/ORB_read.h:4:
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_basis/module_ao/ORB_atomic.h:40:2: warning: void function is missing a return statement [-Wreturn-type]
+        }
+        ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_basis/module_ao/ORB_atomic.h:98:2: warning: void function is missing a return statement [-Wreturn-type]
+        }
+        ^
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver.cpp:7:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_hamilt_pw/hamilt_pwdft/global.h:6:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_elecstate/module_charge/charge_mixing.h:5:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_mixing/mixing.h:5:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_mixing/mixing_data.h:5:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_container/ATen/tensor.h:4:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_container/ATen/core/tensor.h:8:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_container/ATen/core/tensor_accessor.h:6:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_container/base/macros/macros.h:10:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_container/base/macros/rocm.h:6:
+/opt/dtk/include/hipblas/hipblas.h:280:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/opt/dtk/include/hipblas/hipblas.h:284:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/opt/dtk/include/hipblas/hipblas.h:325:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/opt/dtk/include/hipblas/hipblas.h:329:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver.cpp:7:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_hamilt_pw/hamilt_pwdft/global.h:6:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_elecstate/module_charge/charge_mixing.h:5:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_mixing/mixing.h:5:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_mixing/mixing_data.h:5:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_container/ATen/tensor.h:4:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_container/ATen/core/tensor.h:8:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_container/ATen/core/tensor_accessor.h:6:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_container/base/macros/macros.h:10:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_container/base/macros/rocm.h:7:
+In file included from /opt/dtk/include/hipsolver/hipsolver.h:20:
+In file included from /opt/dtk/include/hipsolver/internal/hipsolver-types.h:22:
+/opt/dtk/include/hipblas.h:16:9: warning: : warning : This file is deprecated. Use the header file from /opt/dtk-26.04/include/hipblas/hipblas.h by using #include <hipblas/hipblas.h> [-W#pragma-messages]
+#pragma message(": warning : This file is deprecated. Use the header file from /opt/dtk-26.04/include/hipblas/hipblas.h by using #include <hipblas/hipblas.h>")
+        ^
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver.cpp:7:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_hamilt_pw/hamilt_pwdft/global.h:6:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_elecstate/module_charge/charge_mixing.h:5:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_mixing/mixing.h:5:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_mixing/mixing_data.h:5:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_container/ATen/tensor.h:4:
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_container/ATen/core/tensor.h:607:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver.cpp:7:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_hamilt_pw/hamilt_pwdft/global.h:6:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_elecstate/module_charge/charge_mixing.h:5:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_mixing/mixing.h:5:
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_mixing/mixing_data.h:72:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver.cpp:7:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_hamilt_pw/hamilt_pwdft/global.h:6:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_elecstate/module_charge/charge_mixing.h:6:
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_mixing/plain_mixing.h:93:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/module_mixing/plain_mixing.h:101:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver.cpp:7:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_hamilt_pw/hamilt_pwdft/global.h:6:
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_elecstate/module_charge/charge_mixing.h:52:71: warning: void function is missing a return statement [-Wreturn-type]
+    void close_kerker_gg0() { mixing_gg0 = 0.0; mixing_gg0_mag = 0.0; }
+                                                                      ^
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver.cpp:7:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_hamilt_pw/hamilt_pwdft/global.h:9:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_relax/relax_driver.h:6:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_esolver/esolver_ks.h:3:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_esolver/esolver_fp.h:7:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_elecstate/elecstate.h:6:
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_cell/klist.h:146:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_cell/klist.h:151:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_cell/klist.h:156:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver.cpp:7:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_hamilt_pw/hamilt_pwdft/global.h:9:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_relax/relax_driver.h:8:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_relax/relax_old/relax_old.h:4:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_relax/relax_old/ions_move_methods.h:8:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_relax/relax_old/bfgs.h:19:
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/lapack_connector.h:278:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/lapack_connector.h:291:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/lapack_connector.h:304:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/lapack_connector.h:351:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/lapack_connector.h:378:2: warning: void function is missing a return statement [-Wreturn-type]
+        }       
+        ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/lapack_connector.h:384:2: warning: void function is missing a return statement [-Wreturn-type]
+        }       
+        ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/lapack_connector.h:390:2: warning: void function is missing a return statement [-Wreturn-type]
+        }       
+        ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/lapack_connector.h:396:2: warning: void function is missing a return statement [-Wreturn-type]
+        }       
+        ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/lapack_connector.h:405:2: warning: void function is missing a return statement [-Wreturn-type]
+        }       
+        ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/lapack_connector.h:411:2: warning: void function is missing a return statement [-Wreturn-type]
+        }
+        ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/lapack_connector.h:417:2: warning: void function is missing a return statement [-Wreturn-type]
+        }
+        ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/lapack_connector.h:423:2: warning: void function is missing a return statement [-Wreturn-type]
+        }
+        ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/lapack_connector.h:430:2: warning: void function is missing a return statement [-Wreturn-type]
+        }       
+        ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/lapack_connector.h:435:2: warning: void function is missing a return statement [-Wreturn-type]
+        }       
+        ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/lapack_connector.h:442:2: warning: void function is missing a return statement [-Wreturn-type]
+        }       
+        ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/lapack_connector.h:447:2: warning: void function is missing a return statement [-Wreturn-type]
+        }       
+        ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/lapack_connector.h:460:2: warning: void function is missing a return statement [-Wreturn-type]
+        }
+        ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/lapack_connector.h:469:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver.cpp:12:
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_io/read_input.h:27:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver.cpp:46:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver.cpp:105:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver.cpp:167:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver.cpp:184:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver.cpp:1:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/driver.h:4:
+In file included from /tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_cell/unitcell.h:4:
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_base/global_function.h:127:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/tmp/sw_gpu_closure_1145823/abacus-develop-3.9.0/source/module_basis/module_pw/pw_basis_big.h:365:33: note: in instantiation of function template specialization 'ModuleBase::GlobalFunc::ZEROS<int, int>' requested here
+        ModuleBase::GlobalFunc::ZEROS(this->numz, this->poolnproc);
+                                ^
+51 warnings generated.
+ninja: build stopped: subcommand failed.
+srun: error: f11r2n20: task 0: Exited with exit code 1
+srun: Terminating StepId=1145823.7

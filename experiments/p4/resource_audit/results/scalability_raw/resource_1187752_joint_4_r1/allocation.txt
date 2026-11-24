@@ -1,0 +1,31 @@
+JobId=1187752 JobName=sw_resource
+   UserId=scnethpc26111(115021) GroupId=scnethpc26111(115021) MCS_label=N/A
+   Priority=1116 Nice=0 Account=scnethpc26111 QOS=user_scnethpc26111
+   JobState=RUNNING Reason=None Dependency=(null)
+   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:00:01 TimeLimit=04:00:00 TimeMin=N/A
+   SubmitTime=2026-11-21T21:32:42 EligibleTime=2026-11-21T21:32:42
+   AccrueTime=2026-11-21T21:32:42
+   StartTime=2026-11-21T21:32:43 EndTime=2026-11-22T01:32:43 Deadline=N/A
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-11-21T21:32:43 Scheduler=Main
+   Partition=hx1hdnormal01 AllocNode:Sid=zz-login01:520372
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList=f13r3n09
+   BatchHost=f13r3n09
+   StepMgrEnabled=Yes
+   NumNodes=1 NumCPUs=1 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:*
+   ReqTRES=cpu=1,mem=3888M,node=1,billing=1,gres/dcu=4
+   AllocTRES=cpu=1,mem=3888M,node=1,billing=1,gres/dcu=1
+   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
+   MinCPUsNode=1 MinMemoryCPU=3888M MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null)
+   Command=/public/home/scnethpc26111/stageweave_resource/stageweave_resource/scripts/session_resource.sbatch
+   WorkDir=/public/home/scnethpc26111/stageweave_resource
+   StdErr=/public/home/scnethpc26111/stageweave_resource/resource_1187752.err
+   StdIn=/dev/null
+   StdOut=/public/home/scnethpc26111/stageweave_resource/resource_1187752.out
+   GresEnforceBind=Yes
+   TresPerNode=gres/dcu:4
+   
+

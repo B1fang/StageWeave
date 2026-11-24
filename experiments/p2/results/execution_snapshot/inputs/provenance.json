@@ -1,0 +1,8 @@
+{
+  "source": "P0/P1 real ABACUS-labelled Si2 initial two frames",
+  "construction": "exact 2x2x2 periodic tiling; extensive energy/virial multiplied by 8, forces tiled",
+  "atoms": 16,
+  "new_independent_labels": false,
+  "MD_models": "P0/P1 two distinct frozen models; not a converged potential",
+  "purpose": "mechanism/resource measurements only"
+}

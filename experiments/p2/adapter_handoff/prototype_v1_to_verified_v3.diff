@@ -1,0 +1,40 @@
+--- scripts/e3_driver.py
++++ scripts/e3_driver_v3.py
+@@ -6,9 +6,11 @@
+ from pathlib import Path
+ import numpy as np,dpdata
+ import dpgen.generator.run as d
+-root=Path(os.environ['P2_ROOT']);p0=Path(os.environ['SW_ROOT'])/'gpu_closure_1145823/case';base=Path.cwd();worker=root/'scripts/e3_native_worker.py';runs=[]
++root=Path(os.environ['P2_ROOT']);p0=Path(os.environ['SW_ROOT'])/'gpu_closure_1145823/case';base=Path.cwd();worker=root/'scripts/e3_native_worker_v3.py';runs=[json.loads((base.parent/'005/e3_execution.json').read_text())[0]]
+ # Scheduling is the only mode difference; all computation inputs are generated twice with identical RNG states.
+-for scheduling in ['native_barrier','ready_system']:
++# Reuse the untouched completed native reference, not the failed v2 controller.
++(base/'native_barrier').symlink_to('../005/native_barrier',target_is_directory=True)
++for scheduling in ['ready_system']:
+  case=base/scheduling;case.mkdir();os.chdir(case)
+  j=json.loads((p0/'param.json').read_text());j.update(init_data_prefix=str(root/'inputs'),init_data_sys=['data16'],init_batch_size=[2],sys_batch_size=[1,1],sys_configs_prefix=str(case),sys_configs=[['POSCAR0'],['POSCAR1']],fp_pp_path=str(p0/'pseudo'))
+  j['user_fp_params'].update(device='cpu',nbands=128)
+--- scripts/e3_native_worker.py
++++ scripts/e3_native_worker_v3.py
+@@ -24,7 +24,20 @@
+ elif mode in ['fp','plan_fp']:d.run_fp(0,j,m)
+ elif mode=='select':d.make_fp(0,j,m)
+ elif mode=='finalize':
+- d.post_model_devi(0,j,m);d.post_fp(0,j);d.make_train(1,j,m)
++ d.post_model_devi(0,j,m);d.post_fp(0,j)
++ # Deterministic dataset enumeration is a shared control-plane correction in
++ # BOTH modes. It matches the captured original native input exactly here.
++ original_glob=d.glob.glob;enumerations=[]
++ def ordered_training_data(pattern,*args,**kwargs):
++  result=original_glob(pattern,*args,**kwargs)
++  if str(pattern)=='iter.000000/02.fp/data.*':
++   result=sorted(result);enumerations.append({'pattern':str(pattern),'ordered_datasets':result})
++  return result
++ d.glob.glob=ordered_training_data
++ try:d.make_train(1,j,m)
++ finally:d.glob.glob=original_glob
++ assert enumerations and all(e['ordered_datasets']==['iter.000000/02.fp/data.000','iter.000000/02.fp/data.001'] for e in enumerations),enumerations
++ Path('training_dataset_order.json').write_text(json.dumps(enumerations,indent=2))
+  for stage in range(4,9):d.record_iter('record.dpgen',0,stage)
+  d.record_iter('record.dpgen',1,0)
+ else:raise ValueError(mode)

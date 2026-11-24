@@ -1,0 +1,301 @@
+Tue Nov 17 18:56:35 CST 2026
+/sys/fs/cgroup/memory/slurm/uid_115021/job_1146607/step_100
+memory.failcnt
+0
+memory.oom_control
+oom_kill_disable 0
+under_oom 0
+oom_kill 0
+memory.max_usage_in_bytes
+582598656
+memory.stat
+cache 0
+rss 270336
+rss_huge 0
+shmem 0
+mapped_file 0
+dirty 0
+writeback 0
+swap 0
+workingset_refault_anon 0
+workingset_refault_file 0
+workingset_activate_anon 0
+workingset_activate_file 0
+workingset_restore_anon 0
+workingset_restore_file 0
+workingset_nodereclaim 0
+pgpgin 99
+pgpgout 34
+pgfault 165
+pgmajfault 0
+inactive_anon 270336
+active_anon 0
+inactive_file 0
+active_file 0
+unevictable 0
+hierarchical_memory_limit 8589934592
+hierarchical_memsw_limit 8589934592
+total_cache 358060032
+total_rss 223686656
+total_rss_huge 123731968
+total_shmem 0
+total_mapped_file 104349696
+total_dirty 0
+total_writeback 0
+total_swap 0
+total_workingset_refault_anon 0
+total_workingset_refault_file 0
+total_workingset_activate_anon 0
+total_workingset_activate_file 0
+total_workingset_restore_anon 0
+total_workingset_restore_file 0
+total_workingset_nodereclaim 0
+total_pgpgin 118140
+total_pgpgout 6259
+total_pgfault 34419
+total_pgmajfault 66
+total_inactive_anon 223584256
+total_active_anon 0
+total_inactive_file 354545664
+total_active_file 3379200
+total_unevictable 0
+/sys/fs/cgroup/memory/slurm/uid_115021/job_1146607/step_101
+memory.failcnt
+0
+memory.oom_control
+oom_kill_disable 0
+under_oom 0
+oom_kill 0
+memory.max_usage_in_bytes
+1146880
+memory.stat
+cache 0
+rss 540672
+rss_huge 0
+shmem 0
+mapped_file 0
+dirty 0
+writeback 0
+swap 0
+workingset_refault_anon 0
+workingset_refault_file 0
+workingset_activate_anon 0
+workingset_activate_file 0
+workingset_restore_anon 0
+workingset_restore_file 0
+workingset_nodereclaim 0
+pgpgin 132
+pgpgout 0
+pgfault 132
+pgmajfault 0
+inactive_anon 540672
+active_anon 0
+inactive_file 0
+active_file 0
+unevictable 0
+hierarchical_memory_limit 1073741824
+hierarchical_memsw_limit 1073741824
+total_cache 0
+total_rss 946176
+total_rss_huge 0
+total_shmem 0
+total_mapped_file 0
+total_dirty 0
+total_writeback 0
+total_swap 0
+total_workingset_refault_anon 0
+total_workingset_refault_file 0
+total_workingset_activate_anon 0
+total_workingset_activate_file 0
+total_workingset_restore_anon 0
+total_workingset_restore_file 0
+total_workingset_nodereclaim 0
+total_pgpgin 759
+total_pgpgout 527
+total_pgfault 1683
+total_pgmajfault 0
+total_inactive_anon 946176
+total_active_anon 0
+total_inactive_file 0
+total_active_file 0
+total_unevictable 0
+/sys/fs/cgroup/memory/slurm/uid_115021/job_1146607/step_99
+memory.failcnt
+0
+memory.oom_control
+oom_kill_disable 0
+under_oom 0
+oom_kill 0
+memory.max_usage_in_bytes
+496619520
+memory.stat
+cache 0
+rss 405504
+rss_huge 0
+shmem 0
+mapped_file 0
+dirty 0
+writeback 0
+swap 0
+workingset_refault_anon 0
+workingset_refault_file 0
+workingset_activate_anon 0
+workingset_activate_file 0
+workingset_restore_anon 0
+workingset_restore_file 0
+workingset_nodereclaim 0
+pgpgin 99
+pgpgout 33
+pgfault 198
+pgmajfault 0
+inactive_anon 405504
+active_anon 0
+inactive_file 0
+active_file 0
+unevictable 0
+hierarchical_memory_limit 8589934592
+hierarchical_memsw_limit 8589934592
+total_cache 357924864
+total_rss 137756672
+total_rss_huge 52428800
+total_shmem 0
+total_mapped_file 104484864
+total_dirty 0
+total_writeback 0
+total_swap 0
+total_workingset_refault_anon 0
+total_workingset_refault_file 0
+total_workingset_activate_anon 0
+total_workingset_activate_file 0
+total_workingset_restore_anon 0
+total_workingset_restore_file 0
+total_workingset_nodereclaim 0
+total_pgpgin 116193
+total_pgpgout 7893
+total_pgfault 32505
+total_pgmajfault 66
+total_inactive_anon 137781248
+total_active_anon 0
+total_inactive_file 354951168
+total_active_file 3108864
+total_unevictable 0
+/sys/fs/cgroup/memory/slurm/uid_115021/job_1146607/step_batch
+memory.failcnt
+0
+memory.oom_control
+oom_kill_disable 0
+under_oom 0
+oom_kill 0
+memory.max_usage_in_bytes
+20830609408
+memory.stat
+cache 0
+rss 135168
+rss_huge 0
+shmem 0
+mapped_file 0
+dirty 0
+writeback 0
+swap 0
+workingset_refault_anon 0
+workingset_refault_file 0
+workingset_activate_anon 0
+workingset_activate_file 0
+workingset_restore_anon 0
+workingset_restore_file 0
+workingset_nodereclaim 0
+pgpgin 66
+pgpgout 0
+pgfault 132
+pgmajfault 0
+inactive_anon 135168
+active_anon 0
+inactive_file 0
+active_file 0
+unevictable 0
+hierarchical_memory_limit 42949672960
+hierarchical_memsw_limit 42949672960
+total_cache 20448890880
+total_rss 269037568
+total_rss_huge 2097152
+total_shmem 0
+total_mapped_file 72044544
+total_dirty 2433024
+total_writeback 2027520
+total_swap 0
+total_workingset_refault_anon 0
+total_workingset_refault_file 3108864
+total_workingset_activate_anon 0
+total_workingset_activate_file 405504
+total_workingset_restore_anon 0
+total_workingset_restore_file 405504
+total_workingset_nodereclaim 0
+total_pgpgin 15894021
+total_pgpgout 10843833
+total_pgfault 17148252
+total_pgmajfault 0
+total_inactive_anon 268865536
+total_active_anon 946176
+total_inactive_file 18305695744
+total_active_file 2141249536
+total_unevictable 0
+/sys/fs/cgroup/memory/slurm/uid_115021/job_1146607/step_extern
+memory.failcnt
+0
+memory.oom_control
+oom_kill_disable 0
+under_oom 0
+oom_kill 0
+memory.max_usage_in_bytes
+2027520
+memory.stat
+cache 0
+rss 675840
+rss_huge 0
+shmem 0
+mapped_file 0
+dirty 0
+writeback 0
+swap 0
+workingset_refault_anon 0
+workingset_refault_file 0
+workingset_activate_anon 0
+workingset_activate_file 0
+workingset_restore_anon 0
+workingset_restore_file 0
+workingset_nodereclaim 0
+pgpgin 924
+pgpgout 529
+pgfault 1056
+pgmajfault 0
+inactive_anon 405504
+active_anon 0
+inactive_file 0
+active_file 0
+unevictable 0
+hierarchical_memory_limit 42949672960
+hierarchical_memsw_limit 42949672960
+total_cache 0
+total_rss 675840
+total_rss_huge 0
+total_shmem 0
+total_mapped_file 0
+total_dirty 0
+total_writeback 0
+total_swap 0
+total_workingset_refault_anon 0
+total_workingset_refault_file 0
+total_workingset_activate_anon 0
+total_workingset_activate_file 0
+total_workingset_restore_anon 0
+total_workingset_restore_file 0
+total_workingset_nodereclaim 0
+total_pgpgin 924
+total_pgpgout 529
+total_pgfault 1056
+total_pgmajfault 0
+total_inactive_anon 405504
+total_active_anon 0
+total_inactive_file 0
+total_active_file 0
+total_unevictable 0

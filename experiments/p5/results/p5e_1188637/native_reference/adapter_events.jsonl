@@ -1,0 +1,16 @@
+{"time": 1795278397.120667, "kind": "operation_start", "mode": "make_train"}
+{"time": 1795278401.9916608, "kind": "operation_complete", "mode": "make_train"}
+{"time": 1795278401.993407, "kind": "operation_start", "mode": "train"}
+{"time": 1795278529.3974903, "kind": "operation_complete", "mode": "train"}
+{"time": 1795278529.401363, "kind": "operation_start", "mode": "post_train"}
+{"time": 1795278534.4619966, "kind": "operation_complete", "mode": "post_train"}
+{"time": 1795278534.4634793, "kind": "operation_start", "mode": "make_md"}
+{"time": 1795278539.6226318, "kind": "operation_complete", "mode": "make_md"}
+{"time": 1795278539.62434, "kind": "operation_start", "mode": "md"}
+{"time": 1795278667.8529158, "kind": "operation_complete", "mode": "md"}
+{"time": 1795278667.856726, "kind": "operation_start", "mode": "make_fp"}
+{"time": 1795278673.0275533, "kind": "operation_complete", "mode": "make_fp"}
+{"time": 1795278673.0288715, "kind": "operation_start", "mode": "fp"}
+{"time": 1795278709.7166705, "kind": "operation_complete", "mode": "fp"}
+{"time": 1795278709.717959, "kind": "operation_start", "mode": "post_fp"}
+{"time": 1795278715.027753, "kind": "operation_complete", "mode": "post_fp"}

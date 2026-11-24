@@ -1,0 +1,8 @@
+INFO:dpgen:system 000 candidate :      7 in      7 100.00 %
+INFO:dpgen:system 000 failed    :      0 in      7   0.00 %
+INFO:dpgen:system 000 accurate  :      0 in      7   0.00 %
+INFO:dpgen:system 000 accurate_ratio:   0.0000    thresholds: 1.0000 and 1.0000   eff. task min and max   -1    1   number of fp tasks:      1
+INFO:dpgen:system 001 candidate :    121 in    121 100.00 %
+INFO:dpgen:system 001 failed    :      0 in    121   0.00 %
+INFO:dpgen:system 001 accurate  :      0 in    121   0.00 %
+INFO:dpgen:system 001 accurate_ratio:   0.0000    thresholds: 1.0000 and 1.0000   eff. task min and max   -1    1   number of fp tasks:      1

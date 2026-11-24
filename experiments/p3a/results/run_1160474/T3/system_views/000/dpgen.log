@@ -1,0 +1,4 @@
+2026-11-18 20:42:30,524 - INFO : system 000 candidate :     14 in     14 100.00 %
+2026-11-18 20:42:30,527 - INFO : system 000 failed    :      0 in     14   0.00 %
+2026-11-18 20:42:30,527 - INFO : system 000 accurate  :      0 in     14   0.00 %
+2026-11-18 20:42:30,539 - INFO : system 000 accurate_ratio:   0.0000    thresholds: 1.0000 and 1.0000   eff. task min and max   -1    1   number of fp tasks:      1

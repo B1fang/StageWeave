@@ -1,0 +1,39 @@
+{
+  "time": "2026-11-17T19:20:26.544367",
+  "reason": "Full raw archive and historical uploads locally downloaded and SHA256 verified; immutable scientific results and P0/P1 retained",
+  "removed": [
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/e1_evidence_1146607.tar.gz",
+      "bytes": 40141606
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/e2_evidence_1146607.tar.gz",
+      "bytes": 74229024
+    },
+    {
+      "path": "/public/home/scnethpc26111/stageweave_p2/e3_first_attempt_1146607.tar.gz",
+      "bytes": 8966215
+    },
+    {
+      "path": "/public/home/scnethpc26111/p2_sources.tar.gz",
+      "bytes": 257429
+    },
+    {
+      "path": "/public/home/scnethpc26111/p2_adjusted.tar.gz",
+      "bytes": 253554
+    },
+    {
+      "path": "/public/home/scnethpc26111/p2_extra.tar.gz",
+      "bytes": 26536
+    },
+    {
+      "path": "/public/home/scnethpc26111/p2_prototype_sources.tar.gz",
+      "bytes": 8142
+    },
+    {
+      "path": "/public/home/scnethpc26111/p2_fp16_real_labels.tar.gz",
+      "bytes": 1750858
+    }
+  ],
+  "bytes_freed": 125633364
+}

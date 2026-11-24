@@ -1,0 +1,6 @@
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0curl: (6) Could not resolve host: pypi.org
+srun: error: f11r2n19: task 0: Exited with exit code 6
+srun: Terminating StepId=1135892.31
+network_probe_exit=6

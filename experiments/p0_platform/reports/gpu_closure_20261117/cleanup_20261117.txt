@@ -1,0 +1,6 @@
+Tue Nov 17 08:29:01 UTC 2026
+Removed incomplete shared cpu_runtime; retained cpu_runtime_v2.tar.gz as verified complete replacement.
+Incomplete cpu_runtime size from completed inventory: 127 MiB (du -sh).
+Shared incomplete runtime removal complete.
+Filesystem            Size  Used Avail Use% Mounted on
+scnet.hx:/mnt/public  450G  405G   46G  90% /public

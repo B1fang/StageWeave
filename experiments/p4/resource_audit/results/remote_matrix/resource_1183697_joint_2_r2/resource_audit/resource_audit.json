@@ -1,0 +1,877 @@
+{
+  "capacity": {
+    "cpus": 16,
+    "dcus": 2,
+    "memory_mib": 40960
+  },
+  "case": "/public/home/scnethpc26111/stageweave_resource/results/resource_1183697_joint_2_r2/stageweave",
+  "future_scopes": [
+    {
+      "depends_on": [
+        "iter0.md.system0"
+      ],
+      "expected_kind": "fp",
+      "id": "iter0.fp.system0",
+      "state": "completed",
+      "version": 36
+    },
+    {
+      "depends_on": [
+        "iter0.md.system1"
+      ],
+      "expected_kind": "fp",
+      "id": "iter0.fp.system1",
+      "state": "completed",
+      "version": 40
+    },
+    {
+      "depends_on": [
+        "iter0.md.system2"
+      ],
+      "expected_kind": "fp",
+      "id": "iter0.fp.system2",
+      "state": "completed",
+      "version": 44
+    },
+    {
+      "depends_on": [
+        "iter0.md.system3"
+      ],
+      "expected_kind": "fp",
+      "id": "iter0.fp.system3",
+      "state": "completed",
+      "version": 48
+    },
+    {
+      "depends_on": [
+        "iter0.md.system4"
+      ],
+      "expected_kind": "fp",
+      "id": "iter0.fp.system4",
+      "state": "completed",
+      "version": 52
+    },
+    {
+      "depends_on": [
+        "iter0.md.system5"
+      ],
+      "expected_kind": "fp",
+      "id": "iter0.fp.system5",
+      "state": "completed",
+      "version": 56
+    },
+    {
+      "depends_on": [
+        "iter0.md.system6"
+      ],
+      "expected_kind": "fp",
+      "id": "iter0.fp.system6",
+      "state": "completed",
+      "version": 60
+    },
+    {
+      "depends_on": [
+        "iter0.md.system7"
+      ],
+      "expected_kind": "fp",
+      "id": "iter0.fp.system7",
+      "state": "completed",
+      "version": 64
+    },
+    {
+      "depends_on": [
+        "iter0.train"
+      ],
+      "expected_kind": "md",
+      "id": "iter0.md.system0",
+      "state": "completed",
+      "version": 33
+    },
+    {
+      "depends_on": [
+        "iter0.train"
+      ],
+      "expected_kind": "md",
+      "id": "iter0.md.system1",
+      "state": "completed",
+      "version": 37
+    },
+    {
+      "depends_on": [
+        "iter0.train"
+      ],
+      "expected_kind": "md",
+      "id": "iter0.md.system2",
+      "state": "completed",
+      "version": 41
+    },
+    {
+      "depends_on": [
+        "iter0.train"
+      ],
+      "expected_kind": "md",
+      "id": "iter0.md.system3",
+      "state": "completed",
+      "version": 45
+    },
+    {
+      "depends_on": [
+        "iter0.train"
+      ],
+      "expected_kind": "md",
+      "id": "iter0.md.system4",
+      "state": "completed",
+      "version": 49
+    },
+    {
+      "depends_on": [
+        "iter0.train"
+      ],
+      "expected_kind": "md",
+      "id": "iter0.md.system5",
+      "state": "completed",
+      "version": 53
+    },
+    {
+      "depends_on": [
+        "iter0.train"
+      ],
+      "expected_kind": "md",
+      "id": "iter0.md.system6",
+      "state": "completed",
+      "version": 57
+    },
+    {
+      "depends_on": [
+        "iter0.train"
+      ],
+      "expected_kind": "md",
+      "id": "iter0.md.system7",
+      "state": "completed",
+      "version": 61
+    }
+  ],
+  "gpu_monitor": {
+    "interpretation": "diagnostic counter only; Slurm DCU reservation is not hardware utilization",
+    "max_hcu_use_pct": 73.8,
+    "max_vram_used_mib": 715.0,
+    "mean_hcu_use_pct": 0.029925187032418952,
+    "samples": 4010
+  },
+  "graph_version_final": 64,
+  "limitations": [
+    "P4 FIFO did not persist explicit selected/skipped/reason fields; ready sets are reconstructed.",
+    "CPU/DCU/memory values are scheduler reservations, not hardware counters.",
+    "The HCU monitor is reported separately and may be unavailable on the vendor stack."
+  ],
+  "max_immediately_launchable": 0,
+  "max_ready_count": 30,
+  "max_resource_blocked": 30,
+  "peak_reserved": {
+    "cpus": 16,
+    "dcus": 2,
+    "memory_mib": 40960
+  },
+  "ready_snapshot_count": 1851,
+  "reserved_fraction_time_weighted": {
+    "cpus": 0.9553925409279646,
+    "dcus": 0.933715601429402,
+    "memory_mib": 0.9553925409279646
+  },
+  "resource_integral": {
+    "cpus": 14658.824493408203,
+    "dcus": 1790.778729915619,
+    "memory_mib": 37526590.703125
+  },
+  "snapshot_category_seconds": {
+    "dag_limited_idle_conservative": 38.27629208564758,
+    "immediately_launchable_window": 14.068451404571533,
+    "resource_limited_ready_conservative": 787.9423179626465
+  },
+  "task_count": 42,
+  "task_counts": {
+    "fp": 8,
+    "md": 32,
+    "train": 2
+  },
+  "task_records": [
+    {
+      "finished_at": 1795223155.8403394,
+      "kind": "train",
+      "ready_at": 1795223084.1614387,
+      "ready_to_start_s": 0.0,
+      "resource_fit_at_ready": true,
+      "resource_wait_s_estimate": 0.0,
+      "resources": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.train",
+      "started_at": 1795223084.1614387,
+      "task_id": "iter0.train.000"
+    },
+    {
+      "finished_at": 1795223156.09976,
+      "kind": "train",
+      "ready_at": 1795223084.1614387,
+      "ready_to_start_s": 0.22934722900390625,
+      "resource_fit_at_ready": true,
+      "resource_wait_s_estimate": 0.0,
+      "resources": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.train",
+      "started_at": 1795223084.390786,
+      "task_id": "iter0.train.001"
+    },
+    {
+      "finished_at": 1795223226.6612697,
+      "kind": "md",
+      "ready_at": 1795223174.7029364,
+      "ready_to_start_s": 0.7153830528259277,
+      "resource_fit_at_ready": true,
+      "resource_wait_s_estimate": 0.0,
+      "resources": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.md.system0",
+      "started_at": 1795223175.4183195,
+      "task_id": "iter0.md.task.000.000000"
+    },
+    {
+      "finished_at": 1795223226.9509857,
+      "kind": "md",
+      "ready_at": 1795223174.7029364,
+      "ready_to_start_s": 0.9716184139251709,
+      "resource_fit_at_ready": true,
+      "resource_wait_s_estimate": 0.0,
+      "resources": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.md.system0",
+      "started_at": 1795223175.6745548,
+      "task_id": "iter0.md.task.000.000001"
+    },
+    {
+      "finished_at": 1795223278.9390998,
+      "kind": "md",
+      "ready_at": 1795223174.7029364,
+      "ready_to_start_s": 52.60988783836365,
+      "resource_fit_at_ready": true,
+      "resource_wait_s_estimate": 0.0,
+      "resources": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.md.system0",
+      "started_at": 1795223227.3128242,
+      "task_id": "iter0.md.task.000.000002"
+    },
+    {
+      "finished_at": 1795223279.183302,
+      "kind": "md",
+      "ready_at": 1795223174.7029364,
+      "ready_to_start_s": 52.83136749267578,
+      "resource_fit_at_ready": true,
+      "resource_wait_s_estimate": 0.0,
+      "resources": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.md.system0",
+      "started_at": 1795223227.534304,
+      "task_id": "iter0.md.task.000.000003"
+    },
+    {
+      "finished_at": 1795223331.3022108,
+      "kind": "md",
+      "ready_at": 1795223174.7029364,
+      "ready_to_start_s": 105.0891797542572,
+      "resource_fit_at_ready": true,
+      "resource_wait_s_estimate": 0.0,
+      "resources": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.md.system1",
+      "started_at": 1795223279.7921162,
+      "task_id": "iter0.md.task.001.000001"
+    },
+    {
+      "finished_at": 1795223332.5620098,
+      "kind": "md",
+      "ready_at": 1795223174.7029364,
+      "ready_to_start_s": 104.82987594604492,
+      "resource_fit_at_ready": true,
+      "resource_wait_s_estimate": 0.0,
+      "resources": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.md.system1",
+      "started_at": 1795223279.5328124,
+      "task_id": "iter0.md.task.001.000000"
+    },
+    {
+      "finished_at": 1795223337.4367733,
+      "kind": "fp",
+      "ready_at": 1795223291.9331093,
+      "ready_to_start_s": 39.66542983055115,
+      "resource_fit_at_ready": false,
+      "resource_wait_s_estimate": 39.66542983055115,
+      "resources": {
+        "cpus": 8,
+        "dcus": 0,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.fp.system0",
+      "started_at": 1795223331.598539,
+      "task_id": "iter0.fp.task.000.000000"
+    },
+    {
+      "finished_at": 1795223384.205162,
+      "kind": "md",
+      "ready_at": 1795223174.7029364,
+      "ready_to_start_s": 158.2410111427307,
+      "resource_fit_at_ready": true,
+      "resource_wait_s_estimate": 0.0,
+      "resources": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.md.system1",
+      "started_at": 1795223332.9439476,
+      "task_id": "iter0.md.task.001.000002"
+    },
+    {
+      "finished_at": 1795223389.3586192,
+      "kind": "md",
+      "ready_at": 1795223174.7029364,
+      "ready_to_start_s": 163.15065932273865,
+      "resource_fit_at_ready": true,
+      "resource_wait_s_estimate": 0.0,
+      "resources": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.md.system1",
+      "started_at": 1795223337.8535957,
+      "task_id": "iter0.md.task.001.000003"
+    },
+    {
+      "finished_at": 1795223435.5216336,
+      "kind": "md",
+      "ready_at": 1795223174.7029364,
+      "ready_to_start_s": 209.8240258693695,
+      "resource_fit_at_ready": true,
+      "resource_wait_s_estimate": 0.0,
+      "resources": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.md.system2",
+      "started_at": 1795223384.5269623,
+      "task_id": "iter0.md.task.002.000000"
+    },
+    {
+      "finished_at": 1795223440.8833199,
+      "kind": "md",
+      "ready_at": 1795223174.7029364,
+      "ready_to_start_s": 214.93045496940613,
+      "resource_fit_at_ready": true,
+      "resource_wait_s_estimate": 0.0,
+      "resources": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.md.system2",
+      "started_at": 1795223389.6333914,
+      "task_id": "iter0.md.task.002.000001"
+    },
+    {
+      "finished_at": 1795223441.1306572,
+      "kind": "fp",
+      "ready_at": 1795223401.0778573,
+      "ready_to_start_s": 34.692344665527344,
+      "resource_fit_at_ready": false,
+      "resource_wait_s_estimate": 34.692344665527344,
+      "resources": {
+        "cpus": 8,
+        "dcus": 0,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.fp.system1",
+      "started_at": 1795223435.770202,
+      "task_id": "iter0.fp.task.001.000000"
+    },
+    {
+      "finished_at": 1795223492.6791947,
+      "kind": "md",
+      "ready_at": 1795223174.7029364,
+      "ready_to_start_s": 266.71981620788574,
+      "resource_fit_at_ready": true,
+      "resource_wait_s_estimate": 0.0,
+      "resources": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.md.system2",
+      "started_at": 1795223441.4227526,
+      "task_id": "iter0.md.task.002.000002"
+    },
+    {
+      "finished_at": 1795223492.955541,
+      "kind": "md",
+      "ready_at": 1795223174.7029364,
+      "ready_to_start_s": 267.0044701099396,
+      "resource_fit_at_ready": true,
+      "resource_wait_s_estimate": 0.0,
+      "resources": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.md.system2",
+      "started_at": 1795223441.7074065,
+      "task_id": "iter0.md.task.002.000003"
+    },
+    {
+      "finished_at": 1795223544.5292318,
+      "kind": "md",
+      "ready_at": 1795223174.7029364,
+      "ready_to_start_s": 318.52888584136963,
+      "resource_fit_at_ready": true,
+      "resource_wait_s_estimate": 0.0,
+      "resources": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.md.system3",
+      "started_at": 1795223493.2318223,
+      "task_id": "iter0.md.task.003.000000"
+    },
+    {
+      "finished_at": 1795223544.7060373,
+      "kind": "md",
+      "ready_at": 1795223174.7029364,
+      "ready_to_start_s": 318.7786931991577,
+      "resource_fit_at_ready": true,
+      "resource_wait_s_estimate": 0.0,
+      "resources": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.md.system3",
+      "started_at": 1795223493.4816296,
+      "task_id": "iter0.md.task.003.000001"
+    },
+    {
+      "finished_at": 1795223550.4313128,
+      "kind": "fp",
+      "ready_at": 1795223505.2221227,
+      "ready_to_start_s": 39.8140013217926,
+      "resource_fit_at_ready": false,
+      "resource_wait_s_estimate": 39.8140013217926,
+      "resources": {
+        "cpus": 8,
+        "dcus": 0,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.fp.system2",
+      "started_at": 1795223545.036124,
+      "task_id": "iter0.fp.task.002.000000"
+    },
+    {
+      "finished_at": 1795223596.6941693,
+      "kind": "md",
+      "ready_at": 1795223174.7029364,
+      "ready_to_start_s": 370.6004264354706,
+      "resource_fit_at_ready": true,
+      "resource_wait_s_estimate": 0.0,
+      "resources": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.md.system3",
+      "started_at": 1795223545.3033628,
+      "task_id": "iter0.md.task.003.000002"
+    },
+    {
+      "finished_at": 1795223601.4686646,
+      "kind": "md",
+      "ready_at": 1795223174.7029364,
+      "ready_to_start_s": 375.9927225112915,
+      "resource_fit_at_ready": true,
+      "resource_wait_s_estimate": 0.0,
+      "resources": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.md.system3",
+      "started_at": 1795223550.695659,
+      "task_id": "iter0.md.task.003.000003"
+    },
+    {
+      "finished_at": 1795223648.0546837,
+      "kind": "md",
+      "ready_at": 1795223174.7029364,
+      "ready_to_start_s": 422.22787594795227,
+      "resource_fit_at_ready": true,
+      "resource_wait_s_estimate": 0.0,
+      "resources": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.md.system4",
+      "started_at": 1795223596.9308124,
+      "task_id": "iter0.md.task.004.000000"
+    },
+    {
+      "finished_at": 1795223653.1498024,
+      "kind": "md",
+      "ready_at": 1795223174.7029364,
+      "ready_to_start_s": 427.08381962776184,
+      "resource_fit_at_ready": true,
+      "resource_wait_s_estimate": 0.0,
+      "resources": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.md.system4",
+      "started_at": 1795223601.786756,
+      "task_id": "iter0.md.task.004.000001"
+    },
+    {
+      "finished_at": 1795223653.5191529,
+      "kind": "fp",
+      "ready_at": 1795223613.7153215,
+      "ready_to_start_s": 34.59265351295471,
+      "resource_fit_at_ready": false,
+      "resource_wait_s_estimate": 34.59265351295471,
+      "resources": {
+        "cpus": 8,
+        "dcus": 0,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.fp.system3",
+      "started_at": 1795223648.307975,
+      "task_id": "iter0.fp.task.003.000000"
+    },
+    {
+      "finished_at": 1795223704.9844694,
+      "kind": "md",
+      "ready_at": 1795223174.7029364,
+      "ready_to_start_s": 479.11275935173035,
+      "resource_fit_at_ready": true,
+      "resource_wait_s_estimate": 0.0,
+      "resources": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.md.system4",
+      "started_at": 1795223653.8156958,
+      "task_id": "iter0.md.task.004.000002"
+    },
+    {
+      "finished_at": 1795223705.1943674,
+      "kind": "md",
+      "ready_at": 1795223174.7029364,
+      "ready_to_start_s": 479.34207487106323,
+      "resource_fit_at_ready": true,
+      "resource_wait_s_estimate": 0.0,
+      "resources": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.md.system4",
+      "started_at": 1795223654.0450113,
+      "task_id": "iter0.md.task.004.000003"
+    },
+    {
+      "finished_at": 1795223756.6417892,
+      "kind": "md",
+      "ready_at": 1795223174.7029364,
+      "ready_to_start_s": 530.9701745510101,
+      "resource_fit_at_ready": true,
+      "resource_wait_s_estimate": 0.0,
+      "resources": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.md.system5",
+      "started_at": 1795223705.673111,
+      "task_id": "iter0.md.task.005.000001"
+    },
+    {
+      "finished_at": 1795223757.552948,
+      "kind": "md",
+      "ready_at": 1795223174.7029364,
+      "ready_to_start_s": 530.7516522407532,
+      "resource_fit_at_ready": true,
+      "resource_wait_s_estimate": 0.0,
+      "resources": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.md.system5",
+      "started_at": 1795223705.4545887,
+      "task_id": "iter0.md.task.005.000000"
+    },
+    {
+      "finished_at": 1795223761.8704643,
+      "kind": "fp",
+      "ready_at": 1795223717.3822467,
+      "ready_to_start_s": 39.54620718955994,
+      "resource_fit_at_ready": false,
+      "resource_wait_s_estimate": 39.54620718955994,
+      "resources": {
+        "cpus": 8,
+        "dcus": 0,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.fp.system4",
+      "started_at": 1795223756.928454,
+      "task_id": "iter0.fp.task.004.000000"
+    },
+    {
+      "finished_at": 1795223810.1110427,
+      "kind": "md",
+      "ready_at": 1795223174.7029364,
+      "ready_to_start_s": 583.1610589027405,
+      "resource_fit_at_ready": true,
+      "resource_wait_s_estimate": 0.0,
+      "resources": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.md.system5",
+      "started_at": 1795223757.8639953,
+      "task_id": "iter0.md.task.005.000002"
+    },
+    {
+      "finished_at": 1795223815.009787,
+      "kind": "md",
+      "ready_at": 1795223174.7029364,
+      "ready_to_start_s": 587.4278843402863,
+      "resource_fit_at_ready": true,
+      "resource_wait_s_estimate": 0.0,
+      "resources": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.md.system5",
+      "started_at": 1795223762.1308208,
+      "task_id": "iter0.md.task.005.000003"
+    },
+    {
+      "finished_at": 1795223862.7559257,
+      "kind": "md",
+      "ready_at": 1795223174.7029364,
+      "ready_to_start_s": 635.7197098731995,
+      "resource_fit_at_ready": true,
+      "resource_wait_s_estimate": 0.0,
+      "resources": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.md.system6",
+      "started_at": 1795223810.4226463,
+      "task_id": "iter0.md.task.006.000000"
+    },
+    {
+      "finished_at": 1795223867.7531512,
+      "kind": "md",
+      "ready_at": 1795223174.7029364,
+      "ready_to_start_s": 640.5898678302765,
+      "resource_fit_at_ready": true,
+      "resource_wait_s_estimate": 0.0,
+      "resources": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.md.system6",
+      "started_at": 1795223815.2928042,
+      "task_id": "iter0.md.task.006.000001"
+    },
+    {
+      "finished_at": 1795223868.1123037,
+      "kind": "fp",
+      "ready_at": 1795223827.0139465,
+      "ready_to_start_s": 36.011653661727905,
+      "resource_fit_at_ready": false,
+      "resource_wait_s_estimate": 36.011653661727905,
+      "resources": {
+        "cpus": 8,
+        "dcus": 0,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.fp.system5",
+      "started_at": 1795223863.0256002,
+      "task_id": "iter0.fp.task.005.000000"
+    },
+    {
+      "finished_at": 1795223919.3052816,
+      "kind": "md",
+      "ready_at": 1795223174.7029364,
+      "ready_to_start_s": 693.7391080856323,
+      "resource_fit_at_ready": true,
+      "resource_wait_s_estimate": 0.0,
+      "resources": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.md.system6",
+      "started_at": 1795223868.4420445,
+      "task_id": "iter0.md.task.006.000002"
+    },
+    {
+      "finished_at": 1795223920.987086,
+      "kind": "md",
+      "ready_at": 1795223174.7029364,
+      "ready_to_start_s": 693.9515352249146,
+      "resource_fit_at_ready": true,
+      "resource_wait_s_estimate": 0.0,
+      "resources": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.md.system6",
+      "started_at": 1795223868.6544716,
+      "task_id": "iter0.md.task.006.000003"
+    },
+    {
+      "finished_at": 1795223970.6628103,
+      "kind": "md",
+      "ready_at": 1795223174.7029364,
+      "ready_to_start_s": 744.8960161209106,
+      "resource_fit_at_ready": true,
+      "resource_wait_s_estimate": 0.0,
+      "resources": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.md.system7",
+      "started_at": 1795223919.5989525,
+      "task_id": "iter0.md.task.007.000000"
+    },
+    {
+      "finished_at": 1795223971.7634516,
+      "kind": "md",
+      "ready_at": 1795223174.7029364,
+      "ready_to_start_s": 746.526948928833,
+      "resource_fit_at_ready": true,
+      "resource_wait_s_estimate": 0.0,
+      "resources": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.md.system7",
+      "started_at": 1795223921.2298853,
+      "task_id": "iter0.md.task.007.000001"
+    },
+    {
+      "finished_at": 1795223975.933284,
+      "kind": "fp",
+      "ready_at": 1795223932.9148185,
+      "ready_to_start_s": 37.97422933578491,
+      "resource_fit_at_ready": false,
+      "resource_wait_s_estimate": 37.97422933578491,
+      "resources": {
+        "cpus": 8,
+        "dcus": 0,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.fp.system6",
+      "started_at": 1795223970.8890479,
+      "task_id": "iter0.fp.task.006.000000"
+    },
+    {
+      "finished_at": 1795224023.3721447,
+      "kind": "md",
+      "ready_at": 1795223174.7029364,
+      "ready_to_start_s": 797.2673797607422,
+      "resource_fit_at_ready": true,
+      "resource_wait_s_estimate": 0.0,
+      "resources": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.md.system7",
+      "started_at": 1795223971.9703162,
+      "task_id": "iter0.md.task.007.000002"
+    },
+    {
+      "finished_at": 1795224027.0248082,
+      "kind": "md",
+      "ready_at": 1795223174.7029364,
+      "ready_to_start_s": 801.4528362751007,
+      "resource_fit_at_ready": true,
+      "resource_wait_s_estimate": 0.0,
+      "resources": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.md.system7",
+      "started_at": 1795223976.1557727,
+      "task_id": "iter0.md.task.007.000003"
+    },
+    {
+      "finished_at": 1795224043.1144257,
+      "kind": "fp",
+      "ready_at": 1795224038.0895143,
+      "ready_to_start_s": 0.3285858631134033,
+      "resource_fit_at_ready": true,
+      "resource_wait_s_estimate": 0.0,
+      "resources": {
+        "cpus": 8,
+        "dcus": 0,
+        "memory_mib": 20480
+      },
+      "scope": "iter0.fp.system7",
+      "started_at": 1795224038.4181,
+      "task_id": "iter0.fp.task.007.000000"
+    }
+  ],
+  "task_work_seconds": {
+    "cpus": 14658.824493408203,
+    "dcus": 1790.778729915619,
+    "memory_mib": 37526590.703125
+  },
+  "wall_s": 958.9529869556427
+}

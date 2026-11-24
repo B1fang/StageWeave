@@ -1,0 +1,84 @@
+{
+  "allocation_id": "1188498",
+  "ledger": {
+    "capacity": {
+      "f13r3n06": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 16384
+      },
+      "f13r3n07": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 16384
+      }
+    },
+    "free": {
+      "f13r3n06": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 16384
+      },
+      "f13r3n07": {
+        "cpus": 8,
+        "dcus": 1,
+        "memory_mib": 16384
+      }
+    },
+    "reserved": {
+      "f13r3n06": {
+        "cpus": 0,
+        "dcus": 0,
+        "memory_mib": 0
+      },
+      "f13r3n07": {
+        "cpus": 0,
+        "dcus": 0,
+        "memory_mib": 0
+      }
+    },
+    "running_tasks": {}
+  },
+  "nodes": [
+    "f13r3n06",
+    "f13r3n07"
+  ],
+  "passed": true,
+  "placement": {
+    "nodes": [
+      "f13r3n06",
+      "f13r3n07"
+    ],
+    "request": {
+      "cpus_per_rank": 2,
+      "distributed": true,
+      "launcher": "mpi",
+      "nodes": 2,
+      "ranks_per_node": 2,
+      "resources": {
+        "cpus": 4,
+        "dcus": 0,
+        "memory_mib": 8192
+      },
+      "total_resources": {
+        "cpus": 8,
+        "dcus": 0,
+        "memory_mib": 16384
+      }
+    },
+    "resources_by_node": {
+      "f13r3n06": {
+        "cpus": 4,
+        "dcus": 0,
+        "memory_mib": 8192
+      },
+      "f13r3n07": {
+        "cpus": 4,
+        "dcus": 0,
+        "memory_mib": 8192
+      }
+    },
+    "task_id": "p5d.mpi.lammps"
+  },
+  "task_state": "succeeded"
+}

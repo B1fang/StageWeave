@@ -1,0 +1,72 @@
+2026-11-21 21:33:59,221 - INFO : check_all_finished: False
+2026-11-21 21:33:59,309 - INFO : job 30abb3e539ec35583b46971d75fd9cb49119996e was submitted; job_id is 722883
+2026-11-21 21:33:59,362 - INFO : job 9eb3904e5fc64aa304fadb7cf8b7fb51618b8768 was submitted; job_id is 722889
+2026-11-21 21:34:00,533 - INFO : job 30abb3e539ec35583b46971d75fd9cb49119996e 722883 terminated; fail_cout is 1; resubmitting job
+2026-11-21 21:34:00,590 - INFO : job 30abb3e539ec35583b46971d75fd9cb49119996e re-submit after terminated; new job_id is 722926
+2026-11-21 21:34:00,850 - INFO : job 30abb3e539ec35583b46971d75fd9cb49119996e job_id:722926 after re-submitting; the state now is <JobStatus.terminated: 4>
+2026-11-21 21:34:00,851 - INFO : job 30abb3e539ec35583b46971d75fd9cb49119996e 722926 terminated; fail_cout is 2; resubmitting job
+2026-11-21 21:34:00,892 - INFO : job 30abb3e539ec35583b46971d75fd9cb49119996e re-submit after terminated; new job_id is 722945
+2026-11-21 21:34:01,153 - INFO : job 30abb3e539ec35583b46971d75fd9cb49119996e job_id:722945 after re-submitting; the state now is <JobStatus.terminated: 4>
+2026-11-21 21:34:01,153 - INFO : job 30abb3e539ec35583b46971d75fd9cb49119996e 722945 terminated; fail_cout is 3; resubmitting job
+2026-11-21 21:34:01,194 - INFO : job 30abb3e539ec35583b46971d75fd9cb49119996e re-submit after terminated; new job_id is 722997
+2026-11-21 21:34:01,455 - INFO : job 30abb3e539ec35583b46971d75fd9cb49119996e job_id:722997 after re-submitting; the state now is <JobStatus.terminated: 4>
+2026-11-21 21:34:01,455 - INFO : job 30abb3e539ec35583b46971d75fd9cb49119996e 722997 terminated; fail_cout is 4; resubmitting job
+2026-11-21 21:34:01,480 - INFO : Downloaded error info for job 30abb3e539ec35583b46971d75fd9cb49119996e to /public/home/scnethpc26111/stageweave_resource/results/resource_1187752_joint_4_r1/native_reference/iter.000000/00.train/30abb3e539ec35583b46971d75fd9cb49119996e_last_err_file
+2026-11-21 21:34:01,481 - WARNING : Job 30abb3e539ec35583b46971d75fd9cb49119996e failed. Last error output:
+==> /public/home/scnethpc26111/stageweave_resource/results/resource_1187752_joint_4_r1/native_reference/dispatcher/train/0d129bb9a9db92add4f2549e84c944f1278d5147/001/train.log <==
+srun: error: Unable to create step for job 1187752: Memory required by task is not available
+srun: error: Unable to create step for job 1187752: Memory required by task is not available
+srun: error: Unable to create step for job 1187752: Memory required by task is not available
+srun: error: Unable to create step for job 1187752: Memory required by task is not available
+
+2026-11-21 21:34:01,486 - INFO : Downloaded error info for job 9eb3904e5fc64aa304fadb7cf8b7fb51618b8768 to /public/home/scnethpc26111/stageweave_resource/results/resource_1187752_joint_4_r1/native_reference/iter.000000/00.train/9eb3904e5fc64aa304fadb7cf8b7fb51618b8768_last_err_file
+2026-11-21 21:34:01,487 - WARNING : Job 9eb3904e5fc64aa304fadb7cf8b7fb51618b8768 failed. Last error output:
+==> /public/home/scnethpc26111/stageweave_resource/results/resource_1187752_joint_4_r1/native_reference/dispatcher/train/0d129bb9a9db92add4f2549e84c944f1278d5147/000/train.log <==
+srun: error: Unable to create step for job 1187752: Memory required by task is not available
+
+Traceback (most recent call last):
+  File "/tmp/sw_p0_1187752/site/dpdispatcher/submission.py", line 687, in handle_unexpected_submission_state
+    job.handle_unexpected_job_state()
+  File "/tmp/sw_p0_1187752/site/dpdispatcher/submission.py", line 1821, in handle_unexpected_job_state
+    self.handle_unexpected_job_state(
+  File "/tmp/sw_p0_1187752/site/dpdispatcher/submission.py", line 1821, in handle_unexpected_job_state
+    self.handle_unexpected_job_state(
+  File "/tmp/sw_p0_1187752/site/dpdispatcher/submission.py", line 1821, in handle_unexpected_job_state
+    self.handle_unexpected_job_state(
+  File "/tmp/sw_p0_1187752/site/dpdispatcher/submission.py", line 1804, in handle_unexpected_job_state
+    raise RuntimeError(err_msg)
+RuntimeError: job 30abb3e539ec35583b46971d75fd9cb49119996e 722997 failed 4 times.
+Possible remote error message: [31m==> /public/home/scnethpc26111/stageweave_resource/results/resource_1187752_joint_4_r1/native_reference/dispatcher/train/0d129bb9a9db92add4f2549e84c944f1278d5147/001/train.log <==
+srun: error: Unable to create step for job 1187752: Memory required by task is not available
+srun: error: Unable to create step for job 1187752: Memory required by task is not available
+srun: error: Unable to create step for job 1187752: Memory required by task is not available
+srun: error: Unable to create step for job 1187752: Memory required by task is not available
+[0m
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/public/home/scnethpc26111/stageweave_resource/stageweave_p4/scripts/control.py", line 22, in <module>
+    if mode in ['train','plan_train']:d.run_train(0,j,m)
+                                      ^^^^^^^^^^^^^^^^^^
+  File "/tmp/sw_p0_1187752/site/dpgen/generator/run.py", line 1497, in run_train
+    return run_train_dp(iter_index, jdata, mdata)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sw_p0_1187752/site/dpgen/generator/run.py", line 1764, in run_train_dp
+    submission.run_submission()
+  File "/tmp/sw_p0_1187752/site/dpdispatcher/submission.py", line 404, in run_submission
+    self.handle_unexpected_submission_state()
+  File "/tmp/sw_p0_1187752/site/dpdispatcher/submission.py", line 691, in handle_unexpected_submission_state
+    raise RuntimeError(
+RuntimeError: Failed while handling an unexpected submission state.
+Underlying job error: job 30abb3e539ec35583b46971d75fd9cb49119996e 722997 failed 4 times.
+Possible remote error message: [31m==> /public/home/scnethpc26111/stageweave_resource/results/resource_1187752_joint_4_r1/native_reference/dispatcher/train/0d129bb9a9db92add4f2549e84c944f1278d5147/001/train.log <==
+srun: error: Unable to create step for job 1187752: Memory required by task is not available
+srun: error: Unable to create step for job 1187752: Memory required by task is not available
+srun: error: Unable to create step for job 1187752: Memory required by task is not available
+srun: error: Unable to create step for job 1187752: Memory required by task is not available
+[0m
+Debug information: remote_root==/public/home/scnethpc26111/stageweave_resource/results/resource_1187752_joint_4_r1/native_reference/dispatcher/train/0d129bb9a9db92add4f2549e84c944f1278d5147.
+Debug information: submission_hash==0d129bb9a9db92add4f2549e84c944f1278d5147.
+Please check error messages above and in remote_root. The submission information is saved in /public/home/scnethpc26111/.dpdispatcher/submission/0d129bb9a9db92add4f2549e84c944f1278d5147.json.
+For further actions, run the following command with proper flags: dpdisp submission 0d129bb9a9db92add4f2549e84c944f1278d5147

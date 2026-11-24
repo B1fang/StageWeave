@@ -1,0 +1,11 @@
+{
+  "source": "actual P2 calibration job1146607 results/001/fp_cpu and fp_gpu, converged ABACUS Si16 SCF",
+  "frames": 2,
+  "distinct_geometries": 1,
+  "independent_ensemble": false,
+  "energies_ev": [
+    -1695.2154971,
+    -1695.2155016
+  ],
+  "derived_tiled_labels_used_in_final_training": false
+}

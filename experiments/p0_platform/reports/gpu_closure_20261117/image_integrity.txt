@@ -1,0 +1,1 @@
+/tmp/sw_gpu_closure_1145823/vendor.sqsh: OK

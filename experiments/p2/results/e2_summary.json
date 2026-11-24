@@ -1,0 +1,2724 @@
+{
+  "runs": [
+    {
+      "pair": [
+        "train",
+        "fp_cpu"
+      ],
+      "rep": 1,
+      "scheduling": "serial",
+      "start": 1794909263.415457,
+      "tasks": [
+        {
+          "kind": "train",
+          "step_launch": 1794909263.4402382,
+          "command": [
+            "srun",
+            "--exclusive",
+            "--exact",
+            "--mpi=none",
+            "-N1",
+            "-n1",
+            "-c4",
+            "--mem=8G",
+            "--gres=dcu:1",
+            "--cpu-bind=cores",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+            "train"
+          ],
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_1/serial/train",
+          "exit_code": 0,
+          "step_end": 1794909359.0115328
+        },
+        {
+          "kind": "fp_cpu",
+          "step_launch": 1794909359.0686517,
+          "command": [
+            "srun",
+            "--exclusive",
+            "--exact",
+            "--mpi=none",
+            "-N1",
+            "-n1",
+            "-c4",
+            "--mem=8G",
+            "--gres=none",
+            "--cpu-bind=cores",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+            "fp_cpu"
+          ],
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_1/serial/fp_cpu",
+          "exit_code": 0,
+          "step_end": 1794909449.1983964
+        }
+      ],
+      "end": 1794909449.1984222,
+      "e2e_s": 185.78296518325806,
+      "allocation_application_cpu_mean_cores": 1.01419416906249,
+      "allocation_application_cpu_percent_of_16": 6.338713556640563,
+      "allocation_dcu_use_mean_percent_across_two_cards": 0.37837837837837834,
+      "profile": {
+        "train": {
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_1/serial/train",
+          "kind": "train",
+          "exit_code": 0,
+          "wall_s": 94.64136457443237,
+          "compute_start": 1794909310.9256463,
+          "compute_end": 1794909354.8330688,
+          "compute_s": 43.90742254257202,
+          "compute_boundary": "DeepMD timestamped Start to train -> average training time",
+          "cpu_cores_mean": 1.0319737757694545,
+          "cpu_quota_percent_mean": 25.799344394236364,
+          "rss_peak_mib": 5597.05078125,
+          "gpu_use_mean": 3.1818181818181817,
+          "gpu_use_max": 38.8,
+          "gpu_memory_busy_mean": 1.0,
+          "vram_peak_mib": 614.0,
+          "cpu_samples": 73,
+          "gpu_samples": 44,
+          "affinity": [
+            48,
+            49,
+            50,
+            51
+          ],
+          "device_mask": {
+            "SLURM_JOB_ID": null,
+            "SLURM_STEP_ID": null,
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0",
+            "CUDA_VISIBLE_DEVICES": "0",
+            "OMP_NUM_THREADS": "1"
+          },
+          "cgroup": "13:cpuset:/slurm/uid_115021/job_1146607/step_43\n12:ioasids:/\n11:memory:/slurm/uid_115021/job_1146607/step_43/task_0\n10:freezer:/slurm/uid_115021/job_1146607/step_43\n9:rdma:/\n8:perf_event:/\n7:devices:/slurm/uid_115021/job_1146607/step_43/task_0\n6:hugetlb:/\n5:cpu,cpuacct:/slurm/uid_115021/job_1146607/step_43/task_0\n4:pids:/system.slice/slurmd.service\n3:net_cls,net_prio:/\n2:blkio:/system.slice/slurmd.service\n1:name=systemd:/system.slice/slurmd.service\n"
+        },
+        "fp_cpu": {
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_1/serial/fp_cpu",
+          "kind": "fp_cpu",
+          "exit_code": 0,
+          "wall_s": 89.53741383552551,
+          "compute_start": 1794909365.9146392,
+          "compute_end": 1794909448.8846393,
+          "compute_s": 82.97000002861023,
+          "compute_boundary": "sum of ABACUS printed SCF iteration TIME/s; excludes initialization; output-buffer uncertainty",
+          "cpu_cores_mean": 0.9900882957150497,
+          "cpu_quota_percent_mean": 24.752207392876244,
+          "rss_peak_mib": 333.71875,
+          "gpu_use_mean": null,
+          "gpu_use_max": null,
+          "gpu_memory_busy_mean": null,
+          "vram_peak_mib": null,
+          "cpu_samples": 138,
+          "gpu_samples": 0,
+          "affinity": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "device_mask": {
+            "SLURM_JOB_ID": null,
+            "SLURM_STEP_ID": null,
+            "HIP_VISIBLE_DEVICES": null,
+            "ROCR_VISIBLE_DEVICES": null,
+            "CUDA_VISIBLE_DEVICES": null,
+            "OMP_NUM_THREADS": "1"
+          },
+          "cgroup": "13:cpuset:/slurm/uid_115021/job_1146607/step_44\n12:ioasids:/\n11:memory:/slurm/uid_115021/job_1146607/step_44/task_0\n10:freezer:/slurm/uid_115021/job_1146607/step_44\n9:rdma:/\n8:perf_event:/\n7:devices:/slurm/uid_115021/job_1146607/step_44/task_0\n6:hugetlb:/\n5:cpu,cpuacct:/slurm/uid_115021/job_1146607/step_44/task_0\n4:pids:/system.slice/slurmd.service\n3:net_cls,net_prio:/\n2:blkio:/system.slice/slurmd.service\n1:name=systemd:/system.slice/slurmd.service\n"
+        }
+      },
+      "compute_overlap_s": 0,
+      "application_overlap_s": 0,
+      "compute_sum_s": 126.87742257118225,
+      "compute_union_s": 126.87742257118225
+    },
+    {
+      "pair": [
+        "train",
+        "fp_cpu"
+      ],
+      "rep": 1,
+      "scheduling": "colocate",
+      "start": 1794909449.210857,
+      "tasks": [
+        {
+          "kind": "fp_cpu",
+          "step_launch": 1794909449.2904077,
+          "command": [
+            "srun",
+            "--exclusive",
+            "--exact",
+            "--mpi=none",
+            "-N1",
+            "-n1",
+            "-c4",
+            "--mem=8G",
+            "--gres=none",
+            "--cpu-bind=cores",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+            "fp_cpu"
+          ],
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_1/colocate/fp_cpu",
+          "exit_code": 0,
+          "step_end": 1794909540.1599905
+        },
+        {
+          "kind": "train",
+          "step_launch": 1794909449.2360454,
+          "command": [
+            "srun",
+            "--exclusive",
+            "--exact",
+            "--mpi=none",
+            "-N1",
+            "-n1",
+            "-c4",
+            "--mem=8G",
+            "--gres=dcu:1",
+            "--cpu-bind=cores",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+            "train"
+          ],
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_1/colocate/train",
+          "exit_code": 0,
+          "step_end": 1794909545.06356
+        }
+      ],
+      "end": 1794909545.1637003,
+      "e2e_s": 95.95284342765808,
+      "allocation_application_cpu_mean_cores": 1.973052524938825,
+      "allocation_application_cpu_percent_of_16": 12.331578280867658,
+      "allocation_dcu_use_mean_percent_across_two_cards": 0.17447916666666666,
+      "profile": {
+        "fp_cpu": {
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_1/colocate/fp_cpu",
+          "kind": "fp_cpu",
+          "exit_code": 0,
+          "wall_s": 90.1552267074585,
+          "compute_start": 1794909456.1770782,
+          "compute_end": 1794909539.2270782,
+          "compute_s": 83.04999995231628,
+          "compute_boundary": "sum of ABACUS printed SCF iteration TIME/s; excludes initialization; output-buffer uncertainty",
+          "cpu_cores_mean": 0.9895519701598221,
+          "cpu_quota_percent_mean": 24.738799253995552,
+          "rss_peak_mib": 334.546875,
+          "gpu_use_mean": null,
+          "gpu_use_max": null,
+          "gpu_memory_busy_mean": null,
+          "vram_peak_mib": null,
+          "cpu_samples": 138,
+          "gpu_samples": 0,
+          "affinity": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "device_mask": {
+            "SLURM_JOB_ID": null,
+            "SLURM_STEP_ID": null,
+            "HIP_VISIBLE_DEVICES": null,
+            "ROCR_VISIBLE_DEVICES": null,
+            "CUDA_VISIBLE_DEVICES": null,
+            "OMP_NUM_THREADS": "1"
+          },
+          "cgroup": "13:cpuset:/slurm/uid_115021/job_1146607/step_46\n12:ioasids:/\n11:memory:/slurm/uid_115021/job_1146607/step_46/task_0\n10:freezer:/slurm/uid_115021/job_1146607/step_46\n9:rdma:/\n8:perf_event:/\n7:devices:/slurm/uid_115021/job_1146607/step_46/task_0\n6:hugetlb:/\n5:cpu,cpuacct:/slurm/uid_115021/job_1146607/step_46/task_0\n4:pids:/system.slice/slurmd.service\n3:net_cls,net_prio:/\n2:blkio:/system.slice/slurmd.service\n1:name=systemd:/system.slice/slurmd.service\n"
+        },
+        "train": {
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_1/colocate/train",
+          "kind": "train",
+          "exit_code": 0,
+          "wall_s": 94.8233551979065,
+          "compute_start": 1794909496.599444,
+          "compute_end": 1794909540.9020698,
+          "compute_s": 44.30262589454651,
+          "compute_boundary": "DeepMD timestamped Start to train -> average training time",
+          "cpu_cores_mean": 1.028631072362769,
+          "cpu_quota_percent_mean": 25.715776809069222,
+          "rss_peak_mib": 5600.0,
+          "gpu_use_mean": 0.7613636363636364,
+          "gpu_use_max": 13.8,
+          "gpu_memory_busy_mean": 1.0,
+          "vram_peak_mib": 614.0,
+          "cpu_samples": 74,
+          "gpu_samples": 44,
+          "affinity": [
+            48,
+            49,
+            50,
+            51
+          ],
+          "device_mask": {
+            "SLURM_JOB_ID": null,
+            "SLURM_STEP_ID": null,
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0",
+            "CUDA_VISIBLE_DEVICES": "0",
+            "OMP_NUM_THREADS": "1"
+          },
+          "cgroup": "13:cpuset:/slurm/uid_115021/job_1146607/step_45\n12:ioasids:/\n11:memory:/slurm/uid_115021/job_1146607/step_45/task_0\n10:freezer:/slurm/uid_115021/job_1146607/step_45\n9:rdma:/\n8:perf_event:/\n7:devices:/slurm/uid_115021/job_1146607/step_45/task_0\n6:hugetlb:/\n5:cpu,cpuacct:/slurm/uid_115021/job_1146607/step_45/task_0\n4:pids:/system.slice/slurmd.service\n3:net_cls,net_prio:/\n2:blkio:/system.slice/slurmd.service\n1:name=systemd:/system.slice/slurmd.service\n"
+        }
+      },
+      "compute_overlap_s": 42.62763428688049,
+      "application_overlap_s": 90.1552267074585,
+      "compute_sum_s": 127.3526258468628,
+      "compute_union_s": 84.7249915599823
+    },
+    {
+      "pair": [
+        "train",
+        "fp_cpu"
+      ],
+      "rep": 2,
+      "scheduling": "colocate",
+      "start": 1794909545.1808689,
+      "tasks": [
+        {
+          "kind": "fp_cpu",
+          "step_launch": 1794909545.2566502,
+          "command": [
+            "srun",
+            "--exclusive",
+            "--exact",
+            "--mpi=none",
+            "-N1",
+            "-n1",
+            "-c4",
+            "--mem=8G",
+            "--gres=none",
+            "--cpu-bind=cores",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+            "fp_cpu"
+          ],
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_2/colocate/fp_cpu",
+          "exit_code": 0,
+          "step_end": 1794909635.724128
+        },
+        {
+          "kind": "train",
+          "step_launch": 1794909545.2028246,
+          "command": [
+            "srun",
+            "--exclusive",
+            "--exact",
+            "--mpi=none",
+            "-N1",
+            "-n1",
+            "-c4",
+            "--mem=8G",
+            "--gres=dcu:1",
+            "--cpu-bind=cores",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+            "train"
+          ],
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_2/colocate/train",
+          "exit_code": 0,
+          "step_end": 1794909641.1281226
+        }
+      ],
+      "end": 1794909641.2282596,
+      "e2e_s": 96.0473906993866,
+      "allocation_application_cpu_mean_cores": 1.969027983195469,
+      "allocation_application_cpu_percent_of_16": 12.30642489497168,
+      "allocation_dcu_use_mean_percent_across_two_cards": 0.765625,
+      "profile": {
+        "fp_cpu": {
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_2/colocate/fp_cpu",
+          "kind": "fp_cpu",
+          "exit_code": 0,
+          "wall_s": 89.8609893321991,
+          "compute_start": 1794909552.0322125,
+          "compute_end": 1794909635.2622125,
+          "compute_s": 83.23000001907349,
+          "compute_boundary": "sum of ABACUS printed SCF iteration TIME/s; excludes initialization; output-buffer uncertainty",
+          "cpu_cores_mean": 0.9896260404781383,
+          "cpu_quota_percent_mean": 24.740651011953457,
+          "rss_peak_mib": 332.69921875,
+          "gpu_use_mean": null,
+          "gpu_use_max": null,
+          "gpu_memory_busy_mean": null,
+          "vram_peak_mib": null,
+          "cpu_samples": 138,
+          "gpu_samples": 0,
+          "affinity": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "device_mask": {
+            "SLURM_JOB_ID": null,
+            "SLURM_STEP_ID": null,
+            "HIP_VISIBLE_DEVICES": null,
+            "ROCR_VISIBLE_DEVICES": null,
+            "CUDA_VISIBLE_DEVICES": null,
+            "OMP_NUM_THREADS": "1"
+          },
+          "cgroup": "13:cpuset:/slurm/uid_115021/job_1146607/step_48\n12:ioasids:/\n11:memory:/slurm/uid_115021/job_1146607/step_48/task_0\n10:freezer:/slurm/uid_115021/job_1146607/step_48\n9:rdma:/\n8:perf_event:/\n7:devices:/slurm/uid_115021/job_1146607/step_48/task_0\n6:hugetlb:/\n5:cpu,cpuacct:/slurm/uid_115021/job_1146607/step_48/task_0\n4:pids:/system.slice/slurmd.service\n3:net_cls,net_prio:/\n2:blkio:/system.slice/slurmd.service\n1:name=systemd:/system.slice/slurmd.service\n"
+        },
+        "train": {
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_2/colocate/train",
+          "kind": "train",
+          "exit_code": 0,
+          "wall_s": 94.90563297271729,
+          "compute_start": 1794909592.601119,
+          "compute_end": 1794909636.9502022,
+          "compute_s": 44.34908318519592,
+          "compute_boundary": "DeepMD timestamped Start to train -> average training time",
+          "cpu_cores_mean": 1.028112787845169,
+          "cpu_quota_percent_mean": 25.702819696129225,
+          "rss_peak_mib": 5611.15234375,
+          "gpu_use_mean": 3.340909090909091,
+          "gpu_use_max": 17.5,
+          "gpu_memory_busy_mean": 1.0,
+          "vram_peak_mib": 614.0,
+          "cpu_samples": 74,
+          "gpu_samples": 44,
+          "affinity": [
+            48,
+            49,
+            50,
+            51
+          ],
+          "device_mask": {
+            "SLURM_JOB_ID": null,
+            "SLURM_STEP_ID": null,
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0",
+            "CUDA_VISIBLE_DEVICES": "0",
+            "OMP_NUM_THREADS": "1"
+          },
+          "cgroup": "13:cpuset:/slurm/uid_115021/job_1146607/step_47\n12:ioasids:/\n11:memory:/slurm/uid_115021/job_1146607/step_47/task_0\n10:freezer:/slurm/uid_115021/job_1146607/step_47\n9:rdma:/\n8:perf_event:/\n7:devices:/slurm/uid_115021/job_1146607/step_47/task_0\n6:hugetlb:/\n5:cpu,cpuacct:/slurm/uid_115021/job_1146607/step_47/task_0\n4:pids:/system.slice/slurmd.service\n3:net_cls,net_prio:/\n2:blkio:/system.slice/slurmd.service\n1:name=systemd:/system.slice/slurmd.service\n"
+        }
+      },
+      "compute_overlap_s": 42.66109347343445,
+      "application_overlap_s": 89.8609893321991,
+      "compute_sum_s": 127.57908320426941,
+      "compute_union_s": 84.91798973083496
+    },
+    {
+      "pair": [
+        "train",
+        "fp_cpu"
+      ],
+      "rep": 2,
+      "scheduling": "serial",
+      "start": 1794909641.2404752,
+      "tasks": [
+        {
+          "kind": "train",
+          "step_launch": 1794909641.2648985,
+          "command": [
+            "srun",
+            "--exclusive",
+            "--exact",
+            "--mpi=none",
+            "-N1",
+            "-n1",
+            "-c4",
+            "--mem=8G",
+            "--gres=dcu:1",
+            "--cpu-bind=cores",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+            "train"
+          ],
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_2/serial/train",
+          "exit_code": 0,
+          "step_end": 1794909736.8027442
+        },
+        {
+          "kind": "fp_cpu",
+          "step_launch": 1794909736.8606746,
+          "command": [
+            "srun",
+            "--exclusive",
+            "--exact",
+            "--mpi=none",
+            "-N1",
+            "-n1",
+            "-c4",
+            "--mem=8G",
+            "--gres=none",
+            "--cpu-bind=cores",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+            "fp_cpu"
+          ],
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_2/serial/fp_cpu",
+          "exit_code": 0,
+          "step_end": 1794909827.0005991
+        }
+      ],
+      "end": 1794909827.0006263,
+      "e2e_s": 185.7601511478424,
+      "allocation_application_cpu_mean_cores": 1.0142648939279155,
+      "allocation_application_cpu_percent_of_16": 6.339155587049472,
+      "allocation_dcu_use_mean_percent_across_two_cards": 0.278494623655914,
+      "profile": {
+        "train": {
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_2/serial/train",
+          "kind": "train",
+          "exit_code": 0,
+          "wall_s": 94.59141325950623,
+          "compute_start": 1794909688.829703,
+          "compute_end": 1794909732.7493002,
+          "compute_s": 43.919597148895264,
+          "compute_boundary": "DeepMD timestamped Start to train -> average training time",
+          "cpu_cores_mean": 1.0315358037715618,
+          "cpu_quota_percent_mean": 25.788395094289047,
+          "rss_peak_mib": 5593.53515625,
+          "gpu_use_mean": 2.3545454545454545,
+          "gpu_use_max": 31.2,
+          "gpu_memory_busy_mean": 1.0,
+          "vram_peak_mib": 614.0,
+          "cpu_samples": 73,
+          "gpu_samples": 44,
+          "affinity": [
+            48,
+            49,
+            50,
+            51
+          ],
+          "device_mask": {
+            "SLURM_JOB_ID": null,
+            "SLURM_STEP_ID": null,
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0",
+            "CUDA_VISIBLE_DEVICES": "0",
+            "OMP_NUM_THREADS": "1"
+          },
+          "cgroup": "13:cpuset:/slurm/uid_115021/job_1146607/step_49\n12:ioasids:/\n11:memory:/slurm/uid_115021/job_1146607/step_49/task_0\n10:freezer:/slurm/uid_115021/job_1146607/step_49\n9:rdma:/\n8:perf_event:/\n7:devices:/slurm/uid_115021/job_1146607/step_49/task_0\n6:hugetlb:/\n5:cpu,cpuacct:/slurm/uid_115021/job_1146607/step_49/task_0\n4:pids:/system.slice/slurmd.service\n3:net_cls,net_prio:/\n2:blkio:/system.slice/slurmd.service\n1:name=systemd:/system.slice/slurmd.service\n"
+        },
+        "fp_cpu": {
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_2/serial/fp_cpu",
+          "kind": "fp_cpu",
+          "exit_code": 0,
+          "wall_s": 89.52835059165955,
+          "compute_start": 1794909743.7117395,
+          "compute_end": 1794909826.3017395,
+          "compute_s": 82.58999991416931,
+          "compute_boundary": "sum of ABACUS printed SCF iteration TIME/s; excludes initialization; output-buffer uncertainty",
+          "cpu_cores_mean": 0.9904107910554726,
+          "cpu_quota_percent_mean": 24.760269776386814,
+          "rss_peak_mib": 333.4140625,
+          "gpu_use_mean": null,
+          "gpu_use_max": null,
+          "gpu_memory_busy_mean": null,
+          "vram_peak_mib": null,
+          "cpu_samples": 137,
+          "gpu_samples": 0,
+          "affinity": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "device_mask": {
+            "SLURM_JOB_ID": null,
+            "SLURM_STEP_ID": null,
+            "HIP_VISIBLE_DEVICES": null,
+            "ROCR_VISIBLE_DEVICES": null,
+            "CUDA_VISIBLE_DEVICES": null,
+            "OMP_NUM_THREADS": "1"
+          },
+          "cgroup": "13:cpuset:/slurm/uid_115021/job_1146607/step_50\n12:ioasids:/\n11:memory:/slurm/uid_115021/job_1146607/step_50/task_0\n10:freezer:/slurm/uid_115021/job_1146607/step_50\n9:rdma:/\n8:perf_event:/\n7:devices:/slurm/uid_115021/job_1146607/step_50/task_0\n6:hugetlb:/\n5:cpu,cpuacct:/slurm/uid_115021/job_1146607/step_50/task_0\n4:pids:/system.slice/slurmd.service\n3:net_cls,net_prio:/\n2:blkio:/system.slice/slurmd.service\n1:name=systemd:/system.slice/slurmd.service\n"
+        }
+      },
+      "compute_overlap_s": 0,
+      "application_overlap_s": 0,
+      "compute_sum_s": 126.50959706306458,
+      "compute_union_s": 126.50959706306458
+    },
+    {
+      "pair": [
+        "train",
+        "fp_cpu"
+      ],
+      "rep": 3,
+      "scheduling": "serial",
+      "start": 1794909827.0189207,
+      "tasks": [
+        {
+          "kind": "train",
+          "step_launch": 1794909827.0450742,
+          "command": [
+            "srun",
+            "--exclusive",
+            "--exact",
+            "--mpi=none",
+            "-N1",
+            "-n1",
+            "-c4",
+            "--mem=8G",
+            "--gres=dcu:1",
+            "--cpu-bind=cores",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+            "train"
+          ],
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_3/serial/train",
+          "exit_code": 0,
+          "step_end": 1794909922.1385014
+        },
+        {
+          "kind": "fp_cpu",
+          "step_launch": 1794909922.2047727,
+          "command": [
+            "srun",
+            "--exclusive",
+            "--exact",
+            "--mpi=none",
+            "-N1",
+            "-n1",
+            "-c4",
+            "--mem=8G",
+            "--gres=none",
+            "--cpu-bind=cores",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+            "fp_cpu"
+          ],
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_3/serial/fp_cpu",
+          "exit_code": 0,
+          "step_end": 1794910012.4758458
+        }
+      ],
+      "end": 1794910012.4758737,
+      "e2e_s": 185.45695304870605,
+      "allocation_application_cpu_mean_cores": 1.016462294355132,
+      "allocation_application_cpu_percent_of_16": 6.352889339719576,
+      "allocation_dcu_use_mean_percent_across_two_cards": 0.20567567567567568,
+      "profile": {
+        "train": {
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_3/serial/train",
+          "kind": "train",
+          "exit_code": 0,
+          "wall_s": 94.17804312705994,
+          "compute_start": 1794909874.1431084,
+          "compute_end": 1794909918.1396093,
+          "compute_s": 43.996500968933105,
+          "compute_boundary": "DeepMD timestamped Start to train -> average training time",
+          "cpu_cores_mean": 1.0321004573682737,
+          "cpu_quota_percent_mean": 25.802511434206846,
+          "rss_peak_mib": 5593.83984375,
+          "gpu_use_mean": 1.7295454545454545,
+          "gpu_use_max": 12.5,
+          "gpu_memory_busy_mean": 1.0,
+          "vram_peak_mib": 614.0,
+          "cpu_samples": 73,
+          "gpu_samples": 44,
+          "affinity": [
+            48,
+            49,
+            50,
+            51
+          ],
+          "device_mask": {
+            "SLURM_JOB_ID": null,
+            "SLURM_STEP_ID": null,
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0",
+            "CUDA_VISIBLE_DEVICES": "0",
+            "OMP_NUM_THREADS": "1"
+          },
+          "cgroup": "13:cpuset:/slurm/uid_115021/job_1146607/step_51\n12:ioasids:/\n11:memory:/slurm/uid_115021/job_1146607/step_51/task_0\n10:freezer:/slurm/uid_115021/job_1146607/step_51\n9:rdma:/\n8:perf_event:/\n7:devices:/slurm/uid_115021/job_1146607/step_51/task_0\n6:hugetlb:/\n5:cpu,cpuacct:/slurm/uid_115021/job_1146607/step_51/task_0\n4:pids:/system.slice/slurmd.service\n3:net_cls,net_prio:/\n2:blkio:/system.slice/slurmd.service\n1:name=systemd:/system.slice/slurmd.service\n"
+        },
+        "fp_cpu": {
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_3/serial/fp_cpu",
+          "kind": "fp_cpu",
+          "exit_code": 0,
+          "wall_s": 89.66712522506714,
+          "compute_start": 1794909929.0343752,
+          "compute_end": 1794910012.0843751,
+          "compute_s": 83.04999995231628,
+          "compute_boundary": "sum of ABACUS printed SCF iteration TIME/s; excludes initialization; output-buffer uncertainty",
+          "cpu_cores_mean": 0.9901174431093638,
+          "cpu_quota_percent_mean": 24.752936077734095,
+          "rss_peak_mib": 332.0625,
+          "gpu_use_mean": null,
+          "gpu_use_max": null,
+          "gpu_memory_busy_mean": null,
+          "vram_peak_mib": null,
+          "cpu_samples": 138,
+          "gpu_samples": 0,
+          "affinity": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "device_mask": {
+            "SLURM_JOB_ID": null,
+            "SLURM_STEP_ID": null,
+            "HIP_VISIBLE_DEVICES": null,
+            "ROCR_VISIBLE_DEVICES": null,
+            "CUDA_VISIBLE_DEVICES": null,
+            "OMP_NUM_THREADS": "1"
+          },
+          "cgroup": "13:cpuset:/slurm/uid_115021/job_1146607/step_52\n12:ioasids:/\n11:memory:/slurm/uid_115021/job_1146607/step_52/task_0\n10:freezer:/slurm/uid_115021/job_1146607/step_52\n9:rdma:/\n8:perf_event:/\n7:devices:/slurm/uid_115021/job_1146607/step_52/task_0\n6:hugetlb:/\n5:cpu,cpuacct:/slurm/uid_115021/job_1146607/step_52/task_0\n4:pids:/system.slice/slurmd.service\n3:net_cls,net_prio:/\n2:blkio:/system.slice/slurmd.service\n1:name=systemd:/system.slice/slurmd.service\n"
+        }
+      },
+      "compute_overlap_s": 0,
+      "application_overlap_s": 0,
+      "compute_sum_s": 127.04650092124939,
+      "compute_union_s": 127.04650092124939
+    },
+    {
+      "pair": [
+        "train",
+        "fp_cpu"
+      ],
+      "rep": 3,
+      "scheduling": "colocate",
+      "start": 1794910012.4902859,
+      "tasks": [
+        {
+          "kind": "fp_cpu",
+          "step_launch": 1794910012.5746894,
+          "command": [
+            "srun",
+            "--exclusive",
+            "--exact",
+            "--mpi=none",
+            "-N1",
+            "-n1",
+            "-c4",
+            "--mem=8G",
+            "--gres=none",
+            "--cpu-bind=cores",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+            "fp_cpu"
+          ],
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_3/colocate/fp_cpu",
+          "exit_code": 0,
+          "step_end": 1794910103.149443
+        },
+        {
+          "kind": "train",
+          "step_launch": 1794910012.5153792,
+          "command": [
+            "srun",
+            "--exclusive",
+            "--exact",
+            "--mpi=none",
+            "-N1",
+            "-n1",
+            "-c4",
+            "--mem=8G",
+            "--gres=dcu:1",
+            "--cpu-bind=cores",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+            "train"
+          ],
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_3/colocate/train",
+          "exit_code": 0,
+          "step_end": 1794910108.153238
+        }
+      ],
+      "end": 1794910108.2533681,
+      "e2e_s": 95.76308226585388,
+      "allocation_application_cpu_mean_cores": 1.9723675923007455,
+      "allocation_application_cpu_percent_of_16": 12.327297451879659,
+      "allocation_dcu_use_mean_percent_across_two_cards": 0.4859375,
+      "profile": {
+        "fp_cpu": {
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_3/colocate/fp_cpu",
+          "kind": "fp_cpu",
+          "exit_code": 0,
+          "wall_s": 89.91452431678772,
+          "compute_start": 1794910019.4444797,
+          "compute_end": 1794910102.4744797,
+          "compute_s": 83.02999997138977,
+          "compute_boundary": "sum of ABACUS printed SCF iteration TIME/s; excludes initialization; output-buffer uncertainty",
+          "cpu_cores_mean": 0.989657628081056,
+          "cpu_quota_percent_mean": 24.7414407020264,
+          "rss_peak_mib": 334.8125,
+          "gpu_use_mean": null,
+          "gpu_use_max": null,
+          "gpu_memory_busy_mean": null,
+          "vram_peak_mib": null,
+          "cpu_samples": 139,
+          "gpu_samples": 0,
+          "affinity": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "device_mask": {
+            "SLURM_JOB_ID": null,
+            "SLURM_STEP_ID": null,
+            "HIP_VISIBLE_DEVICES": null,
+            "ROCR_VISIBLE_DEVICES": null,
+            "CUDA_VISIBLE_DEVICES": null,
+            "OMP_NUM_THREADS": "1"
+          },
+          "cgroup": "13:cpuset:/slurm/uid_115021/job_1146607/step_55\n12:ioasids:/\n11:memory:/slurm/uid_115021/job_1146607/step_55/task_0\n10:freezer:/slurm/uid_115021/job_1146607/step_55\n9:rdma:/\n8:perf_event:/\n7:devices:/slurm/uid_115021/job_1146607/step_55/task_0\n6:hugetlb:/\n5:cpu,cpuacct:/slurm/uid_115021/job_1146607/step_55/task_0\n4:pids:/system.slice/slurmd.service\n3:net_cls,net_prio:/\n2:blkio:/system.slice/slurmd.service\n1:name=systemd:/system.slice/slurmd.service\n"
+        },
+        "train": {
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_3/colocate/train",
+          "kind": "train",
+          "exit_code": 0,
+          "wall_s": 94.70761775970459,
+          "compute_start": 1794910059.8882384,
+          "compute_end": 1794910103.7707157,
+          "compute_s": 43.88247728347778,
+          "compute_boundary": "DeepMD timestamped Start to train -> average training time",
+          "cpu_cores_mean": 1.0320389164029602,
+          "cpu_quota_percent_mean": 25.800972910074005,
+          "rss_peak_mib": 5591.75390625,
+          "gpu_use_mean": 2.1204545454545456,
+          "gpu_use_max": 11.2,
+          "gpu_memory_busy_mean": 1.0,
+          "vram_peak_mib": 614.0,
+          "cpu_samples": 73,
+          "gpu_samples": 44,
+          "affinity": [
+            48,
+            49,
+            50,
+            51
+          ],
+          "device_mask": {
+            "SLURM_JOB_ID": null,
+            "SLURM_STEP_ID": null,
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0",
+            "CUDA_VISIBLE_DEVICES": "0",
+            "OMP_NUM_THREADS": "1"
+          },
+          "cgroup": "13:cpuset:/slurm/uid_115021/job_1146607/step_54\n12:ioasids:/\n11:memory:/slurm/uid_115021/job_1146607/step_54/task_0\n10:freezer:/slurm/uid_115021/job_1146607/step_54\n9:rdma:/\n8:perf_event:/\n7:devices:/slurm/uid_115021/job_1146607/step_54/task_0\n6:hugetlb:/\n5:cpu,cpuacct:/slurm/uid_115021/job_1146607/step_54/task_0\n4:pids:/system.slice/slurmd.service\n3:net_cls,net_prio:/\n2:blkio:/system.slice/slurmd.service\n1:name=systemd:/system.slice/slurmd.service\n"
+        }
+      },
+      "compute_overlap_s": 42.586241245269775,
+      "application_overlap_s": 89.91452431678772,
+      "compute_sum_s": 126.91247725486755,
+      "compute_union_s": 84.32623600959778
+    },
+    {
+      "pair": [
+        "md",
+        "fp_cpu"
+      ],
+      "rep": 1,
+      "scheduling": "serial",
+      "start": 1794910108.274779,
+      "tasks": [
+        {
+          "kind": "md",
+          "step_launch": 1794910108.3209238,
+          "command": [
+            "srun",
+            "--exclusive",
+            "--exact",
+            "--mpi=none",
+            "-N1",
+            "-n1",
+            "-c4",
+            "--mem=8G",
+            "--gres=dcu:1",
+            "--cpu-bind=cores",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+            "md"
+          ],
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_1/serial/md",
+          "exit_code": 0,
+          "step_end": 1794910166.1555715
+        },
+        {
+          "kind": "fp_cpu",
+          "step_launch": 1794910166.2107217,
+          "command": [
+            "srun",
+            "--exclusive",
+            "--exact",
+            "--mpi=none",
+            "-N1",
+            "-n1",
+            "-c4",
+            "--mem=8G",
+            "--gres=none",
+            "--cpu-bind=cores",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+            "fp_cpu"
+          ],
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_1/serial/fp_cpu",
+          "exit_code": 0,
+          "step_end": 1794910256.656749
+        }
+      ],
+      "end": 1794910256.6567736,
+      "e2e_s": 148.3819944858551,
+      "allocation_application_cpu_mean_cores": 1.0088151228771203,
+      "allocation_application_cpu_percent_of_16": 6.305094517982002,
+      "allocation_dcu_use_mean_percent_across_two_cards": 0.012416107382550336,
+      "profile": {
+        "md": {
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_1/serial/md",
+          "kind": "md",
+          "exit_code": 0,
+          "wall_s": 56.92440629005432,
+          "compute_start": 1794910150.0258896,
+          "compute_end": 1794910162.9932897,
+          "compute_s": 12.967400074005127,
+          "compute_boundary": "LAMMPS native Loop time anchored at observed output; stdout buffering uncertainty",
+          "cpu_cores_mean": 0.9761043484552574,
+          "cpu_quota_percent_mean": 24.402608711381436,
+          "rss_peak_mib": 5502.296875,
+          "gpu_use_mean": 0.2846153846153846,
+          "gpu_use_max": 2.5,
+          "gpu_memory_busy_mean": 1.0,
+          "vram_peak_mib": 566.0,
+          "cpu_samples": 22,
+          "gpu_samples": 13,
+          "affinity": [
+            48,
+            49,
+            50,
+            51
+          ],
+          "device_mask": {
+            "SLURM_JOB_ID": null,
+            "SLURM_STEP_ID": null,
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0",
+            "CUDA_VISIBLE_DEVICES": "0",
+            "OMP_NUM_THREADS": "1"
+          },
+          "cgroup": "13:cpuset:/slurm/uid_115021/job_1146607/step_56\n12:ioasids:/\n11:memory:/slurm/uid_115021/job_1146607/step_56/task_0\n10:freezer:/slurm/uid_115021/job_1146607/step_56\n9:rdma:/\n8:perf_event:/\n7:devices:/slurm/uid_115021/job_1146607/step_56/task_0\n6:hugetlb:/\n5:cpu,cpuacct:/slurm/uid_115021/job_1146607/step_56/task_0\n4:pids:/system.slice/slurmd.service\n3:net_cls,net_prio:/\n2:blkio:/system.slice/slurmd.service\n1:name=systemd:/system.slice/slurmd.service\n"
+        },
+        "fp_cpu": {
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_1/serial/fp_cpu",
+          "kind": "fp_cpu",
+          "exit_code": 0,
+          "wall_s": 89.83854699134827,
+          "compute_start": 1794910173.04146,
+          "compute_end": 1794910256.09146,
+          "compute_s": 83.04999995231628,
+          "compute_boundary": "sum of ABACUS printed SCF iteration TIME/s; excludes initialization; output-buffer uncertainty",
+          "cpu_cores_mean": 0.9904634148992021,
+          "cpu_quota_percent_mean": 24.761585372480052,
+          "rss_peak_mib": 333.1796875,
+          "gpu_use_mean": null,
+          "gpu_use_max": null,
+          "gpu_memory_busy_mean": null,
+          "vram_peak_mib": null,
+          "cpu_samples": 139,
+          "gpu_samples": 0,
+          "affinity": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "device_mask": {
+            "SLURM_JOB_ID": null,
+            "SLURM_STEP_ID": null,
+            "HIP_VISIBLE_DEVICES": null,
+            "ROCR_VISIBLE_DEVICES": null,
+            "CUDA_VISIBLE_DEVICES": null,
+            "OMP_NUM_THREADS": "1"
+          },
+          "cgroup": "13:cpuset:/slurm/uid_115021/job_1146607/step_57\n12:ioasids:/\n11:memory:/slurm/uid_115021/job_1146607/step_57/task_0\n10:freezer:/slurm/uid_115021/job_1146607/step_57\n9:rdma:/\n8:perf_event:/\n7:devices:/slurm/uid_115021/job_1146607/step_57/task_0\n6:hugetlb:/\n5:cpu,cpuacct:/slurm/uid_115021/job_1146607/step_57/task_0\n4:pids:/system.slice/slurmd.service\n3:net_cls,net_prio:/\n2:blkio:/system.slice/slurmd.service\n1:name=systemd:/system.slice/slurmd.service\n"
+        }
+      },
+      "compute_overlap_s": 0,
+      "application_overlap_s": 0,
+      "compute_sum_s": 96.01740002632141,
+      "compute_union_s": 96.01740002632141
+    },
+    {
+      "pair": [
+        "md",
+        "fp_cpu"
+      ],
+      "rep": 1,
+      "scheduling": "colocate",
+      "start": 1794910256.6695967,
+      "tasks": [
+        {
+          "kind": "md",
+          "step_launch": 1794910256.7160215,
+          "command": [
+            "srun",
+            "--exclusive",
+            "--exact",
+            "--mpi=none",
+            "-N1",
+            "-n1",
+            "-c4",
+            "--mem=8G",
+            "--gres=dcu:1",
+            "--cpu-bind=cores",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+            "md"
+          ],
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_1/colocate/md",
+          "exit_code": 0,
+          "step_end": 1794910314.616269
+        },
+        {
+          "kind": "fp_cpu",
+          "step_launch": 1794910256.7706566,
+          "command": [
+            "srun",
+            "--exclusive",
+            "--exact",
+            "--mpi=none",
+            "-N1",
+            "-n1",
+            "-c4",
+            "--mem=8G",
+            "--gres=none",
+            "--cpu-bind=cores",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+            "fp_cpu"
+          ],
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_1/colocate/fp_cpu",
+          "exit_code": 0,
+          "step_end": 1794910346.938677
+        }
+      ],
+      "end": 1794910347.038809,
+      "e2e_s": 90.36921238899231,
+      "allocation_application_cpu_mean_cores": 1.6526646194184595,
+      "allocation_application_cpu_percent_of_16": 10.329153871365373,
+      "allocation_dcu_use_mean_percent_across_two_cards": 0.020555555555555556,
+      "profile": {
+        "md": {
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_1/colocate/md",
+          "kind": "md",
+          "exit_code": 0,
+          "wall_s": 56.928428411483765,
+          "compute_start": 1794910298.3906178,
+          "compute_end": 1794910311.1541178,
+          "compute_s": 12.763499975204468,
+          "compute_boundary": "LAMMPS native Loop time anchored at observed output; stdout buffering uncertainty",
+          "cpu_cores_mean": 0.9740577665025821,
+          "cpu_quota_percent_mean": 24.35144416256455,
+          "rss_peak_mib": 5500.29296875,
+          "gpu_use_mean": 0.2846153846153846,
+          "gpu_use_max": 2.5,
+          "gpu_memory_busy_mean": 1.0,
+          "vram_peak_mib": 566.0,
+          "cpu_samples": 21,
+          "gpu_samples": 13,
+          "affinity": [
+            48,
+            49,
+            50,
+            51
+          ],
+          "device_mask": {
+            "SLURM_JOB_ID": null,
+            "SLURM_STEP_ID": null,
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0",
+            "CUDA_VISIBLE_DEVICES": "0",
+            "OMP_NUM_THREADS": "1"
+          },
+          "cgroup": "13:cpuset:/slurm/uid_115021/job_1146607/step_58\n12:ioasids:/\n11:memory:/slurm/uid_115021/job_1146607/step_58/task_0\n10:freezer:/slurm/uid_115021/job_1146607/step_58\n9:rdma:/\n8:perf_event:/\n7:devices:/slurm/uid_115021/job_1146607/step_58/task_0\n6:hugetlb:/\n5:cpu,cpuacct:/slurm/uid_115021/job_1146607/step_58/task_0\n4:pids:/system.slice/slurmd.service\n3:net_cls,net_prio:/\n2:blkio:/system.slice/slurmd.service\n1:name=systemd:/system.slice/slurmd.service\n"
+        },
+        "fp_cpu": {
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_1/colocate/fp_cpu",
+          "kind": "fp_cpu",
+          "exit_code": 0,
+          "wall_s": 89.49052858352661,
+          "compute_start": 1794910263.6168194,
+          "compute_end": 1794910346.4268193,
+          "compute_s": 82.80999994277954,
+          "compute_boundary": "sum of ABACUS printed SCF iteration TIME/s; excludes initialization; output-buffer uncertainty",
+          "cpu_cores_mean": 0.9897080739308509,
+          "cpu_quota_percent_mean": 24.74270184827127,
+          "rss_peak_mib": 333.73828125,
+          "gpu_use_mean": null,
+          "gpu_use_max": null,
+          "gpu_memory_busy_mean": null,
+          "vram_peak_mib": null,
+          "cpu_samples": 138,
+          "gpu_samples": 0,
+          "affinity": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "device_mask": {
+            "SLURM_JOB_ID": null,
+            "SLURM_STEP_ID": null,
+            "HIP_VISIBLE_DEVICES": null,
+            "ROCR_VISIBLE_DEVICES": null,
+            "CUDA_VISIBLE_DEVICES": null,
+            "OMP_NUM_THREADS": "1"
+          },
+          "cgroup": "13:cpuset:/slurm/uid_115021/job_1146607/step_59\n12:ioasids:/\n11:memory:/slurm/uid_115021/job_1146607/step_59/task_0\n10:freezer:/slurm/uid_115021/job_1146607/step_59\n9:rdma:/\n8:perf_event:/\n7:devices:/slurm/uid_115021/job_1146607/step_59/task_0\n6:hugetlb:/\n5:cpu,cpuacct:/slurm/uid_115021/job_1146607/step_59/task_0\n4:pids:/system.slice/slurmd.service\n3:net_cls,net_prio:/\n2:blkio:/system.slice/slurmd.service\n1:name=systemd:/system.slice/slurmd.service\n"
+        }
+      },
+      "compute_overlap_s": 12.763499975204468,
+      "application_overlap_s": 56.889225244522095,
+      "compute_sum_s": 95.57349991798401,
+      "compute_union_s": 82.80999994277954
+    },
+    {
+      "pair": [
+        "md",
+        "fp_cpu"
+      ],
+      "rep": 2,
+      "scheduling": "colocate",
+      "start": 1794910347.0578341,
+      "tasks": [
+        {
+          "kind": "md",
+          "step_launch": 1794910347.104185,
+          "command": [
+            "srun",
+            "--exclusive",
+            "--exact",
+            "--mpi=none",
+            "-N1",
+            "-n1",
+            "-c4",
+            "--mem=8G",
+            "--gres=dcu:1",
+            "--cpu-bind=cores",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+            "md"
+          ],
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_2/colocate/md",
+          "exit_code": 0,
+          "step_end": 1794910404.4032662
+        },
+        {
+          "kind": "fp_cpu",
+          "step_launch": 1794910347.1548495,
+          "command": [
+            "srun",
+            "--exclusive",
+            "--exact",
+            "--mpi=none",
+            "-N1",
+            "-n1",
+            "-c4",
+            "--mem=8G",
+            "--gres=none",
+            "--cpu-bind=cores",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+            "fp_cpu"
+          ],
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_2/colocate/fp_cpu",
+          "exit_code": 0,
+          "step_end": 1794910437.8261433
+        }
+      ],
+      "end": 1794910437.926291,
+      "e2e_s": 90.86845684051514,
+      "allocation_application_cpu_mean_cores": 1.6472162640849732,
+      "allocation_application_cpu_percent_of_16": 10.295101650531084,
+      "allocation_dcu_use_mean_percent_across_two_cards": 0.03461538461538462,
+      "profile": {
+        "md": {
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_2/colocate/md",
+          "kind": "md",
+          "exit_code": 0,
+          "wall_s": 56.31340146064758,
+          "compute_start": 1794910388.37934,
+          "compute_end": 1794910401.31174,
+          "compute_s": 12.932399988174438,
+          "compute_boundary": "LAMMPS native Loop time anchored at observed output; stdout buffering uncertainty",
+          "cpu_cores_mean": 0.9734063901520582,
+          "cpu_quota_percent_mean": 24.335159753801456,
+          "rss_peak_mib": 5502.46484375,
+          "gpu_use_mean": 0.4846153846153846,
+          "gpu_use_max": 3.8,
+          "gpu_memory_busy_mean": 1.0,
+          "vram_peak_mib": 566.0,
+          "cpu_samples": 22,
+          "gpu_samples": 13,
+          "affinity": [
+            48,
+            49,
+            50,
+            51
+          ],
+          "device_mask": {
+            "SLURM_JOB_ID": null,
+            "SLURM_STEP_ID": null,
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0",
+            "CUDA_VISIBLE_DEVICES": "0",
+            "OMP_NUM_THREADS": "1"
+          },
+          "cgroup": "13:cpuset:/slurm/uid_115021/job_1146607/step_60\n12:ioasids:/\n11:memory:/slurm/uid_115021/job_1146607/step_60/task_0\n10:freezer:/slurm/uid_115021/job_1146607/step_60\n9:rdma:/\n8:perf_event:/\n7:devices:/slurm/uid_115021/job_1146607/step_60/task_0\n6:hugetlb:/\n5:cpu,cpuacct:/slurm/uid_115021/job_1146607/step_60/task_0\n4:pids:/system.slice/slurmd.service\n3:net_cls,net_prio:/\n2:blkio:/system.slice/slurmd.service\n1:name=systemd:/system.slice/slurmd.service\n"
+        },
+        "fp_cpu": {
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_2/colocate/fp_cpu",
+          "kind": "fp_cpu",
+          "exit_code": 0,
+          "wall_s": 90.00219893455505,
+          "compute_start": 1794910353.92847,
+          "compute_end": 1794910437.0284698,
+          "compute_s": 83.09999990463257,
+          "compute_boundary": "sum of ABACUS printed SCF iteration TIME/s; excludes initialization; output-buffer uncertainty",
+          "cpu_cores_mean": 0.9901553778891458,
+          "cpu_quota_percent_mean": 24.753884447228643,
+          "rss_peak_mib": 333.125,
+          "gpu_use_mean": null,
+          "gpu_use_max": null,
+          "gpu_memory_busy_mean": null,
+          "vram_peak_mib": null,
+          "cpu_samples": 138,
+          "gpu_samples": 0,
+          "affinity": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "device_mask": {
+            "SLURM_JOB_ID": null,
+            "SLURM_STEP_ID": null,
+            "HIP_VISIBLE_DEVICES": null,
+            "ROCR_VISIBLE_DEVICES": null,
+            "CUDA_VISIBLE_DEVICES": null,
+            "OMP_NUM_THREADS": "1"
+          },
+          "cgroup": "13:cpuset:/slurm/uid_115021/job_1146607/step_61\n12:ioasids:/\n11:memory:/slurm/uid_115021/job_1146607/step_61/task_0\n10:freezer:/slurm/uid_115021/job_1146607/step_61\n9:rdma:/\n8:perf_event:/\n7:devices:/slurm/uid_115021/job_1146607/step_61/task_0\n6:hugetlb:/\n5:cpu,cpuacct:/slurm/uid_115021/job_1146607/step_61/task_0\n4:pids:/system.slice/slurmd.service\n3:net_cls,net_prio:/\n2:blkio:/system.slice/slurmd.service\n1:name=systemd:/system.slice/slurmd.service\n"
+        }
+      },
+      "compute_overlap_s": 12.932399988174438,
+      "application_overlap_s": 56.31291460990906,
+      "compute_sum_s": 96.032399892807,
+      "compute_union_s": 83.09999990463257
+    },
+    {
+      "pair": [
+        "md",
+        "fp_cpu"
+      ],
+      "rep": 2,
+      "scheduling": "serial",
+      "start": 1794910437.9394162,
+      "tasks": [
+        {
+          "kind": "md",
+          "step_launch": 1794910437.9846954,
+          "command": [
+            "srun",
+            "--exclusive",
+            "--exact",
+            "--mpi=none",
+            "-N1",
+            "-n1",
+            "-c4",
+            "--mem=8G",
+            "--gres=dcu:1",
+            "--cpu-bind=cores",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+            "md"
+          ],
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_2/serial/md",
+          "exit_code": 0,
+          "step_end": 1794910496.3990283
+        },
+        {
+          "kind": "fp_cpu",
+          "step_launch": 1794910496.4522371,
+          "command": [
+            "srun",
+            "--exclusive",
+            "--exact",
+            "--mpi=none",
+            "-N1",
+            "-n1",
+            "-c4",
+            "--mem=8G",
+            "--gres=none",
+            "--cpu-bind=cores",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+            "fp_cpu"
+          ],
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_2/serial/fp_cpu",
+          "exit_code": 0,
+          "step_end": 1794910587.2127469
+        }
+      ],
+      "end": 1794910587.2127748,
+      "e2e_s": 149.27335858345032,
+      "allocation_application_cpu_mean_cores": 1.006810601879646,
+      "allocation_application_cpu_percent_of_16": 6.292566261747789,
+      "allocation_dcu_use_mean_percent_across_two_cards": 0.02885906040268456,
+      "profile": {
+        "md": {
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_2/serial/md",
+          "kind": "md",
+          "exit_code": 0,
+          "wall_s": 57.49272561073303,
+          "compute_start": 1794910479.9544868,
+          "compute_end": 1794910492.9472868,
+          "compute_s": 12.992799997329712,
+          "compute_boundary": "LAMMPS native Loop time anchored at observed output; stdout buffering uncertainty",
+          "cpu_cores_mean": 0.9741756537397142,
+          "cpu_quota_percent_mean": 24.354391343492853,
+          "rss_peak_mib": 5502.4453125,
+          "gpu_use_mean": 0.6615384615384615,
+          "gpu_use_max": 2.5,
+          "gpu_memory_busy_mean": 1.0,
+          "vram_peak_mib": 566.0,
+          "cpu_samples": 21,
+          "gpu_samples": 13,
+          "affinity": [
+            48,
+            49,
+            50,
+            51
+          ],
+          "device_mask": {
+            "SLURM_JOB_ID": null,
+            "SLURM_STEP_ID": null,
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0",
+            "CUDA_VISIBLE_DEVICES": "0",
+            "OMP_NUM_THREADS": "1"
+          },
+          "cgroup": "13:cpuset:/slurm/uid_115021/job_1146607/step_62\n12:ioasids:/\n11:memory:/slurm/uid_115021/job_1146607/step_62/task_0\n10:freezer:/slurm/uid_115021/job_1146607/step_62\n9:rdma:/\n8:perf_event:/\n7:devices:/slurm/uid_115021/job_1146607/step_62/task_0\n6:hugetlb:/\n5:cpu,cpuacct:/slurm/uid_115021/job_1146607/step_62/task_0\n4:pids:/system.slice/slurmd.service\n3:net_cls,net_prio:/\n2:blkio:/system.slice/slurmd.service\n1:name=systemd:/system.slice/slurmd.service\n"
+        },
+        "fp_cpu": {
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_2/serial/fp_cpu",
+          "kind": "fp_cpu",
+          "exit_code": 0,
+          "wall_s": 90.13973140716553,
+          "compute_start": 1794910503.2917771,
+          "compute_end": 1794910586.341777,
+          "compute_s": 83.04999995231628,
+          "compute_boundary": "sum of ABACUS printed SCF iteration TIME/s; excludes initialization; output-buffer uncertainty",
+          "cpu_cores_mean": 0.9904689984163023,
+          "cpu_quota_percent_mean": 24.761724960407555,
+          "rss_peak_mib": 332.0703125,
+          "gpu_use_mean": null,
+          "gpu_use_max": null,
+          "gpu_memory_busy_mean": null,
+          "vram_peak_mib": null,
+          "cpu_samples": 138,
+          "gpu_samples": 0,
+          "affinity": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "device_mask": {
+            "SLURM_JOB_ID": null,
+            "SLURM_STEP_ID": null,
+            "HIP_VISIBLE_DEVICES": null,
+            "ROCR_VISIBLE_DEVICES": null,
+            "CUDA_VISIBLE_DEVICES": null,
+            "OMP_NUM_THREADS": "1"
+          },
+          "cgroup": "13:cpuset:/slurm/uid_115021/job_1146607/step_63\n12:ioasids:/\n11:memory:/slurm/uid_115021/job_1146607/step_63/task_0\n10:freezer:/slurm/uid_115021/job_1146607/step_63\n9:rdma:/\n8:perf_event:/\n7:devices:/slurm/uid_115021/job_1146607/step_63/task_0\n6:hugetlb:/\n5:cpu,cpuacct:/slurm/uid_115021/job_1146607/step_63/task_0\n4:pids:/system.slice/slurmd.service\n3:net_cls,net_prio:/\n2:blkio:/system.slice/slurmd.service\n1:name=systemd:/system.slice/slurmd.service\n"
+        }
+      },
+      "compute_overlap_s": 0,
+      "application_overlap_s": 0,
+      "compute_sum_s": 96.042799949646,
+      "compute_union_s": 96.042799949646
+    },
+    {
+      "pair": [
+        "md",
+        "fp_cpu"
+      ],
+      "rep": 3,
+      "scheduling": "serial",
+      "start": 1794910587.2320106,
+      "tasks": [
+        {
+          "kind": "md",
+          "step_launch": 1794910587.2791328,
+          "command": [
+            "srun",
+            "--exclusive",
+            "--exact",
+            "--mpi=none",
+            "-N1",
+            "-n1",
+            "-c4",
+            "--mem=8G",
+            "--gres=dcu:1",
+            "--cpu-bind=cores",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+            "md"
+          ],
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_3/serial/md",
+          "exit_code": 0,
+          "step_end": 1794910645.0868251
+        },
+        {
+          "kind": "fp_cpu",
+          "step_launch": 1794910645.1406353,
+          "command": [
+            "srun",
+            "--exclusive",
+            "--exact",
+            "--mpi=none",
+            "-N1",
+            "-n1",
+            "-c4",
+            "--mem=8G",
+            "--gres=none",
+            "--cpu-bind=cores",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+            "fp_cpu"
+          ],
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_3/serial/fp_cpu",
+          "exit_code": 0,
+          "step_end": 1794910735.9026325
+        }
+      ],
+      "end": 1794910735.9026587,
+      "e2e_s": 148.67064809799194,
+      "allocation_application_cpu_mean_cores": 1.0095469544268914,
+      "allocation_application_cpu_percent_of_16": 6.309668465168071,
+      "allocation_dcu_use_mean_percent_across_two_cards": 0.016442953020134227,
+      "profile": {
+        "md": {
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_3/serial/md",
+          "kind": "md",
+          "exit_code": 0,
+          "wall_s": 56.915255546569824,
+          "compute_start": 1794910628.8744547,
+          "compute_end": 1794910641.8830547,
+          "compute_s": 13.008599996566772,
+          "compute_boundary": "LAMMPS native Loop time anchored at observed output; stdout buffering uncertainty",
+          "cpu_cores_mean": 0.9723040874870643,
+          "cpu_quota_percent_mean": 24.307602187176606,
+          "rss_peak_mib": 5500.14453125,
+          "gpu_use_mean": 0.3769230769230769,
+          "gpu_use_max": 2.5,
+          "gpu_memory_busy_mean": 1.0,
+          "vram_peak_mib": 566.0,
+          "cpu_samples": 22,
+          "gpu_samples": 13,
+          "affinity": [
+            48,
+            49,
+            50,
+            51
+          ],
+          "device_mask": {
+            "SLURM_JOB_ID": null,
+            "SLURM_STEP_ID": null,
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0",
+            "CUDA_VISIBLE_DEVICES": "0",
+            "OMP_NUM_THREADS": "1"
+          },
+          "cgroup": "13:cpuset:/slurm/uid_115021/job_1146607/step_64\n12:ioasids:/\n11:memory:/slurm/uid_115021/job_1146607/step_64/task_0\n10:freezer:/slurm/uid_115021/job_1146607/step_64\n9:rdma:/\n8:perf_event:/\n7:devices:/slurm/uid_115021/job_1146607/step_64/task_0\n6:hugetlb:/\n5:cpu,cpuacct:/slurm/uid_115021/job_1146607/step_64/task_0\n4:pids:/system.slice/slurmd.service\n3:net_cls,net_prio:/\n2:blkio:/system.slice/slurmd.service\n1:name=systemd:/system.slice/slurmd.service\n"
+        },
+        "fp_cpu": {
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_3/serial/fp_cpu",
+          "kind": "fp_cpu",
+          "exit_code": 0,
+          "wall_s": 90.14911317825317,
+          "compute_start": 1794910652.0446877,
+          "compute_end": 1794910735.2146878,
+          "compute_s": 83.17000007629395,
+          "compute_boundary": "sum of ABACUS printed SCF iteration TIME/s; excludes initialization; output-buffer uncertainty",
+          "cpu_cores_mean": 0.9904579276159116,
+          "cpu_quota_percent_mean": 24.761448190397786,
+          "rss_peak_mib": 333.328125,
+          "gpu_use_mean": null,
+          "gpu_use_max": null,
+          "gpu_memory_busy_mean": null,
+          "vram_peak_mib": null,
+          "cpu_samples": 138,
+          "gpu_samples": 0,
+          "affinity": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "device_mask": {
+            "SLURM_JOB_ID": null,
+            "SLURM_STEP_ID": null,
+            "HIP_VISIBLE_DEVICES": null,
+            "ROCR_VISIBLE_DEVICES": null,
+            "CUDA_VISIBLE_DEVICES": null,
+            "OMP_NUM_THREADS": "1"
+          },
+          "cgroup": "13:cpuset:/slurm/uid_115021/job_1146607/step_65\n12:ioasids:/\n11:memory:/slurm/uid_115021/job_1146607/step_65/task_0\n10:freezer:/slurm/uid_115021/job_1146607/step_65\n9:rdma:/\n8:perf_event:/\n7:devices:/slurm/uid_115021/job_1146607/step_65/task_0\n6:hugetlb:/\n5:cpu,cpuacct:/slurm/uid_115021/job_1146607/step_65/task_0\n4:pids:/system.slice/slurmd.service\n3:net_cls,net_prio:/\n2:blkio:/system.slice/slurmd.service\n1:name=systemd:/system.slice/slurmd.service\n"
+        }
+      },
+      "compute_overlap_s": 0,
+      "application_overlap_s": 0,
+      "compute_sum_s": 96.17860007286072,
+      "compute_union_s": 96.17860007286072
+    },
+    {
+      "pair": [
+        "md",
+        "fp_cpu"
+      ],
+      "rep": 3,
+      "scheduling": "colocate",
+      "start": 1794910735.916891,
+      "tasks": [
+        {
+          "kind": "md",
+          "step_launch": 1794910735.9637752,
+          "command": [
+            "srun",
+            "--exclusive",
+            "--exact",
+            "--mpi=none",
+            "-N1",
+            "-n1",
+            "-c4",
+            "--mem=8G",
+            "--gres=dcu:1",
+            "--cpu-bind=cores",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+            "md"
+          ],
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_3/colocate/md",
+          "exit_code": 0,
+          "step_end": 1794910793.8645754
+        },
+        {
+          "kind": "fp_cpu",
+          "step_launch": 1794910736.0186224,
+          "command": [
+            "srun",
+            "--exclusive",
+            "--exact",
+            "--mpi=none",
+            "-N1",
+            "-n1",
+            "-c4",
+            "--mem=8G",
+            "--gres=none",
+            "--cpu-bind=cores",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+            "fp_cpu"
+          ],
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_3/colocate/fp_cpu",
+          "exit_code": 0,
+          "step_end": 1794910826.286846
+        }
+      ],
+      "end": 1794910826.3869915,
+      "e2e_s": 90.47010040283203,
+      "allocation_application_cpu_mean_cores": 1.655795664346477,
+      "allocation_application_cpu_percent_of_16": 10.348722902165482,
+      "allocation_dcu_use_mean_percent_across_two_cards": 0.0,
+      "profile": {
+        "md": {
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_3/colocate/md",
+          "kind": "md",
+          "exit_code": 0,
+          "wall_s": 56.93936347961426,
+          "compute_start": 1794910777.217977,
+          "compute_end": 1794910790.289777,
+          "compute_s": 13.071799993515015,
+          "compute_boundary": "LAMMPS native Loop time anchored at observed output; stdout buffering uncertainty",
+          "cpu_cores_mean": 0.9743402641530468,
+          "cpu_quota_percent_mean": 24.358506603826168,
+          "rss_peak_mib": 5500.08203125,
+          "gpu_use_mean": 0.0,
+          "gpu_use_max": 0.0,
+          "gpu_memory_busy_mean": 1.0,
+          "vram_peak_mib": 566.0,
+          "cpu_samples": 22,
+          "gpu_samples": 13,
+          "affinity": [
+            48,
+            49,
+            50,
+            51
+          ],
+          "device_mask": {
+            "SLURM_JOB_ID": null,
+            "SLURM_STEP_ID": null,
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0",
+            "CUDA_VISIBLE_DEVICES": "0",
+            "OMP_NUM_THREADS": "1"
+          },
+          "cgroup": "13:cpuset:/slurm/uid_115021/job_1146607/step_66\n12:ioasids:/\n11:memory:/slurm/uid_115021/job_1146607/step_66/task_0\n10:freezer:/slurm/uid_115021/job_1146607/step_66\n9:rdma:/\n8:perf_event:/\n7:devices:/slurm/uid_115021/job_1146607/step_66/task_0\n6:hugetlb:/\n5:cpu,cpuacct:/slurm/uid_115021/job_1146607/step_66/task_0\n4:pids:/system.slice/slurmd.service\n3:net_cls,net_prio:/\n2:blkio:/system.slice/slurmd.service\n1:name=systemd:/system.slice/slurmd.service\n"
+        },
+        "fp_cpu": {
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_3/colocate/fp_cpu",
+          "kind": "fp_cpu",
+          "exit_code": 0,
+          "wall_s": 89.65654969215393,
+          "compute_start": 1794910742.818977,
+          "compute_end": 1794910825.5589771,
+          "compute_s": 82.74000000953674,
+          "compute_boundary": "sum of ABACUS printed SCF iteration TIME/s; excludes initialization; output-buffer uncertainty",
+          "cpu_cores_mean": 0.9901384676123045,
+          "cpu_quota_percent_mean": 24.753461690307613,
+          "rss_peak_mib": 332.86328125,
+          "gpu_use_mean": null,
+          "gpu_use_max": null,
+          "gpu_memory_busy_mean": null,
+          "vram_peak_mib": null,
+          "cpu_samples": 137,
+          "gpu_samples": 0,
+          "affinity": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "device_mask": {
+            "SLURM_JOB_ID": null,
+            "SLURM_STEP_ID": null,
+            "HIP_VISIBLE_DEVICES": null,
+            "ROCR_VISIBLE_DEVICES": null,
+            "CUDA_VISIBLE_DEVICES": null,
+            "OMP_NUM_THREADS": "1"
+          },
+          "cgroup": "13:cpuset:/slurm/uid_115021/job_1146607/step_67\n12:ioasids:/\n11:memory:/slurm/uid_115021/job_1146607/step_67/task_0\n10:freezer:/slurm/uid_115021/job_1146607/step_67\n9:rdma:/\n8:perf_event:/\n7:devices:/slurm/uid_115021/job_1146607/step_67/task_0\n6:hugetlb:/\n5:cpu,cpuacct:/slurm/uid_115021/job_1146607/step_67/task_0\n4:pids:/system.slice/slurmd.service\n3:net_cls,net_prio:/\n2:blkio:/system.slice/slurmd.service\n1:name=systemd:/system.slice/slurmd.service\n"
+        }
+      },
+      "compute_overlap_s": 13.071799993515015,
+      "application_overlap_s": 56.923473596572876,
+      "compute_sum_s": 95.81180000305176,
+      "compute_union_s": 82.74000000953674
+    },
+    {
+      "pair": [
+        "train_cpu",
+        "fp_gpu128"
+      ],
+      "rep": 1,
+      "scheduling": "serial",
+      "start": 1794910826.4069073,
+      "tasks": [
+        {
+          "kind": "train_cpu",
+          "step_launch": 1794910826.431114,
+          "command": [
+            "srun",
+            "--exclusive",
+            "--exact",
+            "--mpi=none",
+            "-N1",
+            "-n1",
+            "-c4",
+            "--mem=8G",
+            "--gres=none",
+            "--cpu-bind=cores",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+            "train_cpu"
+          ],
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_1/serial/train_cpu",
+          "exit_code": 0,
+          "step_end": 1794910902.8008804
+        },
+        {
+          "kind": "fp_gpu128",
+          "step_launch": 1794910902.8592865,
+          "command": [
+            "srun",
+            "--exclusive",
+            "--exact",
+            "--mpi=none",
+            "-N1",
+            "-n1",
+            "-c4",
+            "--mem=8G",
+            "--gres=dcu:1",
+            "--cpu-bind=cores",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+            "fp_gpu128"
+          ],
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_1/serial/fp_gpu128",
+          "exit_code": 0,
+          "step_end": 1794911005.202271
+        }
+      ],
+      "end": 1794911005.2023082,
+      "e2e_s": 178.79540085792542,
+      "allocation_application_cpu_mean_cores": 0.7794383934446861,
+      "allocation_application_cpu_percent_of_16": 4.871489959029288,
+      "allocation_dcu_use_mean_percent_across_two_cards": 14.853072625698324,
+      "profile": {
+        "train_cpu": {
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_1/serial/train_cpu",
+          "kind": "train_cpu",
+          "exit_code": 0,
+          "wall_s": 75.65189337730408,
+          "compute_start": 1794910841.9930847,
+          "compute_end": 1794910900.2095075,
+          "compute_s": 58.21642279624939,
+          "compute_boundary": "DeepMD timestamped Start to train -> average training time",
+          "cpu_cores_mean": 1.0061578205437307,
+          "cpu_quota_percent_mean": 25.153945513593264,
+          "rss_peak_mib": 665.9453125,
+          "gpu_use_mean": null,
+          "gpu_use_max": null,
+          "gpu_memory_busy_mean": null,
+          "vram_peak_mib": null,
+          "cpu_samples": 97,
+          "gpu_samples": 0,
+          "affinity": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "device_mask": {
+            "SLURM_JOB_ID": null,
+            "SLURM_STEP_ID": null,
+            "HIP_VISIBLE_DEVICES": null,
+            "ROCR_VISIBLE_DEVICES": null,
+            "CUDA_VISIBLE_DEVICES": null,
+            "OMP_NUM_THREADS": "1"
+          },
+          "cgroup": "13:cpuset:/slurm/uid_115021/job_1146607/step_68\n12:ioasids:/\n11:memory:/slurm/uid_115021/job_1146607/step_68/task_0\n10:freezer:/slurm/uid_115021/job_1146607/step_68\n9:rdma:/\n8:perf_event:/\n7:devices:/slurm/uid_115021/job_1146607/step_68/task_0\n6:hugetlb:/\n5:cpu,cpuacct:/slurm/uid_115021/job_1146607/step_68/task_0\n4:pids:/system.slice/slurmd.service\n3:net_cls,net_prio:/\n2:blkio:/system.slice/slurmd.service\n1:name=systemd:/system.slice/slurmd.service\n"
+        },
+        "fp_gpu128": {
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_1/serial/fp_gpu128",
+          "kind": "fp_gpu128",
+          "exit_code": 0,
+          "wall_s": 101.60207605361938,
+          "compute_start": 1794910931.8962824,
+          "compute_end": 1794911003.9862823,
+          "compute_s": 72.08999991416931,
+          "compute_boundary": "sum of ABACUS printed SCF iteration TIME/s; excludes initialization; output-buffer uncertainty",
+          "cpu_cores_mean": 0.49677234075927457,
+          "cpu_quota_percent_mean": 12.419308518981865,
+          "rss_peak_mib": 4467.3671875,
+          "gpu_use_mean": 64.13055555555556,
+          "gpu_use_max": 100.0,
+          "gpu_memory_busy_mean": 3.0,
+          "vram_peak_mib": 2155.0,
+          "cpu_samples": 121,
+          "gpu_samples": 72,
+          "affinity": [
+            48,
+            49,
+            50,
+            51
+          ],
+          "device_mask": {
+            "SLURM_JOB_ID": null,
+            "SLURM_STEP_ID": null,
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0",
+            "CUDA_VISIBLE_DEVICES": "0",
+            "OMP_NUM_THREADS": "1"
+          },
+          "cgroup": "13:cpuset:/slurm/uid_115021/job_1146607/step_69\n12:ioasids:/\n11:memory:/slurm/uid_115021/job_1146607/step_69/task_0\n10:freezer:/slurm/uid_115021/job_1146607/step_69\n9:rdma:/\n8:perf_event:/\n7:devices:/slurm/uid_115021/job_1146607/step_69/task_0\n6:hugetlb:/\n5:cpu,cpuacct:/slurm/uid_115021/job_1146607/step_69/task_0\n4:pids:/system.slice/slurmd.service\n3:net_cls,net_prio:/\n2:blkio:/system.slice/slurmd.service\n1:name=systemd:/system.slice/slurmd.service\n"
+        }
+      },
+      "compute_overlap_s": 0,
+      "application_overlap_s": 0,
+      "compute_sum_s": 130.3064227104187,
+      "compute_union_s": 130.3064227104187
+    },
+    {
+      "pair": [
+        "train_cpu",
+        "fp_gpu128"
+      ],
+      "rep": 1,
+      "scheduling": "colocate",
+      "start": 1794911005.2160108,
+      "tasks": [
+        {
+          "kind": "train_cpu",
+          "step_launch": 1794911005.2396953,
+          "command": [
+            "srun",
+            "--exclusive",
+            "--exact",
+            "--mpi=none",
+            "-N1",
+            "-n1",
+            "-c4",
+            "--mem=8G",
+            "--gres=none",
+            "--cpu-bind=cores",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+            "train_cpu"
+          ],
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_1/colocate/train_cpu",
+          "exit_code": 0,
+          "step_end": 1794911081.449222
+        },
+        {
+          "kind": "fp_gpu128",
+          "step_launch": 1794911005.2945538,
+          "command": [
+            "srun",
+            "--exclusive",
+            "--exact",
+            "--mpi=none",
+            "-N1",
+            "-n1",
+            "-c4",
+            "--mem=8G",
+            "--gres=dcu:1",
+            "--cpu-bind=cores",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+            "fp_gpu128"
+          ],
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_1/colocate/fp_gpu128",
+          "exit_code": 0,
+          "step_end": 1794911107.8673835
+        }
+      ],
+      "end": 1794911107.9675071,
+      "e2e_s": 102.75149631500244,
+      "allocation_application_cpu_mean_cores": 1.3572551739048286,
+      "allocation_application_cpu_percent_of_16": 8.48284483690518,
+      "allocation_dcu_use_mean_percent_across_two_cards": 23.41747572815534,
+      "profile": {
+        "train_cpu": {
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_1/colocate/train_cpu",
+          "kind": "train_cpu",
+          "exit_code": 0,
+          "wall_s": 75.43687844276428,
+          "compute_start": 1794911020.5390668,
+          "compute_end": 1794911078.8033829,
+          "compute_s": 58.26431608200073,
+          "compute_boundary": "DeepMD timestamped Start to train -> average training time",
+          "cpu_cores_mean": 1.00598513411869,
+          "cpu_quota_percent_mean": 25.149628352967255,
+          "rss_peak_mib": 665.30859375,
+          "gpu_use_mean": null,
+          "gpu_use_max": null,
+          "gpu_memory_busy_mean": null,
+          "vram_peak_mib": null,
+          "cpu_samples": 97,
+          "gpu_samples": 0,
+          "affinity": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "device_mask": {
+            "SLURM_JOB_ID": null,
+            "SLURM_STEP_ID": null,
+            "HIP_VISIBLE_DEVICES": null,
+            "ROCR_VISIBLE_DEVICES": null,
+            "CUDA_VISIBLE_DEVICES": null,
+            "OMP_NUM_THREADS": "1"
+          },
+          "cgroup": "13:cpuset:/slurm/uid_115021/job_1146607/step_70\n12:ioasids:/\n11:memory:/slurm/uid_115021/job_1146607/step_70/task_0\n10:freezer:/slurm/uid_115021/job_1146607/step_70\n9:rdma:/\n8:perf_event:/\n7:devices:/slurm/uid_115021/job_1146607/step_70/task_0\n6:hugetlb:/\n5:cpu,cpuacct:/slurm/uid_115021/job_1146607/step_70/task_0\n4:pids:/system.slice/slurmd.service\n3:net_cls,net_prio:/\n2:blkio:/system.slice/slurmd.service\n1:name=systemd:/system.slice/slurmd.service\n"
+        },
+        "fp_gpu128": {
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_1/colocate/fp_gpu128",
+          "kind": "fp_gpu128",
+          "exit_code": 0,
+          "wall_s": 101.84525561332703,
+          "compute_start": 1794911034.2770667,
+          "compute_end": 1794911106.2670667,
+          "compute_s": 71.99000000953674,
+          "compute_boundary": "sum of ABACUS printed SCF iteration TIME/s; excludes initialization; output-buffer uncertainty",
+          "cpu_cores_mean": 0.49544674193947874,
+          "cpu_quota_percent_mean": 12.38616854848697,
+          "rss_peak_mib": 4467.75,
+          "gpu_use_mean": 56.56527777777778,
+          "gpu_use_max": 100.0,
+          "gpu_memory_busy_mean": 3.0,
+          "vram_peak_mib": 2155.0,
+          "cpu_samples": 120,
+          "gpu_samples": 72,
+          "affinity": [
+            48,
+            49,
+            50,
+            51
+          ],
+          "device_mask": {
+            "SLURM_JOB_ID": null,
+            "SLURM_STEP_ID": null,
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0",
+            "CUDA_VISIBLE_DEVICES": "0",
+            "OMP_NUM_THREADS": "1"
+          },
+          "cgroup": "13:cpuset:/slurm/uid_115021/job_1146607/step_71\n12:ioasids:/\n11:memory:/slurm/uid_115021/job_1146607/step_71/task_0\n10:freezer:/slurm/uid_115021/job_1146607/step_71\n9:rdma:/\n8:perf_event:/\n7:devices:/slurm/uid_115021/job_1146607/step_71/task_0\n6:hugetlb:/\n5:cpu,cpuacct:/slurm/uid_115021/job_1146607/step_71/task_0\n4:pids:/system.slice/slurmd.service\n3:net_cls,net_prio:/\n2:blkio:/system.slice/slurmd.service\n1:name=systemd:/system.slice/slurmd.service\n"
+        }
+      },
+      "compute_overlap_s": 44.52631616592407,
+      "application_overlap_s": 75.38584041595459,
+      "compute_sum_s": 130.25431609153748,
+      "compute_union_s": 85.7279999256134
+    },
+    {
+      "pair": [
+        "train_cpu",
+        "fp_gpu128"
+      ],
+      "rep": 2,
+      "scheduling": "colocate",
+      "start": 1794911107.9831529,
+      "tasks": [
+        {
+          "kind": "train_cpu",
+          "step_launch": 1794911108.0055592,
+          "command": [
+            "srun",
+            "--exclusive",
+            "--exact",
+            "--mpi=none",
+            "-N1",
+            "-n1",
+            "-c4",
+            "--mem=8G",
+            "--gres=none",
+            "--cpu-bind=cores",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+            "train_cpu"
+          ],
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_2/colocate/train_cpu",
+          "exit_code": 0,
+          "step_end": 1794911185.8154085
+        },
+        {
+          "kind": "fp_gpu128",
+          "step_launch": 1794911108.055248,
+          "command": [
+            "srun",
+            "--exclusive",
+            "--exact",
+            "--mpi=none",
+            "-N1",
+            "-n1",
+            "-c4",
+            "--mem=8G",
+            "--gres=dcu:1",
+            "--cpu-bind=cores",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+            "fp_gpu128"
+          ],
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_2/colocate/fp_gpu128",
+          "exit_code": 0,
+          "step_end": 1794911210.8322396
+        }
+      ],
+      "end": 1794911210.9323657,
+      "e2e_s": 102.94921278953552,
+      "allocation_application_cpu_mean_cores": 1.3654305476562947,
+      "allocation_application_cpu_percent_of_16": 8.533940922851842,
+      "allocation_dcu_use_mean_percent_across_two_cards": 24.740776699029126,
+      "profile": {
+        "train_cpu": {
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_2/colocate/train_cpu",
+          "kind": "train_cpu",
+          "exit_code": 0,
+          "wall_s": 76.98938274383545,
+          "compute_start": 1794911123.8573973,
+          "compute_end": 1794911183.0409403,
+          "compute_s": 59.18354296684265,
+          "compute_boundary": "DeepMD timestamped Start to train -> average training time",
+          "cpu_cores_mean": 1.0061761908331377,
+          "cpu_quota_percent_mean": 25.154404770828442,
+          "rss_peak_mib": 665.2265625,
+          "gpu_use_mean": null,
+          "gpu_use_max": null,
+          "gpu_memory_busy_mean": null,
+          "vram_peak_mib": null,
+          "cpu_samples": 98,
+          "gpu_samples": 0,
+          "affinity": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "device_mask": {
+            "SLURM_JOB_ID": null,
+            "SLURM_STEP_ID": null,
+            "HIP_VISIBLE_DEVICES": null,
+            "ROCR_VISIBLE_DEVICES": null,
+            "CUDA_VISIBLE_DEVICES": null,
+            "OMP_NUM_THREADS": "1"
+          },
+          "cgroup": "13:cpuset:/slurm/uid_115021/job_1146607/step_72\n12:ioasids:/\n11:memory:/slurm/uid_115021/job_1146607/step_72/task_0\n10:freezer:/slurm/uid_115021/job_1146607/step_72\n9:rdma:/\n8:perf_event:/\n7:devices:/slurm/uid_115021/job_1146607/step_72/task_0\n6:hugetlb:/\n5:cpu,cpuacct:/slurm/uid_115021/job_1146607/step_72/task_0\n4:pids:/system.slice/slurmd.service\n3:net_cls,net_prio:/\n2:blkio:/system.slice/slurmd.service\n1:name=systemd:/system.slice/slurmd.service\n"
+        },
+        "fp_gpu128": {
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_2/colocate/fp_gpu128",
+          "kind": "fp_gpu128",
+          "exit_code": 0,
+          "wall_s": 101.95623660087585,
+          "compute_start": 1794911137.2320187,
+          "compute_end": 1794911209.2020187,
+          "compute_s": 71.97000002861023,
+          "compute_boundary": "sum of ABACUS printed SCF iteration TIME/s; excludes initialization; output-buffer uncertainty",
+          "cpu_cores_mean": 0.49505308845083856,
+          "cpu_quota_percent_mean": 12.376327211270963,
+          "rss_peak_mib": 4467.76953125,
+          "gpu_use_mean": 58.00833333333333,
+          "gpu_use_max": 100.0,
+          "gpu_memory_busy_mean": 3.0,
+          "vram_peak_mib": 2147.0,
+          "cpu_samples": 120,
+          "gpu_samples": 72,
+          "affinity": [
+            48,
+            49,
+            50,
+            51
+          ],
+          "device_mask": {
+            "SLURM_JOB_ID": null,
+            "SLURM_STEP_ID": null,
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0",
+            "CUDA_VISIBLE_DEVICES": "0",
+            "OMP_NUM_THREADS": "1"
+          },
+          "cgroup": "13:cpuset:/slurm/uid_115021/job_1146607/step_73\n12:ioasids:/\n11:memory:/slurm/uid_115021/job_1146607/step_73/task_0\n10:freezer:/slurm/uid_115021/job_1146607/step_73\n9:rdma:/\n8:perf_event:/\n7:devices:/slurm/uid_115021/job_1146607/step_73/task_0\n6:hugetlb:/\n5:cpu,cpuacct:/slurm/uid_115021/job_1146607/step_73/task_0\n4:pids:/system.slice/slurmd.service\n3:net_cls,net_prio:/\n2:blkio:/system.slice/slurmd.service\n1:name=systemd:/system.slice/slurmd.service\n"
+        }
+      },
+      "compute_overlap_s": 45.808921575546265,
+      "application_overlap_s": 76.97433972358704,
+      "compute_sum_s": 131.15354299545288,
+      "compute_union_s": 85.34462141990662
+    },
+    {
+      "pair": [
+        "train_cpu",
+        "fp_gpu128"
+      ],
+      "rep": 2,
+      "scheduling": "serial",
+      "start": 1794911210.945787,
+      "tasks": [
+        {
+          "kind": "train_cpu",
+          "step_launch": 1794911210.9698553,
+          "command": [
+            "srun",
+            "--exclusive",
+            "--exact",
+            "--mpi=none",
+            "-N1",
+            "-n1",
+            "-c4",
+            "--mem=8G",
+            "--gres=none",
+            "--cpu-bind=cores",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+            "train_cpu"
+          ],
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_2/serial/train_cpu",
+          "exit_code": 0,
+          "step_end": 1794911286.171649
+        },
+        {
+          "kind": "fp_gpu128",
+          "step_launch": 1794911286.2291067,
+          "command": [
+            "srun",
+            "--exclusive",
+            "--exact",
+            "--mpi=none",
+            "-N1",
+            "-n1",
+            "-c4",
+            "--mem=8G",
+            "--gres=dcu:1",
+            "--cpu-bind=cores",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+            "fp_gpu128"
+          ],
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_2/serial/fp_gpu128",
+          "exit_code": 0,
+          "step_end": 1794911388.7547815
+        }
+      ],
+      "end": 1794911388.754817,
+      "e2e_s": 177.80903005599976,
+      "allocation_application_cpu_mean_cores": 0.7752699621418836,
+      "allocation_application_cpu_percent_of_16": 4.845437263386772,
+      "allocation_dcu_use_mean_percent_across_two_cards": 14.734269662921347,
+      "profile": {
+        "train_cpu": {
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_2/serial/train_cpu",
+          "kind": "train_cpu",
+          "exit_code": 0,
+          "wall_s": 74.48316097259521,
+          "compute_start": 1794911226.8540843,
+          "compute_end": 1794911283.510299,
+          "compute_s": 56.65621471405029,
+          "compute_boundary": "DeepMD timestamped Start to train -> average training time",
+          "cpu_cores_mean": 1.0065358473486696,
+          "cpu_quota_percent_mean": 25.163396183716742,
+          "rss_peak_mib": 663.0078125,
+          "gpu_use_mean": null,
+          "gpu_use_max": null,
+          "gpu_memory_busy_mean": null,
+          "vram_peak_mib": null,
+          "cpu_samples": 94,
+          "gpu_samples": 0,
+          "affinity": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "device_mask": {
+            "SLURM_JOB_ID": null,
+            "SLURM_STEP_ID": null,
+            "HIP_VISIBLE_DEVICES": null,
+            "ROCR_VISIBLE_DEVICES": null,
+            "CUDA_VISIBLE_DEVICES": null,
+            "OMP_NUM_THREADS": "1"
+          },
+          "cgroup": "13:cpuset:/slurm/uid_115021/job_1146607/step_74\n12:ioasids:/\n11:memory:/slurm/uid_115021/job_1146607/step_74/task_0\n10:freezer:/slurm/uid_115021/job_1146607/step_74\n9:rdma:/\n8:perf_event:/\n7:devices:/slurm/uid_115021/job_1146607/step_74/task_0\n6:hugetlb:/\n5:cpu,cpuacct:/slurm/uid_115021/job_1146607/step_74/task_0\n4:pids:/system.slice/slurmd.service\n3:net_cls,net_prio:/\n2:blkio:/system.slice/slurmd.service\n1:name=systemd:/system.slice/slurmd.service\n"
+        },
+        "fp_gpu128": {
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_2/serial/fp_gpu128",
+          "kind": "fp_gpu128",
+          "exit_code": 0,
+          "wall_s": 101.77909350395203,
+          "compute_start": 1794911315.2767522,
+          "compute_end": 1794911387.5467522,
+          "compute_s": 72.26999998092651,
+          "compute_boundary": "sum of ABACUS printed SCF iteration TIME/s; excludes initialization; output-buffer uncertainty",
+          "cpu_cores_mean": 0.49488898196856196,
+          "cpu_quota_percent_mean": 12.372224549214048,
+          "rss_peak_mib": 4474.24609375,
+          "gpu_use_mean": 59.76111111111111,
+          "gpu_use_max": 100.0,
+          "gpu_memory_busy_mean": 3.0,
+          "vram_peak_mib": 2155.0,
+          "cpu_samples": 121,
+          "gpu_samples": 72,
+          "affinity": [
+            48,
+            49,
+            50,
+            51
+          ],
+          "device_mask": {
+            "SLURM_JOB_ID": null,
+            "SLURM_STEP_ID": null,
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0",
+            "CUDA_VISIBLE_DEVICES": "0",
+            "OMP_NUM_THREADS": "1"
+          },
+          "cgroup": "13:cpuset:/slurm/uid_115021/job_1146607/step_76\n12:ioasids:/\n11:memory:/slurm/uid_115021/job_1146607/step_76/task_0\n10:freezer:/slurm/uid_115021/job_1146607/step_76\n9:rdma:/\n8:perf_event:/\n7:devices:/slurm/uid_115021/job_1146607/step_76/task_0\n6:hugetlb:/\n5:cpu,cpuacct:/slurm/uid_115021/job_1146607/step_76/task_0\n4:pids:/system.slice/slurmd.service\n3:net_cls,net_prio:/\n2:blkio:/system.slice/slurmd.service\n1:name=systemd:/system.slice/slurmd.service\n"
+        }
+      },
+      "compute_overlap_s": 0,
+      "application_overlap_s": 0,
+      "compute_sum_s": 128.9262146949768,
+      "compute_union_s": 128.9262146949768
+    },
+    {
+      "pair": [
+        "train_cpu",
+        "fp_gpu128"
+      ],
+      "rep": 3,
+      "scheduling": "serial",
+      "start": 1794911388.77404,
+      "tasks": [
+        {
+          "kind": "train_cpu",
+          "step_launch": 1794911388.796803,
+          "command": [
+            "srun",
+            "--exclusive",
+            "--exact",
+            "--mpi=none",
+            "-N1",
+            "-n1",
+            "-c4",
+            "--mem=8G",
+            "--gres=none",
+            "--cpu-bind=cores",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+            "train_cpu"
+          ],
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_3/serial/train_cpu",
+          "exit_code": 0,
+          "step_end": 1794911465.6478152
+        },
+        {
+          "kind": "fp_gpu128",
+          "step_launch": 1794911465.6989825,
+          "command": [
+            "srun",
+            "--exclusive",
+            "--exact",
+            "--mpi=none",
+            "-N1",
+            "-n1",
+            "-c4",
+            "--mem=8G",
+            "--gres=dcu:1",
+            "--cpu-bind=cores",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+            "fp_gpu128"
+          ],
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_3/serial/fp_gpu128",
+          "exit_code": 0,
+          "step_end": 1794911568.2286682
+        }
+      ],
+      "end": 1794911568.228696,
+      "e2e_s": 179.454656124115,
+      "allocation_application_cpu_mean_cores": 0.7784696313668237,
+      "allocation_application_cpu_percent_of_16": 4.8654351960426485,
+      "allocation_dcu_use_mean_percent_across_two_cards": 15.370670391061452,
+      "profile": {
+        "train_cpu": {
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_3/serial/train_cpu",
+          "kind": "train_cpu",
+          "exit_code": 0,
+          "wall_s": 76.15201354026794,
+          "compute_start": 1794911404.5737479,
+          "compute_end": 1794911463.3682597,
+          "compute_s": 58.794511795043945,
+          "compute_boundary": "DeepMD timestamped Start to train -> average training time",
+          "cpu_cores_mean": 1.0064495894521215,
+          "cpu_quota_percent_mean": 25.16123973630304,
+          "rss_peak_mib": 663.86328125,
+          "gpu_use_mean": null,
+          "gpu_use_max": null,
+          "gpu_memory_busy_mean": null,
+          "vram_peak_mib": null,
+          "cpu_samples": 98,
+          "gpu_samples": 0,
+          "affinity": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "device_mask": {
+            "SLURM_JOB_ID": null,
+            "SLURM_STEP_ID": null,
+            "HIP_VISIBLE_DEVICES": null,
+            "ROCR_VISIBLE_DEVICES": null,
+            "CUDA_VISIBLE_DEVICES": null,
+            "OMP_NUM_THREADS": "1"
+          },
+          "cgroup": "13:cpuset:/slurm/uid_115021/job_1146607/step_77\n12:ioasids:/\n11:memory:/slurm/uid_115021/job_1146607/step_77/task_0\n10:freezer:/slurm/uid_115021/job_1146607/step_77\n9:rdma:/\n8:perf_event:/\n7:devices:/slurm/uid_115021/job_1146607/step_77/task_0\n6:hugetlb:/\n5:cpu,cpuacct:/slurm/uid_115021/job_1146607/step_77/task_0\n4:pids:/system.slice/slurmd.service\n3:net_cls,net_prio:/\n2:blkio:/system.slice/slurmd.service\n1:name=systemd:/system.slice/slurmd.service\n"
+        },
+        "fp_gpu128": {
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_3/serial/fp_gpu128",
+          "kind": "fp_gpu128",
+          "exit_code": 0,
+          "wall_s": 101.77852034568787,
+          "compute_start": 1794911494.7381551,
+          "compute_end": 1794911566.8681552,
+          "compute_s": 72.13000011444092,
+          "compute_boundary": "sum of ABACUS printed SCF iteration TIME/s; excludes initialization; output-buffer uncertainty",
+          "cpu_cores_mean": 0.49454787231431285,
+          "cpu_quota_percent_mean": 12.363696807857822,
+          "rss_peak_mib": 4470.41796875,
+          "gpu_use_mean": 64.20416666666667,
+          "gpu_use_max": 100.0,
+          "gpu_memory_busy_mean": 3.0,
+          "vram_peak_mib": 2155.0,
+          "cpu_samples": 121,
+          "gpu_samples": 72,
+          "affinity": [
+            48,
+            49,
+            50,
+            51
+          ],
+          "device_mask": {
+            "SLURM_JOB_ID": null,
+            "SLURM_STEP_ID": null,
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0",
+            "CUDA_VISIBLE_DEVICES": "0",
+            "OMP_NUM_THREADS": "1"
+          },
+          "cgroup": "13:cpuset:/slurm/uid_115021/job_1146607/step_78\n12:ioasids:/\n11:memory:/slurm/uid_115021/job_1146607/step_78/task_0\n10:freezer:/slurm/uid_115021/job_1146607/step_78\n9:rdma:/\n8:perf_event:/\n7:devices:/slurm/uid_115021/job_1146607/step_78/task_0\n6:hugetlb:/\n5:cpu,cpuacct:/slurm/uid_115021/job_1146607/step_78/task_0\n4:pids:/system.slice/slurmd.service\n3:net_cls,net_prio:/\n2:blkio:/system.slice/slurmd.service\n1:name=systemd:/system.slice/slurmd.service\n"
+        }
+      },
+      "compute_overlap_s": 0,
+      "application_overlap_s": 0,
+      "compute_sum_s": 130.92451190948486,
+      "compute_union_s": 130.92451190948486
+    },
+    {
+      "pair": [
+        "train_cpu",
+        "fp_gpu128"
+      ],
+      "rep": 3,
+      "scheduling": "colocate",
+      "start": 1794911568.2489545,
+      "tasks": [
+        {
+          "kind": "train_cpu",
+          "step_launch": 1794911568.272171,
+          "command": [
+            "srun",
+            "--exclusive",
+            "--exact",
+            "--mpi=none",
+            "-N1",
+            "-n1",
+            "-c4",
+            "--mem=8G",
+            "--gres=none",
+            "--cpu-bind=cores",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+            "train_cpu"
+          ],
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_3/colocate/train_cpu",
+          "exit_code": 0,
+          "step_end": 1794911642.079255
+        },
+        {
+          "kind": "fp_gpu128",
+          "step_launch": 1794911568.3240075,
+          "command": [
+            "srun",
+            "--exclusive",
+            "--exact",
+            "--mpi=none",
+            "-N1",
+            "-n1",
+            "-c4",
+            "--mem=8G",
+            "--gres=dcu:1",
+            "--cpu-bind=cores",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+            "bash",
+            "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+            "fp_gpu128"
+          ],
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_3/colocate/fp_gpu128",
+          "exit_code": 0,
+          "step_end": 1794911670.298191
+        }
+      ],
+      "end": 1794911670.3983157,
+      "e2e_s": 102.14936113357544,
+      "allocation_application_cpu_mean_cores": 1.3395091117708933,
+      "allocation_application_cpu_percent_of_16": 8.371931948568083,
+      "allocation_dcu_use_mean_percent_across_two_cards": 24.025,
+      "profile": {
+        "train_cpu": {
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_3/colocate/train_cpu",
+          "kind": "train_cpu",
+          "exit_code": 0,
+          "wall_s": 73.06974411010742,
+          "compute_start": 1794911583.8099258,
+          "compute_end": 1794911639.7215633,
+          "compute_s": 55.91163754463196,
+          "compute_boundary": "DeepMD timestamped Start to train -> average training time",
+          "cpu_cores_mean": 1.008030507103916,
+          "cpu_quota_percent_mean": 25.200762677597897,
+          "rss_peak_mib": 646.96484375,
+          "gpu_use_mean": null,
+          "gpu_use_max": null,
+          "gpu_memory_busy_mean": null,
+          "vram_peak_mib": null,
+          "cpu_samples": 93,
+          "gpu_samples": 0,
+          "affinity": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "device_mask": {
+            "SLURM_JOB_ID": null,
+            "SLURM_STEP_ID": null,
+            "HIP_VISIBLE_DEVICES": null,
+            "ROCR_VISIBLE_DEVICES": null,
+            "CUDA_VISIBLE_DEVICES": null,
+            "OMP_NUM_THREADS": "1"
+          },
+          "cgroup": "13:cpuset:/slurm/uid_115021/job_1146607/step_79\n12:ioasids:/\n11:memory:/slurm/uid_115021/job_1146607/step_79/task_0\n10:freezer:/slurm/uid_115021/job_1146607/step_79\n9:rdma:/\n8:perf_event:/\n7:devices:/slurm/uid_115021/job_1146607/step_79/task_0\n6:hugetlb:/\n5:cpu,cpuacct:/slurm/uid_115021/job_1146607/step_79/task_0\n4:pids:/system.slice/slurmd.service\n3:net_cls,net_prio:/\n2:blkio:/system.slice/slurmd.service\n1:name=systemd:/system.slice/slurmd.service\n"
+        },
+        "fp_gpu128": {
+          "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_3/colocate/fp_gpu128",
+          "kind": "fp_gpu128",
+          "exit_code": 0,
+          "wall_s": 101.1894953250885,
+          "compute_start": 1794911596.6381693,
+          "compute_end": 1794911668.8981693,
+          "compute_s": 72.25999999046326,
+          "compute_boundary": "sum of ABACUS printed SCF iteration TIME/s; excludes initialization; output-buffer uncertainty",
+          "cpu_cores_mean": 0.49379632428368325,
+          "cpu_quota_percent_mean": 12.344908107092081,
+          "rss_peak_mib": 4466.19140625,
+          "gpu_use_mean": 57.53150684931507,
+          "gpu_use_max": 100.0,
+          "gpu_memory_busy_mean": 3.0,
+          "vram_peak_mib": 2155.0,
+          "cpu_samples": 121,
+          "gpu_samples": 73,
+          "affinity": [
+            48,
+            49,
+            50,
+            51
+          ],
+          "device_mask": {
+            "SLURM_JOB_ID": null,
+            "SLURM_STEP_ID": null,
+            "HIP_VISIBLE_DEVICES": "0",
+            "ROCR_VISIBLE_DEVICES": "0",
+            "CUDA_VISIBLE_DEVICES": "0",
+            "OMP_NUM_THREADS": "1"
+          },
+          "cgroup": "13:cpuset:/slurm/uid_115021/job_1146607/step_80\n12:ioasids:/\n11:memory:/slurm/uid_115021/job_1146607/step_80/task_0\n10:freezer:/slurm/uid_115021/job_1146607/step_80\n9:rdma:/\n8:perf_event:/\n7:devices:/slurm/uid_115021/job_1146607/step_80/task_0\n6:hugetlb:/\n5:cpu,cpuacct:/slurm/uid_115021/job_1146607/step_80/task_0\n4:pids:/system.slice/slurmd.service\n3:net_cls,net_prio:/\n2:blkio:/system.slice/slurmd.service\n1:name=systemd:/system.slice/slurmd.service\n"
+        }
+      },
+      "compute_overlap_s": 43.083394050598145,
+      "application_overlap_s": 73.06241178512573,
+      "compute_sum_s": 128.17163753509521,
+      "compute_union_s": 85.08824348449707
+    }
+  ],
+  "comparisons": [
+    {
+      "input_hashes_identical": true,
+      "resource_commands_identical": true,
+      "pair": [
+        "train",
+        "fp_cpu"
+      ],
+      "rep": 1,
+      "serial_e2e_s": 185.78296518325806,
+      "colocate_e2e_s": 95.95284342765808,
+      "e2e_speedup": 1.936190305015044,
+      "e2e_reduction_pct": 48.35218431732463,
+      "serial_compute_union_s": 126.87742257118225,
+      "colocate_compute_union_s": 84.7249915599823,
+      "compute_overlap_s": 42.62763428688049,
+      "application_overlap_s": 90.1552267074585,
+      "compute_slowdown_pct": {
+        "train": 0.9000832412590531,
+        "fp_cpu": 0.09642030092620324
+      },
+      "application_slowdown_pct": {
+        "train": 0.19229501211490696,
+        "fp_cpu": 0.6900052675944623
+      },
+      "disjoint_cpu": true
+    },
+    {
+      "input_hashes_identical": true,
+      "resource_commands_identical": true,
+      "pair": [
+        "train",
+        "fp_cpu"
+      ],
+      "rep": 2,
+      "serial_e2e_s": 185.7601511478424,
+      "colocate_e2e_s": 96.0473906993866,
+      "e2e_speedup": 1.934046826209395,
+      "e2e_reduction_pct": 48.29494371861024,
+      "serial_compute_union_s": 126.50959706306458,
+      "colocate_compute_union_s": 84.91798973083496,
+      "compute_overlap_s": 42.66109347343445,
+      "application_overlap_s": 89.8609893321991,
+      "compute_slowdown_pct": {
+        "train": 0.9778915659099274,
+        "fp_cpu": 0.7749123447987394
+      },
+      "application_slowdown_pct": {
+        "train": 0.3321862972371692,
+        "fp_cpu": 0.37154570406052745
+      },
+      "disjoint_cpu": true
+    },
+    {
+      "input_hashes_identical": true,
+      "resource_commands_identical": true,
+      "pair": [
+        "train",
+        "fp_cpu"
+      ],
+      "rep": 3,
+      "serial_e2e_s": 185.45695304870605,
+      "colocate_e2e_s": 95.76308226585388,
+      "e2e_speedup": 1.9366226385012066,
+      "e2e_reduction_pct": 48.36371422499113,
+      "serial_compute_union_s": 127.04650092124939,
+      "colocate_compute_union_s": 84.32623600959778,
+      "compute_overlap_s": 42.586241245269775,
+      "application_overlap_s": 89.91452431678772,
+      "compute_slowdown_pct": {
+        "train": -0.25916534938956737,
+        "fp_cpu": -0.02408185543407715
+      },
+      "application_slowdown_pct": {
+        "train": 0.5623122068167952,
+        "fp_cpu": 0.27590835671333913
+      },
+      "disjoint_cpu": true
+    },
+    {
+      "input_hashes_identical": true,
+      "resource_commands_identical": true,
+      "pair": [
+        "md",
+        "fp_cpu"
+      ],
+      "rep": 1,
+      "serial_e2e_s": 148.3819944858551,
+      "colocate_e2e_s": 90.36921238899231,
+      "e2e_speedup": 1.6419529457349704,
+      "e2e_reduction_pct": 39.096914890433695,
+      "serial_compute_union_s": 96.01740002632141,
+      "colocate_compute_union_s": 82.80999994277954,
+      "compute_overlap_s": 12.763499975204468,
+      "application_overlap_s": 56.889225244522095,
+      "compute_slowdown_pct": {
+        "md": -1.572405398437604,
+        "fp_cpu": -0.28898255228722025
+      },
+      "application_slowdown_pct": {
+        "md": 0.007065723986565686,
+        "fp_cpu": -0.3873820531126504
+      },
+      "disjoint_cpu": true
+    },
+    {
+      "input_hashes_identical": true,
+      "resource_commands_identical": true,
+      "pair": [
+        "md",
+        "fp_cpu"
+      ],
+      "rep": 2,
+      "serial_e2e_s": 149.27335858345032,
+      "colocate_e2e_s": 90.86845684051514,
+      "e2e_speedup": 1.6427412082659516,
+      "e2e_reduction_pct": 39.126138982318324,
+      "serial_compute_union_s": 96.042799949646,
+      "colocate_compute_union_s": 83.09999990463257,
+      "compute_overlap_s": 12.932399988174438,
+      "application_overlap_s": 56.31291460990906,
+      "compute_slowdown_pct": {
+        "md": -0.4648729232166082,
+        "fp_cpu": 0.06020463858518177
+      },
+      "application_slowdown_pct": {
+        "md": -2.0512580288336246,
+        "fp_cpu": -0.15257697184523078
+      },
+      "disjoint_cpu": true
+    },
+    {
+      "input_hashes_identical": true,
+      "resource_commands_identical": true,
+      "pair": [
+        "md",
+        "fp_cpu"
+      ],
+      "rep": 3,
+      "serial_e2e_s": 148.67064809799194,
+      "colocate_e2e_s": 90.47010040283203,
+      "e2e_speedup": 1.6433125135930327,
+      "e2e_reduction_pct": 39.147302066510605,
+      "serial_compute_union_s": 96.17860007286072,
+      "colocate_compute_union_s": 82.74000000953674,
+      "compute_overlap_s": 13.071799993515015,
+      "application_overlap_s": 56.923473596572876,
+      "compute_slowdown_pct": {
+        "md": 0.48583242597144416,
+        "fp_cpu": -0.5170134259501635
+      },
+      "application_slowdown_pct": {
+        "md": 0.042357594309150315,
+        "fp_cpu": -0.5463875003687391
+      },
+      "disjoint_cpu": true
+    },
+    {
+      "input_hashes_identical": true,
+      "resource_commands_identical": true,
+      "pair": [
+        "train_cpu",
+        "fp_gpu128"
+      ],
+      "rep": 1,
+      "serial_e2e_s": 178.79540085792542,
+      "colocate_e2e_s": 102.75149631500244,
+      "e2e_speedup": 1.7400758847325908,
+      "e2e_reduction_pct": 42.53124195479114,
+      "serial_compute_union_s": 130.3064227104187,
+      "colocate_compute_union_s": 85.7279999256134,
+      "compute_overlap_s": 44.52631616592407,
+      "application_overlap_s": 75.38584041595459,
+      "compute_slowdown_pct": {
+        "train_cpu": 0.08226765481444964,
+        "fp_gpu128": -0.13871536239649096
+      },
+      "application_slowdown_pct": {
+        "train_cpu": -0.28421619729652736,
+        "fp_gpu128": 0.23934506966107882
+      },
+      "disjoint_cpu": true
+    },
+    {
+      "input_hashes_identical": true,
+      "resource_commands_identical": true,
+      "pair": [
+        "train_cpu",
+        "fp_gpu128"
+      ],
+      "rep": 2,
+      "serial_e2e_s": 177.80903005599976,
+      "colocate_e2e_s": 102.94921278953552,
+      "e2e_speedup": 1.7271528867297323,
+      "e2e_reduction_pct": 42.10124606319917,
+      "serial_compute_union_s": 128.9262146949768,
+      "colocate_compute_union_s": 85.34462141990662,
+      "compute_overlap_s": 45.808921575546265,
+      "application_overlap_s": 76.97433972358704,
+      "compute_slowdown_pct": {
+        "train_cpu": 4.460813814597464,
+        "fp_gpu128": -0.4151099382807
+      },
+      "application_slowdown_pct": {
+        "train_cpu": 3.3648166089008447,
+        "fp_gpu128": 0.17404664437981054
+      },
+      "disjoint_cpu": true
+    },
+    {
+      "input_hashes_identical": true,
+      "resource_commands_identical": true,
+      "pair": [
+        "train_cpu",
+        "fp_gpu128"
+      ],
+      "rep": 3,
+      "serial_e2e_s": 179.454656124115,
+      "colocate_e2e_s": 102.14936113357544,
+      "e2e_speedup": 1.7567868671195253,
+      "e2e_reduction_pct": 43.07789870722185,
+      "serial_compute_union_s": 130.92451190948486,
+      "colocate_compute_union_s": 85.08824348449707,
+      "compute_overlap_s": 43.083394050598145,
+      "application_overlap_s": 73.06241178512573,
+      "compute_slowdown_pct": {
+        "train_cpu": -4.9033050235396285,
+        "fp_gpu128": 0.1802299678581587
+      },
+      "application_slowdown_pct": {
+        "train_cpu": -4.047521906338913,
+        "fp_gpu128": -0.5787321515372423
+      },
+      "disjoint_cpu": true
+    }
+  ]
+}

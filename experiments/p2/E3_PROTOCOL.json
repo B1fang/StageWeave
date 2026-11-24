@@ -1,0 +1,39 @@
+{
+  "recorded_before_e3_utc": "2026-11-17T10:30:12.466790+00:00",
+  "source_sha256": {
+    "scripts/e3_driver.py": "fe9e71d54f27e346fbce63854e3e1a4067d68c964a41a400dbceb7d25a5687be",
+    "scripts/e3_native_worker.py": "f268fc2d4715df4549353c6be5e6aa978af7175485ec8a356897919f275f95e9",
+    "scripts/e3_md_step.sh": "d5a365b2aa70c428d1c835f785f9658f38980de02a45da21f4500d92276d1d5b",
+    "scripts/e3_fp_step.sh": "ec669fe7afc407a77d339ea85f2516f63ec13b7e915aa4da8be7d8563946e5e2",
+    "scripts/005_e3.sh": "04ae20a5d62ea8a91d5eefaa20eb89ce3b1df79cbdfb23e5a88a5123f9c1af89",
+    "scripts/005b_validate_e3.sh": "31688431d48e686acfc64af69f00e0787847432e59a00b79d42c3786adb02781",
+    "scripts/validate_e3.py": "c4b666b730e0f49fa0593cb0e54694382ca3c0888aae59c6b876c0e51749e9ef",
+    "scripts/task_exec.e3.sh": "8684f051030e28a3e92000ac9fcc2fd41246d51106810149c9c61a4075b23c50"
+  },
+  "system_configuration": [
+    {
+      "id": 0,
+      "atoms": 32,
+      "md_steps": 1200,
+      "volume_scale": 1.0
+    },
+    {
+      "id": 1,
+      "atoms": 16,
+      "md_steps": 24000,
+      "volume_scale": 1.0303010000000001
+    }
+  ],
+  "same_parameters_in_both_modes": true,
+  "md_temperature_K": 20,
+  "md_dt_ps": 1e-05,
+  "fp": {
+    "backend": "cpu",
+    "ecutwfc_Ry": 30,
+    "nbands": 128,
+    "scf_thr": 1e-06
+  },
+  "baseline_in_stage_parallel": true,
+  "full_next_training_data_required": true,
+  "scope": "from validated model checkpoint through native preparation of next training inputs; no initial train timing or next train execution"
+}

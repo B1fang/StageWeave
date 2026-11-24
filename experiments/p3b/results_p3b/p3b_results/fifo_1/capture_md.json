@@ -1,0 +1,1410 @@
+[
+  {
+    "id": "iter0.md.task.000.000000",
+    "scope": "iter0.md.system0",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 0; else bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi/task.000.000000",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj",
+        "metadata.json",
+        "resources.jsonl",
+        "output.log",
+        "output_timestamps.jsonl"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 2,
+        "memory_size": 8
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/dispatcher/model_devi"
+      },
+      "group_size": 1
+    }
+  },
+  {
+    "id": "iter0.md.task.000.000001",
+    "scope": "iter0.md.system0",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 0; else bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi/task.000.000001",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj",
+        "metadata.json",
+        "resources.jsonl",
+        "output.log",
+        "output_timestamps.jsonl"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 2,
+        "memory_size": 8
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/dispatcher/model_devi"
+      },
+      "group_size": 1
+    }
+  },
+  {
+    "id": "iter0.md.task.000.000002",
+    "scope": "iter0.md.system0",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 0; else bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi/task.000.000002",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj",
+        "metadata.json",
+        "resources.jsonl",
+        "output.log",
+        "output_timestamps.jsonl"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 2,
+        "memory_size": 8
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/dispatcher/model_devi"
+      },
+      "group_size": 1
+    }
+  },
+  {
+    "id": "iter0.md.task.000.000003",
+    "scope": "iter0.md.system0",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 0; else bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi/task.000.000003",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj",
+        "metadata.json",
+        "resources.jsonl",
+        "output.log",
+        "output_timestamps.jsonl"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 2,
+        "memory_size": 8
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/dispatcher/model_devi"
+      },
+      "group_size": 1
+    }
+  },
+  {
+    "id": "iter0.md.task.001.000000",
+    "scope": "iter0.md.system1",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 0; else bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi/task.001.000000",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj",
+        "metadata.json",
+        "resources.jsonl",
+        "output.log",
+        "output_timestamps.jsonl"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 2,
+        "memory_size": 8
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/dispatcher/model_devi"
+      },
+      "group_size": 1
+    }
+  },
+  {
+    "id": "iter0.md.task.001.000001",
+    "scope": "iter0.md.system1",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 0; else bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi/task.001.000001",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj",
+        "metadata.json",
+        "resources.jsonl",
+        "output.log",
+        "output_timestamps.jsonl"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 2,
+        "memory_size": 8
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/dispatcher/model_devi"
+      },
+      "group_size": 1
+    }
+  },
+  {
+    "id": "iter0.md.task.001.000002",
+    "scope": "iter0.md.system1",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 0; else bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi/task.001.000002",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj",
+        "metadata.json",
+        "resources.jsonl",
+        "output.log",
+        "output_timestamps.jsonl"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 2,
+        "memory_size": 8
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/dispatcher/model_devi"
+      },
+      "group_size": 1
+    }
+  },
+  {
+    "id": "iter0.md.task.001.000003",
+    "scope": "iter0.md.system1",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 0; else bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi/task.001.000003",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj",
+        "metadata.json",
+        "resources.jsonl",
+        "output.log",
+        "output_timestamps.jsonl"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 2,
+        "memory_size": 8
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/dispatcher/model_devi"
+      },
+      "group_size": 1
+    }
+  },
+  {
+    "id": "iter0.md.task.002.000000",
+    "scope": "iter0.md.system2",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 0; else bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi/task.002.000000",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj",
+        "metadata.json",
+        "resources.jsonl",
+        "output.log",
+        "output_timestamps.jsonl"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 2,
+        "memory_size": 8
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/dispatcher/model_devi"
+      },
+      "group_size": 1
+    }
+  },
+  {
+    "id": "iter0.md.task.002.000001",
+    "scope": "iter0.md.system2",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 0; else bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi/task.002.000001",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj",
+        "metadata.json",
+        "resources.jsonl",
+        "output.log",
+        "output_timestamps.jsonl"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 2,
+        "memory_size": 8
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/dispatcher/model_devi"
+      },
+      "group_size": 1
+    }
+  },
+  {
+    "id": "iter0.md.task.002.000002",
+    "scope": "iter0.md.system2",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 0; else bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi/task.002.000002",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj",
+        "metadata.json",
+        "resources.jsonl",
+        "output.log",
+        "output_timestamps.jsonl"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 2,
+        "memory_size": 8
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/dispatcher/model_devi"
+      },
+      "group_size": 1
+    }
+  },
+  {
+    "id": "iter0.md.task.002.000003",
+    "scope": "iter0.md.system2",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 0; else bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi/task.002.000003",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj",
+        "metadata.json",
+        "resources.jsonl",
+        "output.log",
+        "output_timestamps.jsonl"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 2,
+        "memory_size": 8
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/dispatcher/model_devi"
+      },
+      "group_size": 1
+    }
+  },
+  {
+    "id": "iter0.md.task.003.000000",
+    "scope": "iter0.md.system3",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 0; else bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi/task.003.000000",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj",
+        "metadata.json",
+        "resources.jsonl",
+        "output.log",
+        "output_timestamps.jsonl"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 2,
+        "memory_size": 8
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/dispatcher/model_devi"
+      },
+      "group_size": 1
+    }
+  },
+  {
+    "id": "iter0.md.task.003.000001",
+    "scope": "iter0.md.system3",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 0; else bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi/task.003.000001",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj",
+        "metadata.json",
+        "resources.jsonl",
+        "output.log",
+        "output_timestamps.jsonl"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 2,
+        "memory_size": 8
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/dispatcher/model_devi"
+      },
+      "group_size": 1
+    }
+  },
+  {
+    "id": "iter0.md.task.003.000002",
+    "scope": "iter0.md.system3",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 0; else bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi/task.003.000002",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj",
+        "metadata.json",
+        "resources.jsonl",
+        "output.log",
+        "output_timestamps.jsonl"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 2,
+        "memory_size": 8
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/dispatcher/model_devi"
+      },
+      "group_size": 1
+    }
+  },
+  {
+    "id": "iter0.md.task.003.000003",
+    "scope": "iter0.md.system3",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 0; else bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi/task.003.000003",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj",
+        "metadata.json",
+        "resources.jsonl",
+        "output.log",
+        "output_timestamps.jsonl"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 2,
+        "memory_size": 8
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/dispatcher/model_devi"
+      },
+      "group_size": 1
+    }
+  },
+  {
+    "id": "iter0.md.task.004.000000",
+    "scope": "iter0.md.system4",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 0; else bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi/task.004.000000",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj",
+        "metadata.json",
+        "resources.jsonl",
+        "output.log",
+        "output_timestamps.jsonl"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 2,
+        "memory_size": 8
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/dispatcher/model_devi"
+      },
+      "group_size": 1
+    }
+  },
+  {
+    "id": "iter0.md.task.004.000001",
+    "scope": "iter0.md.system4",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 0; else bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi/task.004.000001",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj",
+        "metadata.json",
+        "resources.jsonl",
+        "output.log",
+        "output_timestamps.jsonl"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 2,
+        "memory_size": 8
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/dispatcher/model_devi"
+      },
+      "group_size": 1
+    }
+  },
+  {
+    "id": "iter0.md.task.004.000002",
+    "scope": "iter0.md.system4",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 0; else bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi/task.004.000002",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj",
+        "metadata.json",
+        "resources.jsonl",
+        "output.log",
+        "output_timestamps.jsonl"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 2,
+        "memory_size": 8
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/dispatcher/model_devi"
+      },
+      "group_size": 1
+    }
+  },
+  {
+    "id": "iter0.md.task.004.000003",
+    "scope": "iter0.md.system4",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 0; else bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi/task.004.000003",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj",
+        "metadata.json",
+        "resources.jsonl",
+        "output.log",
+        "output_timestamps.jsonl"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 2,
+        "memory_size": 8
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/dispatcher/model_devi"
+      },
+      "group_size": 1
+    }
+  },
+  {
+    "id": "iter0.md.task.005.000000",
+    "scope": "iter0.md.system5",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 0; else bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi/task.005.000000",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj",
+        "metadata.json",
+        "resources.jsonl",
+        "output.log",
+        "output_timestamps.jsonl"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 2,
+        "memory_size": 8
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/dispatcher/model_devi"
+      },
+      "group_size": 1
+    }
+  },
+  {
+    "id": "iter0.md.task.005.000001",
+    "scope": "iter0.md.system5",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 0; else bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi/task.005.000001",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj",
+        "metadata.json",
+        "resources.jsonl",
+        "output.log",
+        "output_timestamps.jsonl"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 2,
+        "memory_size": 8
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/dispatcher/model_devi"
+      },
+      "group_size": 1
+    }
+  },
+  {
+    "id": "iter0.md.task.005.000002",
+    "scope": "iter0.md.system5",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 0; else bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi/task.005.000002",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj",
+        "metadata.json",
+        "resources.jsonl",
+        "output.log",
+        "output_timestamps.jsonl"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 2,
+        "memory_size": 8
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/dispatcher/model_devi"
+      },
+      "group_size": 1
+    }
+  },
+  {
+    "id": "iter0.md.task.005.000003",
+    "scope": "iter0.md.system5",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 0; else bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi/task.005.000003",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj",
+        "metadata.json",
+        "resources.jsonl",
+        "output.log",
+        "output_timestamps.jsonl"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 2,
+        "memory_size": 8
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/dispatcher/model_devi"
+      },
+      "group_size": 1
+    }
+  },
+  {
+    "id": "iter0.md.task.006.000000",
+    "scope": "iter0.md.system6",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 0; else bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi/task.006.000000",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj",
+        "metadata.json",
+        "resources.jsonl",
+        "output.log",
+        "output_timestamps.jsonl"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 2,
+        "memory_size": 8
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/dispatcher/model_devi"
+      },
+      "group_size": 1
+    }
+  },
+  {
+    "id": "iter0.md.task.006.000001",
+    "scope": "iter0.md.system6",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 0; else bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi/task.006.000001",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj",
+        "metadata.json",
+        "resources.jsonl",
+        "output.log",
+        "output_timestamps.jsonl"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 2,
+        "memory_size": 8
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/dispatcher/model_devi"
+      },
+      "group_size": 1
+    }
+  },
+  {
+    "id": "iter0.md.task.006.000002",
+    "scope": "iter0.md.system6",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 0; else bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi/task.006.000002",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj",
+        "metadata.json",
+        "resources.jsonl",
+        "output.log",
+        "output_timestamps.jsonl"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 2,
+        "memory_size": 8
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/dispatcher/model_devi"
+      },
+      "group_size": 1
+    }
+  },
+  {
+    "id": "iter0.md.task.006.000003",
+    "scope": "iter0.md.system6",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 0; else bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi/task.006.000003",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj",
+        "metadata.json",
+        "resources.jsonl",
+        "output.log",
+        "output_timestamps.jsonl"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 2,
+        "memory_size": 8
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/dispatcher/model_devi"
+      },
+      "group_size": 1
+    }
+  },
+  {
+    "id": "iter0.md.task.007.000000",
+    "scope": "iter0.md.system7",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 0; else bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi/task.007.000000",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj",
+        "metadata.json",
+        "resources.jsonl",
+        "output.log",
+        "output_timestamps.jsonl"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 2,
+        "memory_size": 8
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/dispatcher/model_devi"
+      },
+      "group_size": 1
+    }
+  },
+  {
+    "id": "iter0.md.task.007.000001",
+    "scope": "iter0.md.system7",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 0; else bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi/task.007.000001",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj",
+        "metadata.json",
+        "resources.jsonl",
+        "output.log",
+        "output_timestamps.jsonl"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 2,
+        "memory_size": 8
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/dispatcher/model_devi"
+      },
+      "group_size": 1
+    }
+  },
+  {
+    "id": "iter0.md.task.007.000002",
+    "scope": "iter0.md.system7",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 0; else bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi/task.007.000002",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj",
+        "metadata.json",
+        "resources.jsonl",
+        "output.log",
+        "output_timestamps.jsonl"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 2,
+        "memory_size": 8
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/dispatcher/model_devi"
+      },
+      "group_size": 1
+    }
+  },
+  {
+    "id": "iter0.md.task.007.000003",
+    "scope": "iter0.md.system7",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 0; else bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi/task.007.000003",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj",
+        "metadata.json",
+        "resources.jsonl",
+        "output.log",
+        "output_timestamps.jsonl"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 2,
+        "memory_size": 8
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p3b/run_1162568/fifo_1/dispatcher/model_devi"
+      },
+      "group_size": 1
+    }
+  }
+]

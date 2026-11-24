@@ -1,0 +1,1100 @@
+[
+  {
+    "pair": [
+      "train",
+      "fp_cpu"
+    ],
+    "rep": 1,
+    "scheduling": "serial",
+    "start": 1794909263.415457,
+    "tasks": [
+      {
+        "kind": "train",
+        "step_launch": 1794909263.4402382,
+        "command": [
+          "srun",
+          "--exclusive",
+          "--exact",
+          "--mpi=none",
+          "-N1",
+          "-n1",
+          "-c4",
+          "--mem=8G",
+          "--gres=dcu:1",
+          "--cpu-bind=cores",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+          "train"
+        ],
+        "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_1/serial/train",
+        "exit_code": 0,
+        "step_end": 1794909359.0115328
+      },
+      {
+        "kind": "fp_cpu",
+        "step_launch": 1794909359.0686517,
+        "command": [
+          "srun",
+          "--exclusive",
+          "--exact",
+          "--mpi=none",
+          "-N1",
+          "-n1",
+          "-c4",
+          "--mem=8G",
+          "--gres=none",
+          "--cpu-bind=cores",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+          "fp_cpu"
+        ],
+        "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_1/serial/fp_cpu",
+        "exit_code": 0,
+        "step_end": 1794909449.1983964
+      }
+    ],
+    "end": 1794909449.1984222,
+    "e2e_s": 185.78296518325806
+  },
+  {
+    "pair": [
+      "train",
+      "fp_cpu"
+    ],
+    "rep": 1,
+    "scheduling": "colocate",
+    "start": 1794909449.210857,
+    "tasks": [
+      {
+        "kind": "fp_cpu",
+        "step_launch": 1794909449.2904077,
+        "command": [
+          "srun",
+          "--exclusive",
+          "--exact",
+          "--mpi=none",
+          "-N1",
+          "-n1",
+          "-c4",
+          "--mem=8G",
+          "--gres=none",
+          "--cpu-bind=cores",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+          "fp_cpu"
+        ],
+        "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_1/colocate/fp_cpu",
+        "exit_code": 0,
+        "step_end": 1794909540.1599905
+      },
+      {
+        "kind": "train",
+        "step_launch": 1794909449.2360454,
+        "command": [
+          "srun",
+          "--exclusive",
+          "--exact",
+          "--mpi=none",
+          "-N1",
+          "-n1",
+          "-c4",
+          "--mem=8G",
+          "--gres=dcu:1",
+          "--cpu-bind=cores",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+          "train"
+        ],
+        "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_1/colocate/train",
+        "exit_code": 0,
+        "step_end": 1794909545.06356
+      }
+    ],
+    "end": 1794909545.1637003,
+    "e2e_s": 95.95284342765808
+  },
+  {
+    "pair": [
+      "train",
+      "fp_cpu"
+    ],
+    "rep": 2,
+    "scheduling": "colocate",
+    "start": 1794909545.1808689,
+    "tasks": [
+      {
+        "kind": "fp_cpu",
+        "step_launch": 1794909545.2566502,
+        "command": [
+          "srun",
+          "--exclusive",
+          "--exact",
+          "--mpi=none",
+          "-N1",
+          "-n1",
+          "-c4",
+          "--mem=8G",
+          "--gres=none",
+          "--cpu-bind=cores",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+          "fp_cpu"
+        ],
+        "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_2/colocate/fp_cpu",
+        "exit_code": 0,
+        "step_end": 1794909635.724128
+      },
+      {
+        "kind": "train",
+        "step_launch": 1794909545.2028246,
+        "command": [
+          "srun",
+          "--exclusive",
+          "--exact",
+          "--mpi=none",
+          "-N1",
+          "-n1",
+          "-c4",
+          "--mem=8G",
+          "--gres=dcu:1",
+          "--cpu-bind=cores",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+          "train"
+        ],
+        "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_2/colocate/train",
+        "exit_code": 0,
+        "step_end": 1794909641.1281226
+      }
+    ],
+    "end": 1794909641.2282596,
+    "e2e_s": 96.0473906993866
+  },
+  {
+    "pair": [
+      "train",
+      "fp_cpu"
+    ],
+    "rep": 2,
+    "scheduling": "serial",
+    "start": 1794909641.2404752,
+    "tasks": [
+      {
+        "kind": "train",
+        "step_launch": 1794909641.2648985,
+        "command": [
+          "srun",
+          "--exclusive",
+          "--exact",
+          "--mpi=none",
+          "-N1",
+          "-n1",
+          "-c4",
+          "--mem=8G",
+          "--gres=dcu:1",
+          "--cpu-bind=cores",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+          "train"
+        ],
+        "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_2/serial/train",
+        "exit_code": 0,
+        "step_end": 1794909736.8027442
+      },
+      {
+        "kind": "fp_cpu",
+        "step_launch": 1794909736.8606746,
+        "command": [
+          "srun",
+          "--exclusive",
+          "--exact",
+          "--mpi=none",
+          "-N1",
+          "-n1",
+          "-c4",
+          "--mem=8G",
+          "--gres=none",
+          "--cpu-bind=cores",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+          "fp_cpu"
+        ],
+        "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_2/serial/fp_cpu",
+        "exit_code": 0,
+        "step_end": 1794909827.0005991
+      }
+    ],
+    "end": 1794909827.0006263,
+    "e2e_s": 185.7601511478424
+  },
+  {
+    "pair": [
+      "train",
+      "fp_cpu"
+    ],
+    "rep": 3,
+    "scheduling": "serial",
+    "start": 1794909827.0189207,
+    "tasks": [
+      {
+        "kind": "train",
+        "step_launch": 1794909827.0450742,
+        "command": [
+          "srun",
+          "--exclusive",
+          "--exact",
+          "--mpi=none",
+          "-N1",
+          "-n1",
+          "-c4",
+          "--mem=8G",
+          "--gres=dcu:1",
+          "--cpu-bind=cores",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+          "train"
+        ],
+        "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_3/serial/train",
+        "exit_code": 0,
+        "step_end": 1794909922.1385014
+      },
+      {
+        "kind": "fp_cpu",
+        "step_launch": 1794909922.2047727,
+        "command": [
+          "srun",
+          "--exclusive",
+          "--exact",
+          "--mpi=none",
+          "-N1",
+          "-n1",
+          "-c4",
+          "--mem=8G",
+          "--gres=none",
+          "--cpu-bind=cores",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+          "fp_cpu"
+        ],
+        "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_3/serial/fp_cpu",
+        "exit_code": 0,
+        "step_end": 1794910012.4758458
+      }
+    ],
+    "end": 1794910012.4758737,
+    "e2e_s": 185.45695304870605
+  },
+  {
+    "pair": [
+      "train",
+      "fp_cpu"
+    ],
+    "rep": 3,
+    "scheduling": "colocate",
+    "start": 1794910012.4902859,
+    "tasks": [
+      {
+        "kind": "fp_cpu",
+        "step_launch": 1794910012.5746894,
+        "command": [
+          "srun",
+          "--exclusive",
+          "--exact",
+          "--mpi=none",
+          "-N1",
+          "-n1",
+          "-c4",
+          "--mem=8G",
+          "--gres=none",
+          "--cpu-bind=cores",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+          "fp_cpu"
+        ],
+        "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_3/colocate/fp_cpu",
+        "exit_code": 0,
+        "step_end": 1794910103.149443
+      },
+      {
+        "kind": "train",
+        "step_launch": 1794910012.5153792,
+        "command": [
+          "srun",
+          "--exclusive",
+          "--exact",
+          "--mpi=none",
+          "-N1",
+          "-n1",
+          "-c4",
+          "--mem=8G",
+          "--gres=dcu:1",
+          "--cpu-bind=cores",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+          "train"
+        ],
+        "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_fp_cpu/rep_3/colocate/train",
+        "exit_code": 0,
+        "step_end": 1794910108.153238
+      }
+    ],
+    "end": 1794910108.2533681,
+    "e2e_s": 95.76308226585388
+  },
+  {
+    "pair": [
+      "md",
+      "fp_cpu"
+    ],
+    "rep": 1,
+    "scheduling": "serial",
+    "start": 1794910108.274779,
+    "tasks": [
+      {
+        "kind": "md",
+        "step_launch": 1794910108.3209238,
+        "command": [
+          "srun",
+          "--exclusive",
+          "--exact",
+          "--mpi=none",
+          "-N1",
+          "-n1",
+          "-c4",
+          "--mem=8G",
+          "--gres=dcu:1",
+          "--cpu-bind=cores",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+          "md"
+        ],
+        "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_1/serial/md",
+        "exit_code": 0,
+        "step_end": 1794910166.1555715
+      },
+      {
+        "kind": "fp_cpu",
+        "step_launch": 1794910166.2107217,
+        "command": [
+          "srun",
+          "--exclusive",
+          "--exact",
+          "--mpi=none",
+          "-N1",
+          "-n1",
+          "-c4",
+          "--mem=8G",
+          "--gres=none",
+          "--cpu-bind=cores",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+          "fp_cpu"
+        ],
+        "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_1/serial/fp_cpu",
+        "exit_code": 0,
+        "step_end": 1794910256.656749
+      }
+    ],
+    "end": 1794910256.6567736,
+    "e2e_s": 148.3819944858551
+  },
+  {
+    "pair": [
+      "md",
+      "fp_cpu"
+    ],
+    "rep": 1,
+    "scheduling": "colocate",
+    "start": 1794910256.6695967,
+    "tasks": [
+      {
+        "kind": "md",
+        "step_launch": 1794910256.7160215,
+        "command": [
+          "srun",
+          "--exclusive",
+          "--exact",
+          "--mpi=none",
+          "-N1",
+          "-n1",
+          "-c4",
+          "--mem=8G",
+          "--gres=dcu:1",
+          "--cpu-bind=cores",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+          "md"
+        ],
+        "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_1/colocate/md",
+        "exit_code": 0,
+        "step_end": 1794910314.616269
+      },
+      {
+        "kind": "fp_cpu",
+        "step_launch": 1794910256.7706566,
+        "command": [
+          "srun",
+          "--exclusive",
+          "--exact",
+          "--mpi=none",
+          "-N1",
+          "-n1",
+          "-c4",
+          "--mem=8G",
+          "--gres=none",
+          "--cpu-bind=cores",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+          "fp_cpu"
+        ],
+        "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_1/colocate/fp_cpu",
+        "exit_code": 0,
+        "step_end": 1794910346.938677
+      }
+    ],
+    "end": 1794910347.038809,
+    "e2e_s": 90.36921238899231
+  },
+  {
+    "pair": [
+      "md",
+      "fp_cpu"
+    ],
+    "rep": 2,
+    "scheduling": "colocate",
+    "start": 1794910347.0578341,
+    "tasks": [
+      {
+        "kind": "md",
+        "step_launch": 1794910347.104185,
+        "command": [
+          "srun",
+          "--exclusive",
+          "--exact",
+          "--mpi=none",
+          "-N1",
+          "-n1",
+          "-c4",
+          "--mem=8G",
+          "--gres=dcu:1",
+          "--cpu-bind=cores",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+          "md"
+        ],
+        "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_2/colocate/md",
+        "exit_code": 0,
+        "step_end": 1794910404.4032662
+      },
+      {
+        "kind": "fp_cpu",
+        "step_launch": 1794910347.1548495,
+        "command": [
+          "srun",
+          "--exclusive",
+          "--exact",
+          "--mpi=none",
+          "-N1",
+          "-n1",
+          "-c4",
+          "--mem=8G",
+          "--gres=none",
+          "--cpu-bind=cores",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+          "fp_cpu"
+        ],
+        "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_2/colocate/fp_cpu",
+        "exit_code": 0,
+        "step_end": 1794910437.8261433
+      }
+    ],
+    "end": 1794910437.926291,
+    "e2e_s": 90.86845684051514
+  },
+  {
+    "pair": [
+      "md",
+      "fp_cpu"
+    ],
+    "rep": 2,
+    "scheduling": "serial",
+    "start": 1794910437.9394162,
+    "tasks": [
+      {
+        "kind": "md",
+        "step_launch": 1794910437.9846954,
+        "command": [
+          "srun",
+          "--exclusive",
+          "--exact",
+          "--mpi=none",
+          "-N1",
+          "-n1",
+          "-c4",
+          "--mem=8G",
+          "--gres=dcu:1",
+          "--cpu-bind=cores",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+          "md"
+        ],
+        "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_2/serial/md",
+        "exit_code": 0,
+        "step_end": 1794910496.3990283
+      },
+      {
+        "kind": "fp_cpu",
+        "step_launch": 1794910496.4522371,
+        "command": [
+          "srun",
+          "--exclusive",
+          "--exact",
+          "--mpi=none",
+          "-N1",
+          "-n1",
+          "-c4",
+          "--mem=8G",
+          "--gres=none",
+          "--cpu-bind=cores",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+          "fp_cpu"
+        ],
+        "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_2/serial/fp_cpu",
+        "exit_code": 0,
+        "step_end": 1794910587.2127469
+      }
+    ],
+    "end": 1794910587.2127748,
+    "e2e_s": 149.27335858345032
+  },
+  {
+    "pair": [
+      "md",
+      "fp_cpu"
+    ],
+    "rep": 3,
+    "scheduling": "serial",
+    "start": 1794910587.2320106,
+    "tasks": [
+      {
+        "kind": "md",
+        "step_launch": 1794910587.2791328,
+        "command": [
+          "srun",
+          "--exclusive",
+          "--exact",
+          "--mpi=none",
+          "-N1",
+          "-n1",
+          "-c4",
+          "--mem=8G",
+          "--gres=dcu:1",
+          "--cpu-bind=cores",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+          "md"
+        ],
+        "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_3/serial/md",
+        "exit_code": 0,
+        "step_end": 1794910645.0868251
+      },
+      {
+        "kind": "fp_cpu",
+        "step_launch": 1794910645.1406353,
+        "command": [
+          "srun",
+          "--exclusive",
+          "--exact",
+          "--mpi=none",
+          "-N1",
+          "-n1",
+          "-c4",
+          "--mem=8G",
+          "--gres=none",
+          "--cpu-bind=cores",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+          "fp_cpu"
+        ],
+        "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_3/serial/fp_cpu",
+        "exit_code": 0,
+        "step_end": 1794910735.9026325
+      }
+    ],
+    "end": 1794910735.9026587,
+    "e2e_s": 148.67064809799194
+  },
+  {
+    "pair": [
+      "md",
+      "fp_cpu"
+    ],
+    "rep": 3,
+    "scheduling": "colocate",
+    "start": 1794910735.916891,
+    "tasks": [
+      {
+        "kind": "md",
+        "step_launch": 1794910735.9637752,
+        "command": [
+          "srun",
+          "--exclusive",
+          "--exact",
+          "--mpi=none",
+          "-N1",
+          "-n1",
+          "-c4",
+          "--mem=8G",
+          "--gres=dcu:1",
+          "--cpu-bind=cores",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+          "md"
+        ],
+        "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_3/colocate/md",
+        "exit_code": 0,
+        "step_end": 1794910793.8645754
+      },
+      {
+        "kind": "fp_cpu",
+        "step_launch": 1794910736.0186224,
+        "command": [
+          "srun",
+          "--exclusive",
+          "--exact",
+          "--mpi=none",
+          "-N1",
+          "-n1",
+          "-c4",
+          "--mem=8G",
+          "--gres=none",
+          "--cpu-bind=cores",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+          "fp_cpu"
+        ],
+        "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/md_fp_cpu/rep_3/colocate/fp_cpu",
+        "exit_code": 0,
+        "step_end": 1794910826.286846
+      }
+    ],
+    "end": 1794910826.3869915,
+    "e2e_s": 90.47010040283203
+  },
+  {
+    "pair": [
+      "train_cpu",
+      "fp_gpu128"
+    ],
+    "rep": 1,
+    "scheduling": "serial",
+    "start": 1794910826.4069073,
+    "tasks": [
+      {
+        "kind": "train_cpu",
+        "step_launch": 1794910826.431114,
+        "command": [
+          "srun",
+          "--exclusive",
+          "--exact",
+          "--mpi=none",
+          "-N1",
+          "-n1",
+          "-c4",
+          "--mem=8G",
+          "--gres=none",
+          "--cpu-bind=cores",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+          "train_cpu"
+        ],
+        "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_1/serial/train_cpu",
+        "exit_code": 0,
+        "step_end": 1794910902.8008804
+      },
+      {
+        "kind": "fp_gpu128",
+        "step_launch": 1794910902.8592865,
+        "command": [
+          "srun",
+          "--exclusive",
+          "--exact",
+          "--mpi=none",
+          "-N1",
+          "-n1",
+          "-c4",
+          "--mem=8G",
+          "--gres=dcu:1",
+          "--cpu-bind=cores",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+          "fp_gpu128"
+        ],
+        "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_1/serial/fp_gpu128",
+        "exit_code": 0,
+        "step_end": 1794911005.202271
+      }
+    ],
+    "end": 1794911005.2023082,
+    "e2e_s": 178.79540085792542
+  },
+  {
+    "pair": [
+      "train_cpu",
+      "fp_gpu128"
+    ],
+    "rep": 1,
+    "scheduling": "colocate",
+    "start": 1794911005.2160108,
+    "tasks": [
+      {
+        "kind": "train_cpu",
+        "step_launch": 1794911005.2396953,
+        "command": [
+          "srun",
+          "--exclusive",
+          "--exact",
+          "--mpi=none",
+          "-N1",
+          "-n1",
+          "-c4",
+          "--mem=8G",
+          "--gres=none",
+          "--cpu-bind=cores",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+          "train_cpu"
+        ],
+        "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_1/colocate/train_cpu",
+        "exit_code": 0,
+        "step_end": 1794911081.449222
+      },
+      {
+        "kind": "fp_gpu128",
+        "step_launch": 1794911005.2945538,
+        "command": [
+          "srun",
+          "--exclusive",
+          "--exact",
+          "--mpi=none",
+          "-N1",
+          "-n1",
+          "-c4",
+          "--mem=8G",
+          "--gres=dcu:1",
+          "--cpu-bind=cores",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+          "fp_gpu128"
+        ],
+        "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_1/colocate/fp_gpu128",
+        "exit_code": 0,
+        "step_end": 1794911107.8673835
+      }
+    ],
+    "end": 1794911107.9675071,
+    "e2e_s": 102.75149631500244
+  },
+  {
+    "pair": [
+      "train_cpu",
+      "fp_gpu128"
+    ],
+    "rep": 2,
+    "scheduling": "colocate",
+    "start": 1794911107.9831529,
+    "tasks": [
+      {
+        "kind": "train_cpu",
+        "step_launch": 1794911108.0055592,
+        "command": [
+          "srun",
+          "--exclusive",
+          "--exact",
+          "--mpi=none",
+          "-N1",
+          "-n1",
+          "-c4",
+          "--mem=8G",
+          "--gres=none",
+          "--cpu-bind=cores",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+          "train_cpu"
+        ],
+        "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_2/colocate/train_cpu",
+        "exit_code": 0,
+        "step_end": 1794911185.8154085
+      },
+      {
+        "kind": "fp_gpu128",
+        "step_launch": 1794911108.055248,
+        "command": [
+          "srun",
+          "--exclusive",
+          "--exact",
+          "--mpi=none",
+          "-N1",
+          "-n1",
+          "-c4",
+          "--mem=8G",
+          "--gres=dcu:1",
+          "--cpu-bind=cores",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+          "fp_gpu128"
+        ],
+        "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_2/colocate/fp_gpu128",
+        "exit_code": 0,
+        "step_end": 1794911210.8322396
+      }
+    ],
+    "end": 1794911210.9323657,
+    "e2e_s": 102.94921278953552
+  },
+  {
+    "pair": [
+      "train_cpu",
+      "fp_gpu128"
+    ],
+    "rep": 2,
+    "scheduling": "serial",
+    "start": 1794911210.945787,
+    "tasks": [
+      {
+        "kind": "train_cpu",
+        "step_launch": 1794911210.9698553,
+        "command": [
+          "srun",
+          "--exclusive",
+          "--exact",
+          "--mpi=none",
+          "-N1",
+          "-n1",
+          "-c4",
+          "--mem=8G",
+          "--gres=none",
+          "--cpu-bind=cores",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+          "train_cpu"
+        ],
+        "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_2/serial/train_cpu",
+        "exit_code": 0,
+        "step_end": 1794911286.171649
+      },
+      {
+        "kind": "fp_gpu128",
+        "step_launch": 1794911286.2291067,
+        "command": [
+          "srun",
+          "--exclusive",
+          "--exact",
+          "--mpi=none",
+          "-N1",
+          "-n1",
+          "-c4",
+          "--mem=8G",
+          "--gres=dcu:1",
+          "--cpu-bind=cores",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+          "fp_gpu128"
+        ],
+        "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_2/serial/fp_gpu128",
+        "exit_code": 0,
+        "step_end": 1794911388.7547815
+      }
+    ],
+    "end": 1794911388.754817,
+    "e2e_s": 177.80903005599976
+  },
+  {
+    "pair": [
+      "train_cpu",
+      "fp_gpu128"
+    ],
+    "rep": 3,
+    "scheduling": "serial",
+    "start": 1794911388.77404,
+    "tasks": [
+      {
+        "kind": "train_cpu",
+        "step_launch": 1794911388.796803,
+        "command": [
+          "srun",
+          "--exclusive",
+          "--exact",
+          "--mpi=none",
+          "-N1",
+          "-n1",
+          "-c4",
+          "--mem=8G",
+          "--gres=none",
+          "--cpu-bind=cores",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+          "train_cpu"
+        ],
+        "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_3/serial/train_cpu",
+        "exit_code": 0,
+        "step_end": 1794911465.6478152
+      },
+      {
+        "kind": "fp_gpu128",
+        "step_launch": 1794911465.6989825,
+        "command": [
+          "srun",
+          "--exclusive",
+          "--exact",
+          "--mpi=none",
+          "-N1",
+          "-n1",
+          "-c4",
+          "--mem=8G",
+          "--gres=dcu:1",
+          "--cpu-bind=cores",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+          "fp_gpu128"
+        ],
+        "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_3/serial/fp_gpu128",
+        "exit_code": 0,
+        "step_end": 1794911568.2286682
+      }
+    ],
+    "end": 1794911568.228696,
+    "e2e_s": 179.454656124115
+  },
+  {
+    "pair": [
+      "train_cpu",
+      "fp_gpu128"
+    ],
+    "rep": 3,
+    "scheduling": "colocate",
+    "start": 1794911568.2489545,
+    "tasks": [
+      {
+        "kind": "train_cpu",
+        "step_launch": 1794911568.272171,
+        "command": [
+          "srun",
+          "--exclusive",
+          "--exact",
+          "--mpi=none",
+          "-N1",
+          "-n1",
+          "-c4",
+          "--mem=8G",
+          "--gres=none",
+          "--cpu-bind=cores",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+          "train_cpu"
+        ],
+        "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_3/colocate/train_cpu",
+        "exit_code": 0,
+        "step_end": 1794911642.079255
+      },
+      {
+        "kind": "fp_gpu128",
+        "step_launch": 1794911568.3240075,
+        "command": [
+          "srun",
+          "--exclusive",
+          "--exact",
+          "--mpi=none",
+          "-N1",
+          "-n1",
+          "-c4",
+          "--mem=8G",
+          "--gres=dcu:1",
+          "--cpu-bind=cores",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/gpu_container_exec.sh",
+          "bash",
+          "/public/home/scnethpc26111/stageweave_p2/scripts/task_exec.sh",
+          "fp_gpu128"
+        ],
+        "path": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/004/train_cpu_fp_gpu128/rep_3/colocate/fp_gpu128",
+        "exit_code": 0,
+        "step_end": 1794911670.298191
+      }
+    ],
+    "end": 1794911670.3983157,
+    "e2e_s": 102.14936113357544
+  }
+]

@@ -1,0 +1,12 @@
+{
+    "sys_idx": [
+        0
+    ],
+    "temps": [
+        20,
+        25
+    ],
+    "nsteps": 1200,
+    "trj_freq": 200,
+    "ensemble": "nve"
+}

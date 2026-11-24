@@ -1,0 +1,107 @@
+Info: Local MPI proc number: 1,OpenMP thread number: 1,Total thread number: 1,Local thread limit: 128
+                                                                                     
+                              ABACUS v3.9.0.2
+
+               Atomic-orbital Based Ab-initio Computation at UStc                    
+
+                     Website: http://abacus.ustc.edu.cn/                             
+               Documentation: https://abacus.deepmodeling.com/                       
+                  Repository: https://github.com/abacusmodeling/abacus-develop       
+                              https://github.com/deepmodeling/abacus-develop         
+                      Commit: 05a62ed (Wed Mar 19 20:36:49 2025 +0800)
+
+ Mon Nov 16 15:25:48 2026
+ MAKE THE DIR         : OUT.ABACUS/
+ RUNNING WITH DEVICE  : CPU / Hygon C86 (OPN:7581B)
+ UNIFORM GRID DIM        : 25 * 25 * 25
+ UNIFORM GRID DIM(BIG)   : 25 * 25 * 25
+ DONE(0.0481464  SEC) : SETUP UNITCELL
+ DONE(0.05265    SEC) : INIT K-POINTS
+ ---------------------------------------------------------
+ Self-consistent calculations for electrons
+ ---------------------------------------------------------
+ SPIN    KPOINTS         PROCESSORS  THREADS     
+ 1       1               1           1           
+ ---------------------------------------------------------
+ Use plane wave basis
+ ---------------------------------------------------------
+ ELEMENT NATOM       XC          
+ Si      2           
+ ---------------------------------------------------------
+ Initial plane wave basis and FFT box
+ ---------------------------------------------------------
+ DONE(0.0530343  SEC) : INIT PLANEWAVE
+ DONE(0.0553661  SEC) : LOCAL POTENTIAL
+ DONE(0.0786349  SEC) : NON-LOCAL POTENTIAL
+ MEMORY FOR PSI (MB)  : 0.0914307
+ DONE(0.0786632  SEC) : INIT BASIS
+ -------------------------------------------
+ SELF-CONSISTENT : 
+ -------------------------------------------
+ START CHARGE      : atomic
+ DONE(0.0969937  SEC) : INIT SCF
+ ITER       ETOT/eV          EDIFF/eV         DRHO     TIME/s
+ CG1     -1.97112795e+02   0.00000000e+00   3.1593e-01   0.04
+ CG2     -1.97382937e+02  -2.70141513e-01   1.9290e-02   0.02
+ CG3     -1.97473694e+02  -9.07578012e-02   2.4508e-03   0.03
+ CG4     -1.97480524e+02  -6.82986459e-03   1.2660e-04   0.03
+ CG5     -1.97481046e+02  -5.21419095e-04   4.8824e-05   0.03
+ CG6     -1.97481174e+02  -1.28396811e-04   3.5751e-06   0.02
+ CG7     -1.97481190e+02  -1.59469094e-05   7.3369e-07   0.03
+----------------------------------------------------------------
+ TOTAL-STRESS (KBAR)                                            
+----------------------------------------------------------------
+       415.6596900243        -0.3412200128        -0.2410320467 
+        -0.3412200128       425.5666288540        -3.8682913183 
+        -0.2410320467        -3.8682913183       428.6851384544 
+----------------------------------------------------------------
+ TOTAL-PRESSURE: 423.303819 KBAR
+
+TIME STATISTICS
+---------------------------------------------------------------------
+   CLASS_NAME            NAME          TIME/s  CALLS   AVG/s  PER/%  
+---------------------------------------------------------------------
+                 total                 0.34   15       0.02   100.00 
+ Driver          reading               0.03   1        0.03   9.54   
+ Driver          driver_line           0.30   1        0.30   90.43  
+ ppcell_vnl      init_vnl              0.02   1        0.02   6.85   
+ Ions            opt_ions              0.25   1        0.25   75.10  
+ ESolver_KS_PW   runner                0.23   1        0.23   68.59  
+ ESolver_KS_PW   before_scf            0.02   1        0.02   5.44   
+ Charge          atomic_rho            0.00   2        0.00   1.11   
+ PW_Basis_Sup    recip2real            0.01   52       0.00   3.14   
+ Potential       init_pot              0.01   1        0.01   3.24   
+ Potential       update_from_charge    0.08   8        0.01   24.84  
+ Potential       cal_v_eff             0.08   8        0.01   24.76  
+ H_Hartree_pw    v_hartree             0.00   8        0.00   1.10   
+ PW_Basis_Sup    real2recip            0.01   69       0.00   3.42   
+ PotXC           cal_v_eff             0.08   8        0.01   23.59  
+ XC_Functional   v_xc                  0.08   8        0.01   23.58  
+ PSIInit         initialize_psi        0.01   1        0.01   1.51   
+ DiagoIterAssist diagH_subspace        0.03   7        0.00   8.22   
+ Operator        hPsi                  0.09   207      0.00   25.86  
+ Operator        VeffPW                0.04   207      0.00   13.30  
+ PW_Basis_K      recip2real            0.03   312      0.00   7.91   
+ PW_Basis_K      real2recip            0.02   256      0.00   5.77   
+ Operator        NonlocalPW            0.04   207      0.00   12.43  
+ Nonlocal        add_nonlocal_pp       0.02   207      0.00   4.97   
+ ESolver_KS_PW   hamilt2density_single 0.11   7        0.02   34.06  
+ HSolverPW       solve                 0.11   7        0.02   34.05  
+ DiagoCG         diag_once             0.08   7        0.01   24.84  
+ DiagoCG_New     hpsi_func             0.07   200      0.00   20.12  
+ ElecStatePW     psiToRho              0.01   7        0.00   1.54   
+ Charge_Mixing   mix_rho               0.00   6        0.00   1.07   
+ ModuleIO        write_rhog            0.01   1        0.01   3.91   
+ ESolver_KS_PW   after_scf             0.00   1        0.00   1.23   
+ Forces          cal_force             0.01   1        0.01   1.52   
+ Stress_PW       cal_stress            0.02   1        0.02   4.77   
+ Stress          stress_gga            0.01   1        0.01   1.96   
+ Stress          stress_nl             0.01   1        0.01   1.64   
+ ModuleIO        write_istate_info     0.00   1        0.00   1.46   
+---------------------------------------------------------------------
+
+
+ START  Time  : Mon Nov 16 15:25:48 2026
+ FINISH Time  : Mon Nov 16 15:25:49 2026
+ TOTAL  Time  : 1
+ SEE INFORMATION IN : OUT.ABACUS/

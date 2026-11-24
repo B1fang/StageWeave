@@ -1,0 +1,32 @@
+JobId=1145679 JobName=sw_dev_flags
+   UserId=scnethpc26111(115021) GroupId=scnethpc26111(115021) MCS_label=N/A
+   Priority=1117 Nice=0 Account=scnethpc26111 QOS=user_scnethpc26111
+   JobState=RUNNING Reason=None Dependency=(null)
+   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:00:00 TimeLimit=00:10:00 TimeMin=N/A
+   SubmitTime=2026-11-17T15:46:13 EligibleTime=2026-11-17T15:46:13
+   AccrueTime=2026-11-17T15:46:13
+   StartTime=2026-11-17T15:46:14 EndTime=2026-11-17T15:56:14 Deadline=N/A
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-11-17T15:46:14 Scheduler=Main
+   Partition=hx1hdnormal01 AllocNode:Sid=zz-login01:4129520
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList=f11r2n19
+   BatchHost=f11r2n19
+   StepMgrEnabled=Yes
+   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*
+   ReqTRES=cpu=4,mem=12G,node=1,billing=4,gres/dcu=1
+   AllocTRES=cpu=4,mem=12G,node=1,billing=4,gres/dcu=1
+   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
+   MinCPUsNode=4 MinMemoryNode=12G MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null)
+   Command=/public/home/scnethpc26111/stageweave-p0-20261116/container_flags_diag.sbatch
+   WorkDir=/public/home/scnethpc26111/stageweave-p0-20261116
+   StdErr=/public/home/scnethpc26111/stageweave-p0-20261116/slurm_1145679.err
+   StdIn=/dev/null
+   StdOut=/public/home/scnethpc26111/stageweave-p0-20261116/slurm_1145679.out
+   GresEnforceBind=Yes
+   TresPerNode=gres/dcu:1
+   TresPerTask=cpu=4
+   
+

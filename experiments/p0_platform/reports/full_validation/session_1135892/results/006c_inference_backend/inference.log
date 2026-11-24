@@ -1,0 +1,52 @@
+DeePMD-kit: Successfully load libcudart.so.12
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1794814372.402034 2854446 mlir_graph_optimization_pass.cc:437] MLIR V1 optimization pass is not enabled
+[2026-11-16 15:32:52,493] DEEPMD WARNING You can use the environment variable DP_INFER_BATCH_SIZE tocontrol the inference batch size (nframes * natoms). The default value is 1024.
+[2026-11-16 15:32:52,507] DEEPMD INFO    # ---------------output of dp test--------------- 
+[2026-11-16 15:32:52,507] DEEPMD INFO    # testing system : /public/home/scnethpc26111/stageweave-p0-20261116/minimal_case/initial
+2026-11-16 15:32:52.562773: W tensorflow/core/util/util.cc:163] Not handling type DT_DOUBLE
+2026-11-16 15:32:52.563148: W tensorflow/core/util/util.cc:163] Not handling type DT_DOUBLE
+2026-11-16 15:32:52.563209: W tensorflow/core/util/util.cc:163] Not handling type DT_DOUBLE
+2026-11-16 15:32:52.563571: W tensorflow/core/util/util.cc:163] Not handling type DT_DOUBLE
+2026-11-16 15:32:52.563627: W tensorflow/core/util/util.cc:163] Not handling type DT_DOUBLE
+2026-11-16 15:32:52.563801: W tensorflow/core/util/util.cc:163] Not handling type DT_DOUBLE
+2026-11-16 15:32:52.563854: W tensorflow/core/util/util.cc:163] Not handling type DT_DOUBLE
+2026-11-16 15:32:52.566120: W tensorflow/core/util/util.cc:163] Not handling type DT_DOUBLE
+2026-11-16 15:32:52.566177: W tensorflow/core/util/util.cc:163] Not handling type DT_DOUBLE
+2026-11-16 15:32:52.566407: W tensorflow/core/util/util.cc:163] Not handling type DT_DOUBLE
+2026-11-16 15:32:52.566460: W tensorflow/core/util/util.cc:163] Not handling type DT_DOUBLE
+2026-11-16 15:32:52.612613: W tensorflow/core/util/util.cc:163] Not handling type DT_DOUBLE
+2026-11-16 15:32:52.612776: W tensorflow/core/util/util.cc:163] Not handling type DT_DOUBLE
+2026-11-16 15:32:52.612828: W tensorflow/core/util/util.cc:163] Not handling type DT_DOUBLE
+2026-11-16 15:32:52.612973: W tensorflow/core/util/util.cc:163] Not handling type DT_DOUBLE
+2026-11-16 15:32:52.613023: W tensorflow/core/util/util.cc:163] Not handling type DT_DOUBLE
+2026-11-16 15:32:52.613110: W tensorflow/core/util/util.cc:163] Not handling type DT_DOUBLE
+2026-11-16 15:32:52.613158: W tensorflow/core/util/util.cc:163] Not handling type DT_DOUBLE
+2026-11-16 15:32:52.614796: W tensorflow/core/util/util.cc:163] Not handling type DT_DOUBLE
+2026-11-16 15:32:52.615012: W tensorflow/core/util/util.cc:163] Not handling type DT_DOUBLE
+2026-11-16 15:32:52.615064: W tensorflow/core/util/util.cc:163] Not handling type DT_DOUBLE
+[2026-11-16 15:32:52,685] DEEPMD INFO    # number of test data : 2 
+[2026-11-16 15:32:52,685] DEEPMD INFO    Energy MAE         : 4.130820e+00 eV
+[2026-11-16 15:32:52,685] DEEPMD INFO    Energy RMSE        : 4.130820e+00 eV
+[2026-11-16 15:32:52,685] DEEPMD INFO    Energy MAE/Natoms  : 2.065410e+00 eV
+[2026-11-16 15:32:52,685] DEEPMD INFO    Energy RMSE/Natoms : 2.065410e+00 eV
+[2026-11-16 15:32:52,685] DEEPMD INFO    Force  MAE         : 1.877770e-01 eV/Å
+[2026-11-16 15:32:52,686] DEEPMD INFO    Force  RMSE        : 3.248718e-01 eV/Å
+[2026-11-16 15:32:52,686] DEEPMD INFO    Virial MAE         : 3.403088e+00 eV
+[2026-11-16 15:32:52,686] DEEPMD INFO    Virial RMSE        : 5.825747e+00 eV
+[2026-11-16 15:32:52,686] DEEPMD INFO    Virial MAE/Natoms  : 1.701544e+00 eV
+[2026-11-16 15:32:52,686] DEEPMD INFO    Virial RMSE/Natoms : 2.912873e+00 eV
+[2026-11-16 15:32:52,686] DEEPMD INFO    # ----------------------------------------------- 
+[2026-11-16 15:32:52,686] DEEPMD INFO    # ----------weighted average of errors----------- 
+[2026-11-16 15:32:52,686] DEEPMD INFO    # number of systems : 1
+[2026-11-16 15:32:52,686] DEEPMD INFO    Energy MAE         : 4.130820e+00 eV
+[2026-11-16 15:32:52,686] DEEPMD INFO    Energy RMSE        : 4.130820e+00 eV
+[2026-11-16 15:32:52,686] DEEPMD INFO    Energy MAE/Natoms  : 2.065410e+00 eV
+[2026-11-16 15:32:52,686] DEEPMD INFO    Energy RMSE/Natoms : 2.065410e+00 eV
+[2026-11-16 15:32:52,686] DEEPMD INFO    Force  MAE         : 1.877770e-01 eV/Å
+[2026-11-16 15:32:52,686] DEEPMD INFO    Force  RMSE        : 3.248718e-01 eV/Å
+[2026-11-16 15:32:52,686] DEEPMD INFO    Virial MAE         : 3.403088e+00 eV
+[2026-11-16 15:32:52,686] DEEPMD INFO    Virial RMSE        : 5.825747e+00 eV
+[2026-11-16 15:32:52,686] DEEPMD INFO    Virial MAE/Natoms  : 1.701544e+00 eV
+[2026-11-16 15:32:52,686] DEEPMD INFO    Virial RMSE/Natoms : 2.912873e+00 eV
+[2026-11-16 15:32:52,686] DEEPMD INFO    # ----------------------------------------------- 

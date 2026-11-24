@@ -1,0 +1,19 @@
+                            startmag_type = 2
+                       charge from rho_at = 3.95377
+                         charge should be = 4
+
+ SETUP ATOMIC RHO FOR SPIN 1
+                 Electron number from rho = 64
+           total electron number from rho = 64
+                                should be = 64
+                 charge before normalized = 64
+                  charge after normalized = 64
+ scf  warning : Threshold on eigenvalues was too large.
+                            startmag_type = 2
+                       charge from rho_at = 3.95377434289291
+                         charge should be = 4
+
+ SETUP ATOMIC RHO FOR SPIN 1
+                 Electron number from rho = 64.0000000000002
+           total electron number from rho = 64.0000000000002
+                                should be = 64

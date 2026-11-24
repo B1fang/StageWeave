@@ -1,0 +1,10 @@
+{"time": 1795005115.5719082, "kind": "operation_start", "mode": "plan_md"}
+{"time": 1795005120.549621, "kind": "operation_complete", "mode": "plan_md"}
+{"time": 1795005120.5513003, "kind": "operation_start", "mode": "capture_md"}
+{"time": 1795005125.4342391, "kind": "operation_complete", "mode": "capture_md"}
+{"time": 1795005183.8364937, "kind": "manager_event", "sequence": 1, "event": "task_succeeded", "subject": "iter0.md.task.000.000001"}
+{"time": 1795005185.0226195, "kind": "manager_event", "sequence": 2, "event": "task_succeeded", "subject": "iter0.md.task.000.000000"}
+{"time": 1795005185.0239842, "kind": "manager_event", "sequence": 3, "event": "scope_completed", "subject": "iter0.md.system0"}
+{"time": 1795005195.082481, "kind": "fp_registered", "system": 0, "tasks": ["iter0.fp.task.000.000000"]}
+{"time": 1795005286.8005593, "kind": "manager_event", "sequence": 5, "event": "task_succeeded", "subject": "iter0.fp.task.000.000000"}
+{"time": 1795005286.8043807, "kind": "manager_event", "sequence": 7, "event": "scope_completed", "subject": "iter0.fp.system0"}

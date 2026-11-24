@@ -1,0 +1,96 @@
+DeePMD-kit: Successfully load libcudart.so.12
+Switch to serial execution due to lack of horovod module.
+[2026-11-16 15:23:30,436] DEEPMD INFO    Calculate neighbor statistics... (add --skip-neighbor-stat to skip this step)
+[2026-11-16 15:23:30,482] DEEPMD WARNING You can use the environment variable DP_INFER_BATCH_SIZE tocontrol the inference batch size (nframes * natoms). The default value is 1024.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1794813810.628487 2823409 mlir_graph_optimization_pass.cc:437] MLIR V1 optimization pass is not enabled
+[2026-11-16 15:23:30,763] DEEPMD INFO    Neighbor statistics: training data with minimal neighbor distance: 2.339769
+[2026-11-16 15:23:30,763] DEEPMD INFO    Neighbor statistics: training data with maximum neighbor size: [4] (cutoff radius: 3.500000)
+[2026-11-16 15:23:30,771] DEEPMD INFO     _____               _____   __  __  _____           _     _  _   
+[2026-11-16 15:23:30,771] DEEPMD INFO    |  __ \             |  __ \ |  \/  ||  __ \         | |   (_)| |  
+[2026-11-16 15:23:30,771] DEEPMD INFO    | |  | |  ___   ___ | |__) || \  / || |  | | ______ | | __ _ | |_ 
+[2026-11-16 15:23:30,771] DEEPMD INFO    | |  | | / _ \ / _ \|  ___/ | |\/| || |  | ||______|| |/ /| || __|
+[2026-11-16 15:23:30,771] DEEPMD INFO    | |__| ||  __/|  __/| |     | |  | || |__| |        |   < | || |_ 
+[2026-11-16 15:23:30,771] DEEPMD INFO    |_____/  \___| \___||_|     |_|  |_||_____/         |_|\_\|_| \__|
+[2026-11-16 15:23:30,771] DEEPMD INFO    Please read and cite:
+[2026-11-16 15:23:30,771] DEEPMD INFO    Wang, Zhang, Han and E, Comput.Phys.Comm. 228, 178-184 (2018)
+[2026-11-16 15:23:30,771] DEEPMD INFO    Zeng et al, J. Chem. Phys., 159, 054801 (2023)
+[2026-11-16 15:23:30,771] DEEPMD INFO    Zeng et al, J. Chem. Theory Comput., 21, 4375-4385 (2025)
+[2026-11-16 15:23:30,771] DEEPMD INFO    See https://deepmd.rtfd.io/credits/ for details.
+[2026-11-16 15:23:30,771] DEEPMD INFO    -------------------------------------------------------------------------------------------
+[2026-11-16 15:23:30,771] DEEPMD INFO    installed to:      /tmp/sw_p0_1135892/site/deepmd
+[2026-11-16 15:23:30,771] DEEPMD INFO    source:            v3.1.2
+[2026-11-16 15:23:30,771] DEEPMD INFO    source branch:     HEAD
+[2026-11-16 15:23:30,771] DEEPMD INFO    source commit:     d798b33a
+[2026-11-16 15:23:30,771] DEEPMD INFO    source commit at:  2025-12-11 17:26:11 +0800
+[2026-11-16 15:23:30,771] DEEPMD INFO    use float prec:    double
+[2026-11-16 15:23:30,771] DEEPMD INFO    build variant:     cuda
+[2026-11-16 15:23:30,771] DEEPMD INFO    Backend:           TensorFlow
+[2026-11-16 15:23:30,771] DEEPMD INFO    TF ver:            v2.20.0-rc0-4-g72fbba3d20f
+[2026-11-16 15:23:30,771] DEEPMD INFO    build with TF ver: 2.20.0
+[2026-11-16 15:23:30,771] DEEPMD INFO    build with TF inc: /tmp/build-env-w55xtosb/lib/python3.11/site-packages/tensorflow/include/
+[2026-11-16 15:23:30,771] DEEPMD INFO                       /tmp/build-env-w55xtosb/lib/python3.11/site-packages/tensorflow/include/
+[2026-11-16 15:23:30,771] DEEPMD INFO    build with TF lib: /tmp/build-env-w55xtosb/lib/python3.11/site-packages/tensorflow
+[2026-11-16 15:23:30,771] DEEPMD INFO    running on:        f11r2n19
+[2026-11-16 15:23:30,771] DEEPMD INFO    computing device:  cpu:0
+[2026-11-16 15:23:30,771] DEEPMD INFO    num_intra_threads: 1
+[2026-11-16 15:23:30,771] DEEPMD INFO    num_inter_threads: 1
+[2026-11-16 15:23:30,771] DEEPMD INFO    -------------------------------------------------------------------------------------------
+[2026-11-16 15:23:30,778] DEEPMD INFO    ---Summary of DataSystem: training     -----------------------------------------------
+[2026-11-16 15:23:30,778] DEEPMD INFO    found 1 system(s):
+[2026-11-16 15:23:30,778] DEEPMD INFO                                        system  natoms  bch_sz   n_bch       prob  pbc
+[2026-11-16 15:23:30,778] DEEPMD INFO    -- eweave-p0-20261116/minimal_case/initial       2       1       2  1.000e+00    T
+[2026-11-16 15:23:30,778] DEEPMD INFO    --------------------------------------------------------------------------------------
+[2026-11-16 15:23:30,778] DEEPMD INFO    training without frame parameter
+[2026-11-16 15:23:30,779] DEEPMD INFO    data stating... (this step may take long time)
+[2026-11-16 15:23:30,803] DEEPMD INFO    built lr
+[2026-11-16 15:23:31,262] DEEPMD INFO    built network
+[2026-11-16 15:23:31,769] DEEPMD INFO    built training
+[2026-11-16 15:23:31,797] DEEPMD INFO    initialize model from scratch
+[2026-11-16 15:23:31,940] DEEPMD INFO    start training at lr 1.00e-03 (== 1.00e-03), decay_step 10, decay_rate 0.100000, final lr will be 1.00e-05
+[2026-11-16 15:23:32,144] DEEPMD INFO    batch       0: trn: rmse = 3.48e+00, rmse_e = 2.45e+00, rmse_f = 3.29e-01, lr = 1.00e-03
+[2026-11-16 15:23:32,539] DEEPMD INFO    batch       1: trn: rmse = 3.43e+00, rmse_e = 2.42e+00, rmse_f = 3.28e-01, lr = 1.00e-03
+[2026-11-16 15:23:32,540] DEEPMD INFO    batch       1: total wall time = 0.60 s
+[2026-11-16 15:23:32,544] DEEPMD INFO    batch       2: trn: rmse = 3.38e+00, rmse_e = 2.38e+00, rmse_f = 3.28e-01, lr = 1.00e-03
+[2026-11-16 15:23:32,544] DEEPMD INFO    batch       2: total wall time = 0.00 s
+[2026-11-16 15:23:32,549] DEEPMD INFO    batch       3: trn: rmse = 3.33e+00, rmse_e = 2.35e+00, rmse_f = 3.28e-01, lr = 1.00e-03
+[2026-11-16 15:23:32,549] DEEPMD INFO    batch       3: total wall time = 0.00 s
+[2026-11-16 15:23:32,553] DEEPMD INFO    batch       4: trn: rmse = 3.28e+00, rmse_e = 2.31e+00, rmse_f = 3.27e-01, lr = 1.00e-03
+[2026-11-16 15:23:32,553] DEEPMD INFO    batch       4: total wall time = 0.00 s
+[2026-11-16 15:23:32,558] DEEPMD INFO    batch       5: trn: rmse = 3.23e+00, rmse_e = 2.27e+00, rmse_f = 3.27e-01, lr = 1.00e-03
+[2026-11-16 15:23:32,558] DEEPMD INFO    batch       5: total wall time = 0.00 s
+[2026-11-16 15:23:32,562] DEEPMD INFO    batch       6: trn: rmse = 3.18e+00, rmse_e = 2.24e+00, rmse_f = 3.27e-01, lr = 1.00e-03
+[2026-11-16 15:23:32,562] DEEPMD INFO    batch       6: total wall time = 0.00 s
+[2026-11-16 15:23:32,567] DEEPMD INFO    batch       7: trn: rmse = 3.13e+00, rmse_e = 2.20e+00, rmse_f = 3.27e-01, lr = 1.00e-03
+[2026-11-16 15:23:32,567] DEEPMD INFO    batch       7: total wall time = 0.00 s
+[2026-11-16 15:23:32,571] DEEPMD INFO    batch       8: trn: rmse = 3.09e+00, rmse_e = 2.17e+00, rmse_f = 3.26e-01, lr = 1.00e-03
+[2026-11-16 15:23:32,571] DEEPMD INFO    batch       8: total wall time = 0.00 s
+[2026-11-16 15:23:32,576] DEEPMD INFO    batch       9: trn: rmse = 3.04e+00, rmse_e = 2.13e+00, rmse_f = 3.26e-01, lr = 1.00e-03
+[2026-11-16 15:23:32,576] DEEPMD INFO    batch       9: total wall time = 0.00 s
+[2026-11-16 15:23:32,580] DEEPMD INFO    batch      10: trn: rmse = 2.99e+00, rmse_e = 2.10e+00, rmse_f = 3.25e-01, lr = 1.00e-04
+[2026-11-16 15:23:32,580] DEEPMD INFO    batch      10: total wall time = 0.00 s
+[2026-11-16 15:23:32,701] DEEPMD INFO    saved checkpoint model.ckpt
+[2026-11-16 15:23:32,707] DEEPMD INFO    batch      11: trn: rmse = 2.98e+00, rmse_e = 2.10e+00, rmse_f = 3.25e-01, lr = 1.00e-04
+[2026-11-16 15:23:32,707] DEEPMD INFO    batch      11: total wall time = 0.13 s
+[2026-11-16 15:23:32,711] DEEPMD INFO    batch      12: trn: rmse = 2.98e+00, rmse_e = 2.09e+00, rmse_f = 3.25e-01, lr = 1.00e-04
+[2026-11-16 15:23:32,711] DEEPMD INFO    batch      12: total wall time = 0.00 s
+[2026-11-16 15:23:32,716] DEEPMD INFO    batch      13: trn: rmse = 2.97e+00, rmse_e = 2.09e+00, rmse_f = 3.25e-01, lr = 1.00e-04
+[2026-11-16 15:23:32,716] DEEPMD INFO    batch      13: total wall time = 0.00 s
+[2026-11-16 15:23:32,720] DEEPMD INFO    batch      14: trn: rmse = 2.97e+00, rmse_e = 2.09e+00, rmse_f = 3.25e-01, lr = 1.00e-04
+[2026-11-16 15:23:32,720] DEEPMD INFO    batch      14: total wall time = 0.00 s
+[2026-11-16 15:23:32,725] DEEPMD INFO    batch      15: trn: rmse = 2.96e+00, rmse_e = 2.08e+00, rmse_f = 3.25e-01, lr = 1.00e-04
+[2026-11-16 15:23:32,725] DEEPMD INFO    batch      15: total wall time = 0.00 s
+[2026-11-16 15:23:32,729] DEEPMD INFO    batch      16: trn: rmse = 2.96e+00, rmse_e = 2.08e+00, rmse_f = 3.25e-01, lr = 1.00e-04
+[2026-11-16 15:23:32,729] DEEPMD INFO    batch      16: total wall time = 0.00 s
+[2026-11-16 15:23:32,734] DEEPMD INFO    batch      17: trn: rmse = 2.95e+00, rmse_e = 2.08e+00, rmse_f = 3.25e-01, lr = 1.00e-04
+[2026-11-16 15:23:32,734] DEEPMD INFO    batch      17: total wall time = 0.00 s
+[2026-11-16 15:23:32,738] DEEPMD INFO    batch      18: trn: rmse = 2.95e+00, rmse_e = 2.07e+00, rmse_f = 3.25e-01, lr = 1.00e-04
+[2026-11-16 15:23:32,738] DEEPMD INFO    batch      18: total wall time = 0.00 s
+[2026-11-16 15:23:32,743] DEEPMD INFO    batch      19: trn: rmse = 2.94e+00, rmse_e = 2.07e+00, rmse_f = 3.25e-01, lr = 1.00e-04
+[2026-11-16 15:23:32,743] DEEPMD INFO    batch      19: total wall time = 0.00 s
+[2026-11-16 15:23:32,747] DEEPMD INFO    batch      20: trn: rmse = 2.94e+00, rmse_e = 2.07e+00, rmse_f = 3.25e-01, lr = 1.00e-05
+[2026-11-16 15:23:32,747] DEEPMD INFO    batch      20: total wall time = 0.00 s
+[2026-11-16 15:23:32,837] DEEPMD INFO    saved checkpoint model.ckpt
+[2026-11-16 15:23:32,840] DEEPMD INFO    average training time: 0.0026 s/batch (exclude first 1 batches)
+[2026-11-16 15:23:32,840] DEEPMD INFO    finished training
+[2026-11-16 15:23:32,840] DEEPMD INFO    wall time: 1.071 s

@@ -1,0 +1,91 @@
+[2026-11-17 17:43:43,437] DEEPMD INFO    DeePMD version: 3.1.2
+[2026-11-17 17:43:43,437] DEEPMD INFO    Configuration path: input.json
+[2026-11-17 17:43:43,469] DEEPMD INFO     _____               _____   __  __  _____           _     _  _   
+[2026-11-17 17:43:43,469] DEEPMD INFO    |  __ \             |  __ \ |  \/  ||  __ \         | |   (_)| |  
+[2026-11-17 17:43:43,469] DEEPMD INFO    | |  | |  ___   ___ | |__) || \  / || |  | | ______ | | __ _ | |_ 
+[2026-11-17 17:43:43,469] DEEPMD INFO    | |  | | / _ \ / _ \|  ___/ | |\/| || |  | ||______|| |/ /| || __|
+[2026-11-17 17:43:43,469] DEEPMD INFO    | |__| ||  __/|  __/| |     | |  | || |__| |        |   < | || |_ 
+[2026-11-17 17:43:43,470] DEEPMD INFO    |_____/  \___| \___||_|     |_|  |_||_____/         |_|\_\|_| \__|
+[2026-11-17 17:43:43,470] DEEPMD INFO    Please read and cite:
+[2026-11-17 17:43:43,470] DEEPMD INFO    Wang, Zhang, Han and E, Comput.Phys.Comm. 228, 178-184 (2018)
+[2026-11-17 17:43:43,470] DEEPMD INFO    Zeng et al, J. Chem. Phys., 159, 054801 (2023)
+[2026-11-17 17:43:43,470] DEEPMD INFO    Zeng et al, J. Chem. Theory Comput., 21, 4375-4385 (2025)
+[2026-11-17 17:43:43,470] DEEPMD INFO    See https://deepmd.rtfd.io/credits/ for details.
+[2026-11-17 17:43:43,470] DEEPMD INFO    -------------------------------------------------------
+[2026-11-17 17:43:43,470] DEEPMD INFO    installed to:          /tmp/sw_p2_1146607/python/deepmd
+[2026-11-17 17:43:43,470] DEEPMD INFO    source:                
+[2026-11-17 17:43:43,470] DEEPMD INFO    source branch:         
+[2026-11-17 17:43:43,470] DEEPMD INFO    source commit:         
+[2026-11-17 17:43:43,470] DEEPMD INFO    source commit at:      
+[2026-11-17 17:43:43,470] DEEPMD INFO    use float prec:        double
+[2026-11-17 17:43:43,470] DEEPMD INFO    build variant:         cpu
+[2026-11-17 17:43:43,470] DEEPMD INFO    Backend:               PyTorch
+[2026-11-17 17:43:43,470] DEEPMD INFO    PT ver:                v2.9.0-g22910426114
+[2026-11-17 17:43:43,470] DEEPMD INFO    Enable custom OP:      False
+[2026-11-17 17:43:43,470] DEEPMD INFO    running on:            f12r1n08
+[2026-11-17 17:43:43,470] DEEPMD INFO    computing device:      cpu
+[2026-11-17 17:43:43,470] DEEPMD INFO    HIP_VISIBLE_DEVICES:   unset
+[2026-11-17 17:43:43,470] DEEPMD INFO    Count of visible GPUs: 0
+[2026-11-17 17:43:43,470] DEEPMD INFO    num_intra_threads:     1
+[2026-11-17 17:43:43,470] DEEPMD INFO    num_inter_threads:     1
+[2026-11-17 17:43:43,470] DEEPMD INFO    -------------------------------------------------------
+[2026-11-17 17:43:43,550] DEEPMD INFO    Calculate neighbor statistics... (add --skip-neighbor-stat to skip this step)
+[2026-11-17 17:43:43,585] DEEPMD WARNING You can use the environment variable DP_INFER_BATCH_SIZE tocontrol the inference batch size (nframes * natoms). The default value is 1024.
+[2026-11-17 17:43:44,196] DEEPMD INFO    Neighbor statistics: training data with minimal neighbor distance: 2.339769
+[2026-11-17 17:43:44,196] DEEPMD INFO    Neighbor statistics: training data with maximum neighbor size: [4] (cutoff radius: 3.500000)
+[2026-11-17 17:43:44,210] DEEPMD INFO    Constructing DataLoaders from 1 systems
+[2026-11-17 17:43:44,232] DEEPMD INFO    Packing data for statistics from 1 systems
+[2026-11-17 17:43:44,269] DEEPMD INFO    RMSE of energy per atom after linear regression is: 1.4062499786860367e-07 in the unit of energy.
+[2026-11-17 17:43:44,271] DEEPMD INFO    ---Summary of DataSystem: training     -----------------------------------------------
+[2026-11-17 17:43:44,271] DEEPMD INFO    found 1 system(s):
+[2026-11-17 17:43:44,271] DEEPMD INFO                                        system  natoms  bch_sz   n_bch       prob  pbc
+[2026-11-17 17:43:44,271] DEEPMD INFO                                     ../data16      16       2       1  1.000e+00    T
+[2026-11-17 17:43:44,271] DEEPMD INFO    --------------------------------------------------------------------------------------
+[2026-11-17 17:43:44,274] DEEPMD INFO    Start to train 2000 steps.
+/usr/local/lib/python3.10/dist-packages/torch/utils/data/dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+[2026-11-17 17:43:44,347] DEEPMD INFO    batch       1: trn: rmse = 7.15e+00, rmse_e = 1.79e+00, rmse_f = 1.95e-01, lr = 1.00e-03
+[2026-11-17 17:43:44,347] DEEPMD INFO    batch       1: total wall time = 0.07 s, eta = 0:02:26
+[2026-11-17 17:43:47,261] DEEPMD INFO    batch     100: trn: rmse = 1.07e-01, rmse_e = 7.20e-03, rmse_f = 1.03e-01, lr = 1.00e-03
+[2026-11-17 17:43:47,261] DEEPMD INFO    batch     100: total wall time = 2.91 s, eta = 0:00:55
+[2026-11-17 17:43:50,192] DEEPMD INFO    batch     200: trn: rmse = 3.25e-02, rmse_e = 8.94e-05, rmse_f = 3.25e-02, lr = 1.00e-03
+[2026-11-17 17:43:50,192] DEEPMD INFO    batch     200: total wall time = 2.93 s, eta = 0:00:52
+[2026-11-17 17:43:53,137] DEEPMD INFO    batch     300: trn: rmse = 9.24e-03, rmse_e = 2.84e-05, rmse_f = 9.24e-03, lr = 6.31e-04
+[2026-11-17 17:43:53,137] DEEPMD INFO    batch     300: total wall time = 2.94 s, eta = 0:00:50
+[2026-11-17 17:43:56,050] DEEPMD INFO    batch     400: trn: rmse = 2.76e-03, rmse_e = 4.98e-06, rmse_f = 2.76e-03, lr = 6.31e-04
+[2026-11-17 17:43:56,051] DEEPMD INFO    batch     400: total wall time = 2.91 s, eta = 0:00:46
+[2026-11-17 17:43:58,990] DEEPMD INFO    batch     500: trn: rmse = 2.36e-03, rmse_e = 1.38e-06, rmse_f = 2.36e-03, lr = 3.98e-04
+[2026-11-17 17:43:58,991] DEEPMD INFO    batch     500: total wall time = 2.94 s, eta = 0:00:44
+[2026-11-17 17:44:01,894] DEEPMD INFO    batch     600: trn: rmse = 2.32e-03, rmse_e = 3.42e-07, rmse_f = 2.32e-03, lr = 3.98e-04
+[2026-11-17 17:44:01,894] DEEPMD INFO    batch     600: total wall time = 2.90 s, eta = 0:00:40
+[2026-11-17 17:44:04,835] DEEPMD INFO    batch     700: trn: rmse = 2.32e-03, rmse_e = 1.81e-07, rmse_f = 2.32e-03, lr = 2.51e-04
+[2026-11-17 17:44:04,836] DEEPMD INFO    batch     700: total wall time = 2.94 s, eta = 0:00:38
+[2026-11-17 17:44:07,737] DEEPMD INFO    batch     800: trn: rmse = 2.32e-03, rmse_e = 1.45e-07, rmse_f = 2.32e-03, lr = 2.51e-04
+[2026-11-17 17:44:07,737] DEEPMD INFO    batch     800: total wall time = 2.90 s, eta = 0:00:34
+[2026-11-17 17:44:10,680] DEEPMD INFO    batch     900: trn: rmse = 2.32e-03, rmse_e = 1.42e-07, rmse_f = 2.32e-03, lr = 1.58e-04
+[2026-11-17 17:44:10,680] DEEPMD INFO    batch     900: total wall time = 2.94 s, eta = 0:00:32
+[2026-11-17 17:44:13,596] DEEPMD INFO    batch    1000: trn: rmse = 2.32e-03, rmse_e = 1.41e-07, rmse_f = 2.32e-03, lr = 1.58e-04
+[2026-11-17 17:44:13,597] DEEPMD INFO    batch    1000: total wall time = 2.92 s, eta = 0:00:29
+[2026-11-17 17:44:16,508] DEEPMD INFO    batch    1100: trn: rmse = 2.32e-03, rmse_e = 1.41e-07, rmse_f = 2.32e-03, lr = 1.00e-04
+[2026-11-17 17:44:16,508] DEEPMD INFO    batch    1100: total wall time = 2.91 s, eta = 0:00:26
+[2026-11-17 17:44:19,451] DEEPMD INFO    batch    1200: trn: rmse = 2.32e-03, rmse_e = 1.41e-07, rmse_f = 2.32e-03, lr = 1.00e-04
+[2026-11-17 17:44:19,451] DEEPMD INFO    batch    1200: total wall time = 2.94 s, eta = 0:00:23
+[2026-11-17 17:44:22,369] DEEPMD INFO    batch    1300: trn: rmse = 2.32e-03, rmse_e = 1.41e-07, rmse_f = 2.32e-03, lr = 6.31e-05
+[2026-11-17 17:44:22,370] DEEPMD INFO    batch    1300: total wall time = 2.92 s, eta = 0:00:20
+[2026-11-17 17:44:25,268] DEEPMD INFO    batch    1400: trn: rmse = 2.32e-03, rmse_e = 1.41e-07, rmse_f = 2.32e-03, lr = 6.31e-05
+[2026-11-17 17:44:25,268] DEEPMD INFO    batch    1400: total wall time = 2.90 s, eta = 0:00:17
+[2026-11-17 17:44:28,191] DEEPMD INFO    batch    1500: trn: rmse = 2.32e-03, rmse_e = 1.41e-07, rmse_f = 2.32e-03, lr = 3.98e-05
+[2026-11-17 17:44:28,192] DEEPMD INFO    batch    1500: total wall time = 2.92 s, eta = 0:00:14
+[2026-11-17 17:44:31,118] DEEPMD INFO    batch    1600: trn: rmse = 2.32e-03, rmse_e = 1.41e-07, rmse_f = 2.32e-03, lr = 3.98e-05
+[2026-11-17 17:44:31,118] DEEPMD INFO    batch    1600: total wall time = 2.93 s, eta = 0:00:11
+[2026-11-17 17:44:34,019] DEEPMD INFO    batch    1700: trn: rmse = 2.32e-03, rmse_e = 1.41e-07, rmse_f = 2.32e-03, lr = 2.51e-05
+[2026-11-17 17:44:34,019] DEEPMD INFO    batch    1700: total wall time = 2.90 s, eta = 0:00:08
+[2026-11-17 17:44:36,923] DEEPMD INFO    batch    1800: trn: rmse = 2.32e-03, rmse_e = 1.41e-07, rmse_f = 2.32e-03, lr = 2.51e-05
+[2026-11-17 17:44:36,923] DEEPMD INFO    batch    1800: total wall time = 2.90 s, eta = 0:00:05
+[2026-11-17 17:44:39,872] DEEPMD INFO    batch    1900: trn: rmse = 2.32e-03, rmse_e = 1.41e-07, rmse_f = 2.32e-03, lr = 1.58e-05
+[2026-11-17 17:44:39,873] DEEPMD INFO    batch    1900: total wall time = 2.95 s, eta = 0:00:02
+[2026-11-17 17:44:42,783] DEEPMD INFO    batch    2000: trn: rmse = 2.32e-03, rmse_e = 1.41e-07, rmse_f = 2.32e-03, lr = 1.58e-05
+[2026-11-17 17:44:42,783] DEEPMD INFO    batch    2000: total wall time = 2.91 s, eta = 0:00:00
+[2026-11-17 17:44:42,812] DEEPMD INFO    Saved model to model.ckpt-2000.pt
+[2026-11-17 17:44:42,821] DEEPMD INFO    average training time: 0.0292 s/batch (100 batches excluded)
+[2026-11-17 17:44:42,821] DEEPMD INFO    Trained model has been saved to: model.ckpt

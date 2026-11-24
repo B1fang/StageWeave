@@ -1,0 +1,44 @@
+{
+  "source": "stageweave_p3c/replay/joint_1163114_epoch1.json",
+  "epoch": 1,
+  "ready_count": 32,
+  "old_selected": [
+    "iter0.md.task.007.000002",
+    "iter0.md.task.007.000003"
+  ],
+  "replayed_selected": [
+    "iter0.md.task.000.000000",
+    "iter0.md.task.000.000001"
+  ],
+  "old_objective": {
+    "priority_sum": 6.041666666666667,
+    "resource_utility": 1.9,
+    "task_count": 2,
+    "combined": 6.233666666666667,
+    "used": {
+      "cpus": 8,
+      "memory_mib": 16384,
+      "dcus": 2
+    }
+  },
+  "replayed_objective": {
+    "priority_sum": 6.041666666666667,
+    "resource_utility": 1.9,
+    "task_count": 2,
+    "combined": 6.233666666666667,
+    "used": {
+      "cpus": 8,
+      "memory_mib": 16384,
+      "dcus": 2
+    }
+  },
+  "old_ready_ranks": [
+    30,
+    31
+  ],
+  "replayed_ready_ranks": [
+    0,
+    1
+  ],
+  "limitation": null
+}

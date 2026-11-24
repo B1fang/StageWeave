@@ -1,0 +1,2 @@
+mpi_pmix_exit=0
+lmp_pmix_help_exit=0

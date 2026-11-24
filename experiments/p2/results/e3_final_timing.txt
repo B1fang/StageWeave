@@ -1,0 +1,58 @@
+{
+  "execution": [
+    {
+      "mode": "native_barrier",
+      "start": 1794911908.3018596,
+      "end": 1794912233.198889,
+      "wall_s": 324.897029876709
+    },
+    {
+      "mode": "ready_system",
+      "start": 1794913256.7533505,
+      "end": 1794913561.9307835,
+      "wall_s": 305.1774334907532
+    }
+  ],
+  "n_pairs": 1,
+  "e2e_speedup": 1.0646168235979785,
+  "e2e_reduction_percent": 6.069491122599347,
+  "task_comparisons": [
+    {
+      "stage": "01.model_devi",
+      "task": "task.000.000000",
+      "baseline_compute_s": 12.549700021743774,
+      "prototype_compute_s": 12.711400032043457,
+      "compute_change_percent": 1.2884770952255264,
+      "baseline_application_s": 56.98002743721008,
+      "prototype_application_s": 56.592447996139526
+    },
+    {
+      "stage": "01.model_devi",
+      "task": "task.001.000000",
+      "baseline_compute_s": 137.4670000076294,
+      "prototype_compute_s": 153.96799993515015,
+      "compute_change_percent": 12.00360808528953,
+      "baseline_application_s": 181.3223738670349,
+      "prototype_application_s": 198.3779420852661
+    },
+    {
+      "stage": "02.fp",
+      "task": "task.000.000000",
+      "baseline_compute_s": 85.75999999046326,
+      "prototype_compute_s": 85.58999991416931,
+      "compute_change_percent": -0.1982277009245026,
+      "baseline_application_s": 92.84157657623291,
+      "prototype_application_s": 92.61805200576782
+    },
+    {
+      "stage": "02.fp",
+      "task": "task.001.000000",
+      "baseline_compute_s": 32.640000104904175,
+      "prototype_compute_s": 29.84999990463257,
+      "compute_change_percent": -8.547794703751876,
+      "baseline_application_s": 37.43756413459778,
+      "prototype_application_s": 34.249287843704224
+    }
+  ],
+  "caveat": "No full workflow timing; device placement and shared-node interference are not fully controlled."
+}

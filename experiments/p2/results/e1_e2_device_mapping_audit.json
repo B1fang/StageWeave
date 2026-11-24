@@ -1,0 +1,52 @@
+{
+  "003": {
+    "active_sample_counts": {
+      "card0": 72,
+      "card1": 0
+    },
+    "peak_vram_MiB": {
+      "card0": 623.0,
+      "card1": 2.0
+    },
+    "task_local_rocr_masks": [
+      "0"
+    ]
+  },
+  "003b": {
+    "active_sample_counts": {
+      "card0": 262,
+      "card1": 0
+    },
+    "peak_vram_MiB": {
+      "card0": 2155.0,
+      "card1": 2.0
+    },
+    "task_local_rocr_masks": [
+      "0"
+    ]
+  },
+  "003c": {
+    "active_sample_counts": {
+      "card0": 0,
+      "card1": 0
+    },
+    "peak_vram_MiB": {
+      "card0": 2.0,
+      "card1": 2.0
+    },
+    "task_local_rocr_masks": []
+  },
+  "004": {
+    "active_sample_counts": {
+      "card0": 530,
+      "card1": 0
+    },
+    "peak_vram_MiB": {
+      "card0": 2155.0,
+      "card1": 2.0
+    },
+    "task_local_rocr_masks": [
+      "0"
+    ]
+  }
+}

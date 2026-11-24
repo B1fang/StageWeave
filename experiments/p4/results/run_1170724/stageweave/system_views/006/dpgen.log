@@ -1,0 +1,4 @@
+2026-11-19 19:06:48,669 - INFO : system 006 candidate :     12 in     12 100.00 %
+2026-11-19 19:06:48,672 - INFO : system 006 failed    :      0 in     12   0.00 %
+2026-11-19 19:06:48,672 - INFO : system 006 accurate  :      0 in     12   0.00 %
+2026-11-19 19:06:48,683 - INFO : system 006 accurate_ratio:   0.0000    thresholds: 1.0000 and 1.0000   eff. task min and max   -1    1   number of fp tasks:      1

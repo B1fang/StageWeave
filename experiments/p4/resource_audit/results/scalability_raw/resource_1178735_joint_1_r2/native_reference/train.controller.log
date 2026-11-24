@@ -1,0 +1,5 @@
+2026-11-20 16:03:18,170 - INFO : check_all_finished: False
+2026-11-20 16:03:18,250 - INFO : job 30abb3e539ec35583b46971d75fd9cb49119996e was submitted; job_id is 3189721
+2026-11-20 16:03:18,282 - INFO : job 9eb3904e5fc64aa304fadb7cf8b7fb51618b8768 was submitted; job_id is 3189733
+2026-11-20 16:05:50,865 - INFO : job: 30abb3e539ec35583b46971d75fd9cb49119996e 3189721 finished
+2026-11-20 16:06:51,236 - INFO : job: 9eb3904e5fc64aa304fadb7cf8b7fb51618b8768 3189733 finished

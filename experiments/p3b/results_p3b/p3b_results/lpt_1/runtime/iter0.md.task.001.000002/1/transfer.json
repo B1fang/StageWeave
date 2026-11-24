@@ -1,0 +1,51 @@
+{
+  "task_id": "iter0.md.task.001.000002",
+  "attempt": 1,
+  "srun": [
+    "srun",
+    "--jobid=1162627",
+    "--exclusive",
+    "--exact",
+    "--mpi=none",
+    "--nodes=1",
+    "--ntasks=1",
+    "--cpus-per-task=4",
+    "--mem=8192M",
+    "--gres=dcu:1",
+    "--cpu-bind=cores",
+    "--nodelist=f12r1n08",
+    "bash",
+    "/public/home/scnethpc26111/stageweave_p3b/scripts/step_launch.sh",
+    "/public/home/scnethpc26111/stageweave_p3b/run_1162627/lpt_1/runtime/iter0.md.task.001.000002/1/step_spec.json"
+  ],
+  "resources": {
+    "cpus": 4,
+    "memory_mib": 8192,
+    "dcus": 1
+  },
+  "started": 1795023089.5652757,
+  "prepared": 1795023089.6328154,
+  "forward_common": [
+    "graph.000.pth",
+    "graph.001.pth"
+  ],
+  "forward": [
+    "conf.lmp",
+    "input.lammps",
+    "traj"
+  ],
+  "native_cwd": "/public/home/scnethpc26111/stageweave_p3b/run_1162627/lpt_1/iter.000000/01.model_devi/task.001.000002",
+  "execution_cwd": "/public/home/scnethpc26111/stageweave_p3b/run_1162627/lpt_1/runtime/iter0.md.task.001.000002/1/stage/task.001.000002",
+  "backward": [
+    "model_devi.log",
+    "model_devi.out",
+    "traj",
+    "metadata.json",
+    "resources.jsonl",
+    "output.log",
+    "output_timestamps.jsonl"
+  ],
+  "ended": 1795023148.2303116,
+  "exit_code": 0,
+  "outputs_validated": true
+}

@@ -1,0 +1,103 @@
+srun: Step created for StepId=1178410.20
+LAMMPS (29 Aug 2024 - Update 2)
+Loaded 1 plugins from /tmp/sw_resource_1178410/prefix/lib/deepmd_lmp
+
+The 'box' command has been removed and will be ignored
+
+Reading data file ...
+  triclinic box = (0 0 0) to (3.8626274 3.3451334 3.153822) with tilt (1.9313137 1.9313137 1.1150445)
+WARNING: Triclinic box skew is large. LAMMPS will run inefficiently. (src/domain.cpp:221)
+  1 by 1 by 1 MPI processor grid
+  reading atoms ...
+  2 atoms
+  read_data CPU = 0.001 seconds
+Changing box ...
+WARNING: Triclinic box skew is large. LAMMPS will run inefficiently. (src/domain.cpp:221)
+  triclinic box = (0 0 0) to (3.8626274 3.3451334 3.153822) with tilt (1.9313137 1.9313137 1.1150445)
+Summary of lammps deepmd module ...
+  >>> Info of deepmd-kit:
+  installed to:       /tmp/sw_gpu_closure_1145823/prefix
+  source:             
+  source branch:      
+  source commit:      
+  source commit at:   
+  support model ver.: 1.1 
+  build variant:      cpu
+  build with pt lib:  torch;torch_library;/usr/local/lib/python3.10/dist-packages/torch/lib/libc10.so
+  set tf intra_op_parallelism_threads: 1
+  set tf inter_op_parallelism_threads: 1
+  >>> Info of lammps module:
+  use deepmd-kit at:  /tmp/sw_gpu_closure_1145823/prefix
+  source:             
+  source branch:      
+  source commit:      
+  source commit at:   
+  build with inc:     /usr/local/lib/python3.10/dist-packages/torch/include;/usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/api/include
+  build with lib:     /usr/local/lib/python3.10/dist-packages/torch/lib
+load model from: ../graph.000.pth to gpu 0
+load model from: ../graph.000.pth to gpu 0
+load model from: ../graph.001.pth to gpu 0
+  >>> Info of model(s):
+  using   2 model(s): ../graph.000.pth ../graph.001.pth 
+  rcut in model:      3.5
+  ntypes in model:    1
+
+CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE
+
+Your simulation uses code contributions which should be cited:
+- USER-DEEPMD package:
+The log file lists these citations in BibTeX format.
+
+CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE
+
+Generated 0 of 0 mixed pair_coeff terms from geometric mixing rule
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 4.5
+  ghost atom cutoff = 4.5
+  binsize = 2.25, bins = 4 2 2
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair deepmd, perpetual
+      attributes: full, newton on
+      pair build: full/bin/atomonly
+      stencil: full/bin/3d
+      bin: standard
+Setting up Verlet run ...
+  Unit style    : metal
+  Current step  : 0
+  Time step     : 0.0001
+Per MPI rank memory allocation (min/avg/max) = 3.083 | 3.083 | 3.083 Mbytes
+   Step          Temp          PotEng         KinEng         TotEng         Press          Volume           Lx             Ly             Lz             Xy             Xz             Yz      
+         0   20            -194.87471      0.0025852029  -194.87213     -688.807        40.750547      3.8626274      3.3451334      3.153822       1.9313137      1.9313137      1.1150445    
+         5   20.001119     -194.87471      0.0025853475  -194.87213     -688.83604      40.750547      3.8626274      3.3451334      3.153822       1.9313137      1.9313137      1.1150445    
+        10   20.002638     -194.87471      0.0025855438  -194.87213     -688.87532      40.750547      3.8626274      3.3451334      3.153822       1.9313137      1.9313137      1.1150445    
+Loop time of 5.57091 on 1 procs for 10 steps with 2 atoms
+
+Performance: 0.016 ns/day, 1547.474 hours/ns, 1.795 timesteps/s, 3.590 atom-step/s
+86.7% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 5.5598     | 5.5598     | 5.5598     |   0.0 | 99.80
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 3.727e-05  | 3.727e-05  | 3.727e-05  |   0.0 |  0.00
+Output  | 0.010964   | 0.010964   | 0.010964   |   0.0 |  0.20
+Modify  | 9.3671e-05 | 9.3671e-05 | 9.3671e-05 |   0.0 |  0.00
+Other   |            | 4.786e-05  |            |       |  0.00
+
+Nlocal:              2 ave           2 max           2 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:            126 ave         126 max         126 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+FullNghs:           32 ave          32 max          32 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 32
+Ave neighs/atom = 16
+Neighbor list builds = 0
+Dangerous builds = 0
+Total wall time: 0:00:46

@@ -1,0 +1,5 @@
+DeePMD-kit: Successfully load libcudart.so.12
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1794813828.133341 2825482 mlir_graph_optimization_pass.cc:437] MLIR V1 optimization pass is not enabled
+[2026-11-16 15:23:48,215] DEEPMD INFO    The following nodes will be frozen: ['descrpt_attr/rcut', 'o_atom_energy', 'fitting_attr/daparam', 'descrpt_attr/ntypes', 'o_energy', 'o_atom_virial', 'model_attr/tmap', 'model_type', 'model_attr/model_type', 'train_attr/min_nbor_dist', 'train_attr/training_script', 'fitting_attr/dfparam', 'o_virial', 'o_force', 'model_attr/model_version', 't_mesh']
+[2026-11-16 15:23:48,285] DEEPMD INFO    572 ops in the final graph.

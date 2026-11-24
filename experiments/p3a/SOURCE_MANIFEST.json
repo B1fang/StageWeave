@@ -1,0 +1,16 @@
+{
+  "stageweave_p3a/scripts/analyze.py": "4b552c28e9e11e283946e96525ec3e505208f81c6c988a1963c8a6476ca4da21",
+  "stageweave_p3a/scripts/control.py": "4cd13643c617e84954a88d540c275239623fa1d5b49374bbb2c0ca4d9a8ee406",
+  "stageweave_p3a/scripts/integration.py": "7154561cb68b9b8b49a7f6cbee2aea96d6713b5467921e04aa0d1bd1ae80e689",
+  "stageweave_p3a/scripts/plot.py": "cae68a6e243d84f162b1c8a93b14a7e2e63fe4d825c5707ecbef503fbf3da8b4",
+  "stageweave_p3a/scripts/session.sbatch": "c209cccdcafdf9e43dbb95fcf300e6e1aef6b09559ebab49e77c07ae8a069734",
+  "stageweave_p3a/scripts/step_launch.sh": "a4c41458373927e92bff1a8381e5de7c584aeb0b06ffd8b0e8fbe38244311bca",
+  "stageweave_p3a/scripts/step_runner.py": "cbfbfc4fd1d92d42a9ecdfde1d19079a85ef27d1a999098ba7d6481407cbaa43",
+  "stageweave_p3a/scripts/verify.py": "ea4bacc169af7ebd6f3a7b37eb75ed60a2e067c6b6192023ed88d667a12542a5",
+  "taskbridge/__init__.py": "a00dfaab8ba193cbf40321960355e54e3c69ea3e9b8c8b0234aa0a75e30e7633",
+  "taskbridge/core.py": "0f384d6d2731cc79dfd9cfa3c827ac79392550381dc1bf0cb89182e4d340e213",
+  "taskbridge/dpgen.py": "ec7da9053162d2bdd828162dd372353983469e5d12cca7ee6dfe602e1e6b9c00",
+  "taskbridge/slurm.py": "92a7ae4fbca44a186a038126001703c2dbe361aa8bde73cde98b3c400b7f0fb0",
+  "taskbridge/tests/test_bridge.py": "a8e371743f246cd4740d02bb1b8c2e145e4edfa6cfd85bd3d5c86edc3ce2cfc7",
+  "taskbridge/tests/test_slurm.py": "3c15febaf6c5332b9bc04ba50c613a16ff0ce141872a30db5db14c4edf386ced"
+}

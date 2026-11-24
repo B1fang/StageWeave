@@ -1,0 +1,48 @@
+{
+  "task_id": "p5d.mpi.lammps",
+  "attempt": 1,
+  "command": "printf \"%s\\n\" \"$LD_LIBRARY_PATH\" > p5d.env; ldd /public/home/scnethpc26111/lammps-bw-20261015/build/lmp > p5d.ldd 2>&1; /public/home/scnethpc26111/lammps-bw-20261015/build/lmp -in in.lammps -log p5d.log",
+  "cwd": "/public/home/scnethpc26111/stageweave_p5/results/p5d_1188457/task",
+  "resources": {
+    "cpus": 4,
+    "memory_mib": 8192,
+    "dcus": 0
+  },
+  "placement": {
+    "task_id": "p5d.mpi.lammps",
+    "nodes": [
+      "f13r2n20",
+      "f13r3n01"
+    ],
+    "request": {
+      "nodes": 2,
+      "resources": {
+        "cpus": 4,
+        "memory_mib": 8192,
+        "dcus": 0
+      },
+      "total_resources": {
+        "cpus": 8,
+        "memory_mib": 16384,
+        "dcus": 0
+      },
+      "distributed": true,
+      "ranks_per_node": 2,
+      "cpus_per_rank": 2,
+      "launcher": "mpi"
+    },
+    "resources_by_node": {
+      "f13r2n20": {
+        "cpus": 4,
+        "memory_mib": 8192,
+        "dcus": 0
+      },
+      "f13r3n01": {
+        "cpus": 4,
+        "memory_mib": 8192,
+        "dcus": 0
+      }
+    }
+  },
+  "started": 1795276105.9496539
+}

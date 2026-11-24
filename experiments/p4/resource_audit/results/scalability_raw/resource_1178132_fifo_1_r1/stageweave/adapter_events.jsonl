@@ -1,0 +1,144 @@
+{"time": 1795158208.7254307, "kind": "operation_start", "mode": "make_train"}
+{"time": 1795158213.5842822, "kind": "operation_complete", "mode": "make_train"}
+{"time": 1795158213.5865812, "kind": "operation_start", "mode": "capture_train"}
+{"time": 1795158218.4248405, "kind": "operation_complete", "mode": "capture_train"}
+{"time": 1795158219.0433311, "kind": "manager_event", "sequence": 1, "event": "future_scope_declared", "subject": "iter0.md.system0"}
+{"time": 1795158219.0446167, "kind": "manager_event", "sequence": 2, "event": "future_scope_declared", "subject": "iter0.md.system1"}
+{"time": 1795158219.0458307, "kind": "manager_event", "sequence": 3, "event": "future_scope_declared", "subject": "iter0.md.system2"}
+{"time": 1795158219.0471053, "kind": "manager_event", "sequence": 4, "event": "future_scope_declared", "subject": "iter0.md.system3"}
+{"time": 1795158219.0482967, "kind": "manager_event", "sequence": 5, "event": "future_scope_declared", "subject": "iter0.md.system4"}
+{"time": 1795158219.0497162, "kind": "manager_event", "sequence": 6, "event": "future_scope_declared", "subject": "iter0.md.system5"}
+{"time": 1795158219.0510216, "kind": "manager_event", "sequence": 7, "event": "future_scope_declared", "subject": "iter0.md.system6"}
+{"time": 1795158219.0523336, "kind": "manager_event", "sequence": 8, "event": "future_scope_declared", "subject": "iter0.md.system7"}
+{"time": 1795158219.053632, "kind": "manager_event", "sequence": 9, "event": "future_scope_declared", "subject": "iter0.fp.system0"}
+{"time": 1795158219.0550833, "kind": "manager_event", "sequence": 10, "event": "future_scope_declared", "subject": "iter0.fp.system1"}
+{"time": 1795158219.0562084, "kind": "manager_event", "sequence": 11, "event": "future_scope_declared", "subject": "iter0.fp.system2"}
+{"time": 1795158219.0573602, "kind": "manager_event", "sequence": 12, "event": "future_scope_declared", "subject": "iter0.fp.system3"}
+{"time": 1795158219.058459, "kind": "manager_event", "sequence": 13, "event": "future_scope_declared", "subject": "iter0.fp.system4"}
+{"time": 1795158219.0595903, "kind": "manager_event", "sequence": 14, "event": "future_scope_declared", "subject": "iter0.fp.system5"}
+{"time": 1795158219.0608077, "kind": "manager_event", "sequence": 15, "event": "future_scope_declared", "subject": "iter0.fp.system6"}
+{"time": 1795158219.0619974, "kind": "manager_event", "sequence": 16, "event": "future_scope_declared", "subject": "iter0.fp.system7"}
+{"time": 1795158289.323568, "kind": "manager_event", "sequence": 17, "event": "task_succeeded", "subject": "iter0.train.000"}
+{"time": 1795158360.513819, "kind": "manager_event", "sequence": 18, "event": "task_succeeded", "subject": "iter0.train.001"}
+{"time": 1795158360.5151222, "kind": "manager_event", "sequence": 19, "event": "scope_completed", "subject": "iter0.train"}
+{"time": 1795158360.5182133, "kind": "operation_start", "mode": "post_train"}
+{"time": 1795158365.510889, "kind": "operation_complete", "mode": "post_train"}
+{"time": 1795158365.5124183, "kind": "operation_start", "mode": "make_md"}
+{"time": 1795158371.330753, "kind": "operation_complete", "mode": "make_md"}
+{"time": 1795158371.3324454, "kind": "operation_start", "mode": "capture_plan_md"}
+{"time": 1795158376.1844091, "kind": "operation_complete", "mode": "capture_plan_md"}
+{"time": 1795158376.541844, "kind": "md_registered", "tasks": ["iter0.md.task.000.000000", "iter0.md.task.000.000001", "iter0.md.task.000.000002", "iter0.md.task.000.000003", "iter0.md.task.001.000000", "iter0.md.task.001.000001", "iter0.md.task.001.000002", "iter0.md.task.001.000003", "iter0.md.task.002.000000", "iter0.md.task.002.000001", "iter0.md.task.002.000002", "iter0.md.task.002.000003", "iter0.md.task.003.000000", "iter0.md.task.003.000001", "iter0.md.task.003.000002", "iter0.md.task.003.000003", "iter0.md.task.004.000000", "iter0.md.task.004.000001", "iter0.md.task.004.000002", "iter0.md.task.004.000003", "iter0.md.task.005.000000", "iter0.md.task.005.000001", "iter0.md.task.005.000002", "iter0.md.task.005.000003", "iter0.md.task.006.000000", "iter0.md.task.006.000001", "iter0.md.task.006.000002", "iter0.md.task.006.000003", "iter0.md.task.007.000000", "iter0.md.task.007.000001", "iter0.md.task.007.000002", "iter0.md.task.007.000003"]}
+{"time": 1795158376.880804, "kind": "manager_event", "sequence": 20, "event": "future_scope_expanded", "subject": "iter0.md.system0"}
+{"time": 1795158376.8823268, "kind": "manager_event", "sequence": 22, "event": "future_scope_sealed", "subject": "iter0.md.system0"}
+{"time": 1795158376.8834465, "kind": "manager_event", "sequence": 23, "event": "future_scope_expanded", "subject": "iter0.md.system1"}
+{"time": 1795158376.8845863, "kind": "manager_event", "sequence": 25, "event": "future_scope_sealed", "subject": "iter0.md.system1"}
+{"time": 1795158376.8856747, "kind": "manager_event", "sequence": 26, "event": "future_scope_expanded", "subject": "iter0.md.system2"}
+{"time": 1795158376.8868449, "kind": "manager_event", "sequence": 28, "event": "future_scope_sealed", "subject": "iter0.md.system2"}
+{"time": 1795158376.888479, "kind": "manager_event", "sequence": 29, "event": "future_scope_expanded", "subject": "iter0.md.system3"}
+{"time": 1795158376.8896954, "kind": "manager_event", "sequence": 31, "event": "future_scope_sealed", "subject": "iter0.md.system3"}
+{"time": 1795158376.8908134, "kind": "manager_event", "sequence": 32, "event": "future_scope_expanded", "subject": "iter0.md.system4"}
+{"time": 1795158376.8918939, "kind": "manager_event", "sequence": 34, "event": "future_scope_sealed", "subject": "iter0.md.system4"}
+{"time": 1795158376.893049, "kind": "manager_event", "sequence": 35, "event": "future_scope_expanded", "subject": "iter0.md.system5"}
+{"time": 1795158376.894107, "kind": "manager_event", "sequence": 37, "event": "future_scope_sealed", "subject": "iter0.md.system5"}
+{"time": 1795158376.8952026, "kind": "manager_event", "sequence": 38, "event": "future_scope_expanded", "subject": "iter0.md.system6"}
+{"time": 1795158376.8963869, "kind": "manager_event", "sequence": 40, "event": "future_scope_sealed", "subject": "iter0.md.system6"}
+{"time": 1795158376.8975759, "kind": "manager_event", "sequence": 41, "event": "future_scope_expanded", "subject": "iter0.md.system7"}
+{"time": 1795158376.8987052, "kind": "manager_event", "sequence": 43, "event": "future_scope_sealed", "subject": "iter0.md.system7"}
+{"time": 1795158427.811431, "kind": "manager_event", "sequence": 44, "event": "task_succeeded", "subject": "iter0.md.task.000.000000"}
+{"time": 1795158478.7452192, "kind": "manager_event", "sequence": 46, "event": "task_succeeded", "subject": "iter0.md.task.000.000001"}
+{"time": 1795158529.5431697, "kind": "manager_event", "sequence": 48, "event": "task_succeeded", "subject": "iter0.md.task.000.000002"}
+{"time": 1795158580.1022015, "kind": "manager_event", "sequence": 50, "event": "task_succeeded", "subject": "iter0.md.task.000.000003"}
+{"time": 1795158580.1035717, "kind": "manager_event", "sequence": 52, "event": "scope_completed", "subject": "iter0.md.system0"}
+{"time": 1795158580.1048508, "kind": "manager_event", "sequence": 53, "event": "future_scope_completed", "subject": "iter0.md.system0"}
+{"time": 1795158590.6724837, "kind": "fp_registered", "system": 0, "tasks": ["iter0.fp.task.000.000000"]}
+{"time": 1795158590.913541, "kind": "manager_event", "sequence": 54, "event": "future_scope_expanded", "subject": "iter0.fp.system0"}
+{"time": 1795158590.9149144, "kind": "manager_event", "sequence": 57, "event": "future_scope_sealed", "subject": "iter0.fp.system0"}
+{"time": 1795158631.2996147, "kind": "manager_event", "sequence": 58, "event": "task_succeeded", "subject": "iter0.md.task.001.000000"}
+{"time": 1795158682.4203913, "kind": "manager_event", "sequence": 61, "event": "task_succeeded", "subject": "iter0.md.task.001.000001"}
+{"time": 1795158733.6256535, "kind": "manager_event", "sequence": 64, "event": "task_succeeded", "subject": "iter0.md.task.001.000002"}
+{"time": 1795158784.5158377, "kind": "manager_event", "sequence": 67, "event": "task_succeeded", "subject": "iter0.md.task.001.000003"}
+{"time": 1795158784.5196009, "kind": "manager_event", "sequence": 70, "event": "scope_completed", "subject": "iter0.md.system1"}
+{"time": 1795158784.5207858, "kind": "manager_event", "sequence": 71, "event": "future_scope_completed", "subject": "iter0.md.system1"}
+{"time": 1795158794.9219186, "kind": "fp_registered", "system": 1, "tasks": ["iter0.fp.task.001.000000"]}
+{"time": 1795158795.164852, "kind": "manager_event", "sequence": 72, "event": "future_scope_expanded", "subject": "iter0.fp.system1"}
+{"time": 1795158795.1662602, "kind": "manager_event", "sequence": 76, "event": "future_scope_sealed", "subject": "iter0.fp.system1"}
+{"time": 1795158835.4214823, "kind": "manager_event", "sequence": 77, "event": "task_succeeded", "subject": "iter0.md.task.002.000000"}
+{"time": 1795158886.3233767, "kind": "manager_event", "sequence": 81, "event": "task_succeeded", "subject": "iter0.md.task.002.000001"}
+{"time": 1795158937.473026, "kind": "manager_event", "sequence": 85, "event": "task_succeeded", "subject": "iter0.md.task.002.000002"}
+{"time": 1795158988.3420877, "kind": "manager_event", "sequence": 89, "event": "task_succeeded", "subject": "iter0.md.task.002.000003"}
+{"time": 1795158988.3434267, "kind": "manager_event", "sequence": 93, "event": "scope_completed", "subject": "iter0.md.system2"}
+{"time": 1795158988.3447008, "kind": "manager_event", "sequence": 94, "event": "future_scope_completed", "subject": "iter0.md.system2"}
+{"time": 1795158998.869473, "kind": "fp_registered", "system": 2, "tasks": ["iter0.fp.task.002.000000"]}
+{"time": 1795158999.1158414, "kind": "manager_event", "sequence": 95, "event": "future_scope_expanded", "subject": "iter0.fp.system2"}
+{"time": 1795158999.1174066, "kind": "manager_event", "sequence": 100, "event": "future_scope_sealed", "subject": "iter0.fp.system2"}
+{"time": 1795159039.1518264, "kind": "manager_event", "sequence": 101, "event": "task_succeeded", "subject": "iter0.md.task.003.000000"}
+{"time": 1795159090.4354458, "kind": "manager_event", "sequence": 106, "event": "task_succeeded", "subject": "iter0.md.task.003.000001"}
+{"time": 1795159141.8345337, "kind": "manager_event", "sequence": 111, "event": "task_succeeded", "subject": "iter0.md.task.003.000002"}
+{"time": 1795159191.9643621, "kind": "manager_event", "sequence": 116, "event": "task_succeeded", "subject": "iter0.md.task.003.000003"}
+{"time": 1795159191.9660068, "kind": "manager_event", "sequence": 121, "event": "scope_completed", "subject": "iter0.md.system3"}
+{"time": 1795159191.9671783, "kind": "manager_event", "sequence": 122, "event": "future_scope_completed", "subject": "iter0.md.system3"}
+{"time": 1795159202.2430418, "kind": "fp_registered", "system": 3, "tasks": ["iter0.fp.task.003.000000"]}
+{"time": 1795159202.4993045, "kind": "manager_event", "sequence": 123, "event": "future_scope_expanded", "subject": "iter0.fp.system3"}
+{"time": 1795159202.5007985, "kind": "manager_event", "sequence": 129, "event": "future_scope_sealed", "subject": "iter0.fp.system3"}
+{"time": 1795159241.8241653, "kind": "manager_event", "sequence": 130, "event": "task_succeeded", "subject": "iter0.md.task.004.000000"}
+{"time": 1795159292.681841, "kind": "manager_event", "sequence": 136, "event": "task_succeeded", "subject": "iter0.md.task.004.000001"}
+{"time": 1795159343.9151328, "kind": "manager_event", "sequence": 142, "event": "task_succeeded", "subject": "iter0.md.task.004.000002"}
+{"time": 1795159395.124206, "kind": "manager_event", "sequence": 148, "event": "task_succeeded", "subject": "iter0.md.task.004.000003"}
+{"time": 1795159395.1257963, "kind": "manager_event", "sequence": 154, "event": "scope_completed", "subject": "iter0.md.system4"}
+{"time": 1795159395.1276426, "kind": "manager_event", "sequence": 155, "event": "future_scope_completed", "subject": "iter0.md.system4"}
+{"time": 1795159405.5312102, "kind": "fp_registered", "system": 4, "tasks": ["iter0.fp.task.004.000000"]}
+{"time": 1795159405.774272, "kind": "manager_event", "sequence": 156, "event": "future_scope_expanded", "subject": "iter0.fp.system4"}
+{"time": 1795159405.7759273, "kind": "manager_event", "sequence": 163, "event": "future_scope_sealed", "subject": "iter0.fp.system4"}
+{"time": 1795159446.4959016, "kind": "manager_event", "sequence": 164, "event": "task_succeeded", "subject": "iter0.md.task.005.000000"}
+{"time": 1795159497.8395674, "kind": "manager_event", "sequence": 171, "event": "task_succeeded", "subject": "iter0.md.task.005.000001"}
+{"time": 1795159549.1678643, "kind": "manager_event", "sequence": 178, "event": "task_succeeded", "subject": "iter0.md.task.005.000002"}
+{"time": 1795159600.572347, "kind": "manager_event", "sequence": 185, "event": "task_succeeded", "subject": "iter0.md.task.005.000003"}
+{"time": 1795159600.5736852, "kind": "manager_event", "sequence": 192, "event": "scope_completed", "subject": "iter0.md.system5"}
+{"time": 1795159600.5750291, "kind": "manager_event", "sequence": 193, "event": "future_scope_completed", "subject": "iter0.md.system5"}
+{"time": 1795159611.118515, "kind": "fp_registered", "system": 5, "tasks": ["iter0.fp.task.005.000000"]}
+{"time": 1795159611.3595452, "kind": "manager_event", "sequence": 194, "event": "future_scope_expanded", "subject": "iter0.fp.system5"}
+{"time": 1795159611.3609416, "kind": "manager_event", "sequence": 202, "event": "future_scope_sealed", "subject": "iter0.fp.system5"}
+{"time": 1795159651.0165203, "kind": "manager_event", "sequence": 203, "event": "task_succeeded", "subject": "iter0.md.task.006.000000"}
+{"time": 1795159701.4545765, "kind": "manager_event", "sequence": 211, "event": "task_succeeded", "subject": "iter0.md.task.006.000001"}
+{"time": 1795159752.834031, "kind": "manager_event", "sequence": 219, "event": "task_succeeded", "subject": "iter0.md.task.006.000002"}
+{"time": 1795159804.1600442, "kind": "manager_event", "sequence": 227, "event": "task_succeeded", "subject": "iter0.md.task.006.000003"}
+{"time": 1795159804.1631684, "kind": "manager_event", "sequence": 235, "event": "scope_completed", "subject": "iter0.md.system6"}
+{"time": 1795159804.1644163, "kind": "manager_event", "sequence": 236, "event": "future_scope_completed", "subject": "iter0.md.system6"}
+{"time": 1795159814.6299834, "kind": "fp_registered", "system": 6, "tasks": ["iter0.fp.task.006.000000"]}
+{"time": 1795159814.8732293, "kind": "manager_event", "sequence": 237, "event": "future_scope_expanded", "subject": "iter0.fp.system6"}
+{"time": 1795159814.8746212, "kind": "manager_event", "sequence": 246, "event": "future_scope_sealed", "subject": "iter0.fp.system6"}
+{"time": 1795159856.1585035, "kind": "manager_event", "sequence": 247, "event": "task_succeeded", "subject": "iter0.md.task.007.000000"}
+{"time": 1795159907.4549968, "kind": "manager_event", "sequence": 256, "event": "task_succeeded", "subject": "iter0.md.task.007.000001"}
+{"time": 1795159958.71186, "kind": "manager_event", "sequence": 265, "event": "task_succeeded", "subject": "iter0.md.task.007.000002"}
+{"time": 1795160009.8320901, "kind": "manager_event", "sequence": 274, "event": "task_succeeded", "subject": "iter0.md.task.007.000003"}
+{"time": 1795160009.833537, "kind": "manager_event", "sequence": 283, "event": "scope_completed", "subject": "iter0.md.system7"}
+{"time": 1795160009.8347366, "kind": "manager_event", "sequence": 284, "event": "future_scope_completed", "subject": "iter0.md.system7"}
+{"time": 1795160020.4877882, "kind": "fp_registered", "system": 7, "tasks": ["iter0.fp.task.007.000000"]}
+{"time": 1795160020.7339177, "kind": "manager_event", "sequence": 285, "event": "future_scope_expanded", "subject": "iter0.fp.system7"}
+{"time": 1795160020.7354383, "kind": "manager_event", "sequence": 295, "event": "future_scope_sealed", "subject": "iter0.fp.system7"}
+{"time": 1795160025.1279347, "kind": "manager_event", "sequence": 296, "event": "task_succeeded", "subject": "iter0.fp.task.000.000000"}
+{"time": 1795160025.1293046, "kind": "manager_event", "sequence": 306, "event": "scope_completed", "subject": "iter0.fp.system0"}
+{"time": 1795160025.1306386, "kind": "manager_event", "sequence": 307, "event": "future_scope_completed", "subject": "iter0.fp.system0"}
+{"time": 1795160040.4970214, "kind": "manager_event", "sequence": 308, "event": "task_succeeded", "subject": "iter0.fp.task.001.000000"}
+{"time": 1795160040.4988344, "kind": "manager_event", "sequence": 319, "event": "scope_completed", "subject": "iter0.fp.system1"}
+{"time": 1795160040.4999213, "kind": "manager_event", "sequence": 320, "event": "future_scope_completed", "subject": "iter0.fp.system1"}
+{"time": 1795160055.969475, "kind": "manager_event", "sequence": 321, "event": "task_succeeded", "subject": "iter0.fp.task.002.000000"}
+{"time": 1795160055.970957, "kind": "manager_event", "sequence": 333, "event": "scope_completed", "subject": "iter0.fp.system2"}
+{"time": 1795160055.9721198, "kind": "manager_event", "sequence": 334, "event": "future_scope_completed", "subject": "iter0.fp.system2"}
+{"time": 1795160071.2805593, "kind": "manager_event", "sequence": 335, "event": "task_succeeded", "subject": "iter0.fp.task.003.000000"}
+{"time": 1795160071.2823513, "kind": "manager_event", "sequence": 348, "event": "scope_completed", "subject": "iter0.fp.system3"}
+{"time": 1795160071.2837582, "kind": "manager_event", "sequence": 349, "event": "future_scope_completed", "subject": "iter0.fp.system3"}
+{"time": 1795160086.6644843, "kind": "manager_event", "sequence": 350, "event": "task_succeeded", "subject": "iter0.fp.task.004.000000"}
+{"time": 1795160086.665987, "kind": "manager_event", "sequence": 364, "event": "scope_completed", "subject": "iter0.fp.system4"}
+{"time": 1795160086.6672952, "kind": "manager_event", "sequence": 365, "event": "future_scope_completed", "subject": "iter0.fp.system4"}
+{"time": 1795160102.082346, "kind": "manager_event", "sequence": 366, "event": "task_succeeded", "subject": "iter0.fp.task.005.000000"}
+{"time": 1795160102.0841024, "kind": "manager_event", "sequence": 381, "event": "scope_completed", "subject": "iter0.fp.system5"}
+{"time": 1795160102.0855398, "kind": "manager_event", "sequence": 382, "event": "future_scope_completed", "subject": "iter0.fp.system5"}
+{"time": 1795160117.3755906, "kind": "manager_event", "sequence": 383, "event": "task_succeeded", "subject": "iter0.fp.task.006.000000"}
+{"time": 1795160117.3770654, "kind": "manager_event", "sequence": 399, "event": "scope_completed", "subject": "iter0.fp.system6"}
+{"time": 1795160117.3781977, "kind": "manager_event", "sequence": 400, "event": "future_scope_completed", "subject": "iter0.fp.system6"}
+{"time": 1795160132.577764, "kind": "manager_event", "sequence": 401, "event": "task_succeeded", "subject": "iter0.fp.task.007.000000"}
+{"time": 1795160132.5791595, "kind": "manager_event", "sequence": 418, "event": "scope_completed", "subject": "iter0.fp.system7"}
+{"time": 1795160132.5803604, "kind": "manager_event", "sequence": 419, "event": "future_scope_completed", "subject": "iter0.fp.system7"}
+{"time": 1795160133.845688, "kind": "operation_start", "mode": "post_fp"}
+{"time": 1795160139.6402895, "kind": "operation_complete", "mode": "post_fp"}

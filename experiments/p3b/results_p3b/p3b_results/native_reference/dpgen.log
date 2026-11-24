@@ -1,0 +1,33 @@
+2026-11-19 01:04:29,157 - INFO : system 000 candidate :     28 in     28 100.00 %
+2026-11-19 01:04:29,160 - INFO : system 000 failed    :      0 in     28   0.00 %
+2026-11-19 01:04:29,160 - INFO : system 000 accurate  :      0 in     28   0.00 %
+2026-11-19 01:04:29,169 - INFO : system 000 accurate_ratio:   0.0000    thresholds: 1.0000 and 1.0000   eff. task min and max   -1    1   number of fp tasks:      1
+2026-11-19 01:04:29,191 - INFO : system 001 candidate :     28 in     28 100.00 %
+2026-11-19 01:04:29,191 - INFO : system 001 failed    :      0 in     28   0.00 %
+2026-11-19 01:04:29,191 - INFO : system 001 accurate  :      0 in     28   0.00 %
+2026-11-19 01:04:29,201 - INFO : system 001 accurate_ratio:   0.0000    thresholds: 1.0000 and 1.0000   eff. task min and max   -1    1   number of fp tasks:      1
+2026-11-19 01:04:29,222 - INFO : system 002 candidate :     28 in     28 100.00 %
+2026-11-19 01:04:29,222 - INFO : system 002 failed    :      0 in     28   0.00 %
+2026-11-19 01:04:29,222 - INFO : system 002 accurate  :      0 in     28   0.00 %
+2026-11-19 01:04:29,232 - INFO : system 002 accurate_ratio:   0.0000    thresholds: 1.0000 and 1.0000   eff. task min and max   -1    1   number of fp tasks:      1
+2026-11-19 01:04:29,254 - INFO : system 003 candidate :     28 in     28 100.00 %
+2026-11-19 01:04:29,254 - INFO : system 003 failed    :      0 in     28   0.00 %
+2026-11-19 01:04:29,255 - INFO : system 003 accurate  :      0 in     28   0.00 %
+2026-11-19 01:04:29,263 - INFO : system 003 accurate_ratio:   0.0000    thresholds: 1.0000 and 1.0000   eff. task min and max   -1    1   number of fp tasks:      1
+2026-11-19 01:04:29,283 - INFO : system 004 candidate :     28 in     28 100.00 %
+2026-11-19 01:04:29,283 - INFO : system 004 failed    :      0 in     28   0.00 %
+2026-11-19 01:04:29,284 - INFO : system 004 accurate  :      0 in     28   0.00 %
+2026-11-19 01:04:29,292 - INFO : system 004 accurate_ratio:   0.0000    thresholds: 1.0000 and 1.0000   eff. task min and max   -1    1   number of fp tasks:      1
+2026-11-19 01:04:29,314 - INFO : system 005 candidate :     28 in     28 100.00 %
+2026-11-19 01:04:29,314 - INFO : system 005 failed    :      0 in     28   0.00 %
+2026-11-19 01:04:29,314 - INFO : system 005 accurate  :      0 in     28   0.00 %
+2026-11-19 01:04:29,324 - INFO : system 005 accurate_ratio:   0.0000    thresholds: 1.0000 and 1.0000   eff. task min and max   -1    1   number of fp tasks:      1
+2026-11-19 01:04:29,344 - INFO : system 006 candidate :     28 in     28 100.00 %
+2026-11-19 01:04:29,344 - INFO : system 006 failed    :      0 in     28   0.00 %
+2026-11-19 01:04:29,344 - INFO : system 006 accurate  :      0 in     28   0.00 %
+2026-11-19 01:04:29,354 - INFO : system 006 accurate_ratio:   0.0000    thresholds: 1.0000 and 1.0000   eff. task min and max   -1    1   number of fp tasks:      1
+2026-11-19 01:04:29,375 - INFO : system 007 candidate :     28 in     28 100.00 %
+2026-11-19 01:04:29,375 - INFO : system 007 failed    :      0 in     28   0.00 %
+2026-11-19 01:04:29,375 - INFO : system 007 accurate  :      0 in     28   0.00 %
+2026-11-19 01:04:29,384 - INFO : system 007 accurate_ratio:   0.0000    thresholds: 1.0000 and 1.0000   eff. task min and max   -1    1   number of fp tasks:      1
+2026-11-19 01:07:15,941 - INFO : failed tasks:      0 in      8    0.00 % 

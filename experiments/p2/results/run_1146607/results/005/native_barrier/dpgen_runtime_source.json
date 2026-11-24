@@ -1,0 +1,12 @@
+{
+  "file": "/tmp/sw_p0_1146607/site/dpgen/generator/run.py",
+  "sha256": "a4c322638e977816a461741921f1e28b249cf7ef3a0efdeb8d9aaa7158b78fe7",
+  "dpdispatcher_file": "/tmp/sw_p0_1146607/site/dpdispatcher/submission.py",
+  "dpdispatcher_sha256": "05e7a2e4974ed17810e276fee407e48ceb4f5490f9be12da68506588e208b947",
+  "versions": {
+    "dpgen": "0.14.0",
+    "dpdispatcher": "1.1.0",
+    "numpy": "2.5.5"
+  },
+  "python": "3.12.6 (main, Nov  6 2025, 18:35:48) [GCC 10.5.0]"
+}

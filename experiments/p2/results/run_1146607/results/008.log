@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/public/home/scnethpc26111/stageweave_p2/scripts/e3_driver_v2.py", line 92, in <module>
+    p,f=launch('finalize',case,case/'config.json',[case/'rng.final.pkl']);finish(p,f,'finalize',case)
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/public/home/scnethpc26111/stageweave_p2/scripts/e3_driver_v2.py", line 49, in finish
+    rc=p.wait();f.close();event('complete',mode=mode,cwd=str(cwd),exit_code=rc);assert rc==0,(mode,cwd,rc)
+                                                                                       ^^^^^
+AssertionError: ('finalize', PosixPath('/public/home/scnethpc26111/stageweave_p2/run_1146607/results/008/native_barrier'), 1)

@@ -1,0 +1,10 @@
+{
+  "sqlite": "3.41.2",
+  "tensorflow": "2.20.0",
+  "tf_built_rocm": false,
+  "tf_built_cuda": false,
+  "tf_gpu_devices": [],
+  "torch": "2.8.0+cpu",
+  "torch_hip": null,
+  "torch_gpu_available": false
+}

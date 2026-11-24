@@ -1,0 +1,112 @@
+{
+  "uid": 115021,
+  "gid": 115021,
+  "groups": [
+    39,
+    115021
+  ],
+  "environment": {
+    "LD_LIBRARY_PATH": "/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib",
+    "ROCR_VISIBLE_DEVICES": "0",
+    "HIP_VISIBLE_DEVICES": "0",
+    "CUDA_VISIBLE_DEVICES": "0"
+  },
+  "devices": {
+    "/dev/null": "open OK",
+    "/dev/zero": "open OK",
+    "/dev/random": "open OK",
+    "/dev/urandom": "open OK",
+    "/dev/kfd": "open OK",
+    "/dev/mkfd": "open OK",
+    "/dev/dri/renderD128": {
+      "errno": 1,
+      "error": "[Errno 1] Operation not permitted: '/dev/dri/renderD128'"
+    },
+    "/dev/dri/renderD129": {
+      "errno": 1,
+      "error": "[Errno 1] Operation not permitted: '/dev/dri/renderD129'"
+    },
+    "/dev/dri/renderD130": {
+      "errno": 1,
+      "error": "[Errno 1] Operation not permitted: '/dev/dri/renderD130'"
+    },
+    "/dev/dri/renderD131": {
+      "errno": 1,
+      "error": "[Errno 1] Operation not permitted: '/dev/dri/renderD131'"
+    },
+    "/dev/dri/renderD132": "open OK",
+    "/dev/dri/renderD133": {
+      "errno": 1,
+      "error": "[Errno 1] Operation not permitted: '/dev/dri/renderD133'"
+    },
+    "/dev/dri/renderD134": {
+      "errno": 1,
+      "error": "[Errno 1] Operation not permitted: '/dev/dri/renderD134'"
+    },
+    "/dev/dri/renderD135": {
+      "errno": 1,
+      "error": "[Errno 1] Operation not permitted: '/dev/dri/renderD135'"
+    }
+  },
+  "hip": {
+    "status": 0,
+    "count": 1,
+    "error": "no error"
+  }
+}
+loaded GPU libraries:
+7f690dc00000-7f690dc51000 r-xp 00000000 103:04 4194603                   /usr/local/hyhal/lib/libhydmi.so.1.5
+7f690dc51000-7f690de51000 ---p 00051000 103:04 4194603                   /usr/local/hyhal/lib/libhydmi.so.1.5
+7f690de51000-7f690de52000 r--p 00051000 103:04 4194603                   /usr/local/hyhal/lib/libhydmi.so.1.5
+7f690de52000-7f690de53000 rw-p 00052000 103:04 4194603                   /usr/local/hyhal/lib/libhydmi.so.1.5
+7f690f400000-7f690f64f000 r-xp 00000000 103:04 4194598                   /usr/local/hyhal/lib/libhsa-runtime64.so.1.11.0
+7f690f64f000-7f690f84e000 ---p 0024f000 103:04 4194598                   /usr/local/hyhal/lib/libhsa-runtime64.so.1.11.0
+7f690f84e000-7f690f858000 r--p 0024e000 103:04 4194598                   /usr/local/hyhal/lib/libhsa-runtime64.so.1.11.0
+7f690f858000-7f690f8e2000 rw-p 00258000 103:04 4194598                   /usr/local/hyhal/lib/libhsa-runtime64.so.1.11.0
+7f691a600000-7f691b208000 r-xp 00000000 00:31 4081797150                 /public/software/compiler/dtk-26.04/hip/lib/libgalaxyhip.so.5.2.26113.2065-6699a1f0
+7f691b208000-7f691b408000 ---p 00c08000 00:31 4081797150                 /public/software/compiler/dtk-26.04/hip/lib/libgalaxyhip.so.5.2.26113.2065-6699a1f0
+7f691b408000-7f691b412000 r--p 00c08000 00:31 4081797150                 /public/software/compiler/dtk-26.04/hip/lib/libgalaxyhip.so.5.2.26113.2065-6699a1f0
+7f691b412000-7f691b425000 rw-p 00c12000 00:31 4081797150                 /public/software/compiler/dtk-26.04/hip/lib/libgalaxyhip.so.5.2.26113.2065-6699a1f0
+stat /dev/kfd 0o20666 0 998 508 0
+stat /dev/mkfd 0o20666 0 998 507 0
+stat /dev/dri/renderD128 0o20666 0 998 226 128
+/proc/self/status
+Uid:	115021	115021	115021	115021
+Gid:	115021	115021	115021	115021
+Groups:	39 115021
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+Seccomp:	0
+Seccomp_filters:	0
+/proc/self/uid_map
+         0          0 4294967295
+/proc/self/gid_map
+         0          0 4294967295
+/proc/self/cgroup
+13:memory:/slurm/uid_115021/job_1145679/step_1/task_0
+12:ioasids:/
+11:freezer:/slurm/uid_115021/job_1145679/step_1
+10:net_cls,net_prio:/
+9:hugetlb:/
+8:cpuset:/slurm/uid_115021/job_1145679/step_1
+7:pids:/system.slice/slurmd.service
+6:cpu,cpuacct:/slurm/uid_115021/job_1145679/step_1/task_0
+5:blkio:/system.slice/slurmd.service
+4:rdma:/
+3:perf_event:/
+2:devices:/slurm/uid_115021/job_1145679/step_1/task_0
+1:name=systemd:/system.slice/slurmd.service
+device mount flags
+24 100 0:5 / /dev rw,nosuid shared:22 - devtmpfs devtmpfs rw,size=528033384k,nr_inodes=132008346,mode=755
+26 24 0:23 / /dev/shm rw,nosuid,nodev shared:23 - tmpfs tmpfs rw
+27 24 0:24 / /dev/pts rw,nosuid,noexec,relatime shared:24 - devpts devpts rw,gid=5,mode=620,ptmxmode=000
+33 29 0:30 / /sys/fs/cgroup/devices rw,nosuid,nodev,noexec,relatime shared:6 - cgroup cgroup rw,devices
+100 1 259:4 / / rw,relatime shared:1 - ext4 /dev/nvme1n1p3 rw
+47 24 0:19 / /dev/mqueue rw,relatime shared:29 - mqueue mqueue rw
+48 24 0:44 / /dev/hugepages rw,relatime shared:30 - hugetlbfs hugetlbfs rw,pagesize=2M
+116 100 259:3 / /boot rw,relatime shared:63 - ext4 /dev/nvme1n1p2 rw
+119 116 259:2 / /boot/efi rw,relatime shared:65 - vfat /dev/nvme1n1p1 rw,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=winnt,errors=remount-ro

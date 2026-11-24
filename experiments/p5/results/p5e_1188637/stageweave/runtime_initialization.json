@@ -1,0 +1,30 @@
+{
+  "allocation_id": "1188637",
+  "nodes": [
+    {
+      "name": "f13r2n20",
+      "capacity": {
+        "cpus": 8,
+        "memory_mib": 20480,
+        "dcus": 1
+      }
+    },
+    {
+      "name": "f13r3n01",
+      "capacity": {
+        "cpus": 8,
+        "memory_mib": 20480,
+        "dcus": 1
+      }
+    }
+  ],
+  "source": {
+    "job_text": "JobId=1188637 JobName=stageweave_p5e\n   UserId=scnethpc26111(115021) GroupId=scnethpc26111(115021) MCS_label=N/A\n   Priority=1116 Nice=0 Account=scnethpc26111 QOS=user_scnethpc26111\n   JobState=RUNNING Reason=None Dependency=(null)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   DerivedExitCode=0:0\n   RunTime=00:07:42 TimeLimit=02:00:00 TimeMin=N/A\n   SubmitTime=2026-11-22T00:24:21 EligibleTime=2026-11-22T00:24:21\n   AccrueTime=2026-11-22T00:24:21\n   StartTime=2026-11-22T00:24:23 EndTime=2026-11-22T02:24:23 Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-11-22T00:24:23 Scheduler=Main\n   Partition=hx1hdnormal01 AllocNode:Sid=zz-login02:1386292\n   ReqNodeList=(null) ExcNodeList=(null)\n   NodeList=f13r2n20,f13r3n01\n   BatchHost=f13r2n20\n   StepMgrEnabled=Yes\n   NumNodes=2 NumCPUs=16 NumTasks=2 CPUs/Task=8 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=16,mem=40G,node=2,billing=16,gres/dcu=2\n   AllocTRES=cpu=16,mem=40G,node=2,billing=16,gres/dcu=2\n   Socks/Node=* NtasksPerN:B:S:C=1:0:*:* CoreSpec=*\n   JOB_GRES=dcu:Hygon:2\n     Nodes=f13r2n20 CPU_IDs=112-119 Mem=20480 GRES=dcu:Hygon:1(IDX:5)\n     Nodes=f13r3n01 CPU_IDs=64-71 Mem=20480 GRES=dcu:Hygon:1(IDX:4)\n   MinCPUsNode=8 MinMemoryNode=20G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null)\n   Command=/public/home/scnethpc26111/stageweave_p5/scripts/p5_e_dpgen.sbatch\n   WorkDir=/public/home/scnethpc26111/stageweave_p5\n   StdErr=/public/home/scnethpc26111/stageweave_p5/p5e_1188637.err\n   StdIn=/dev/null\n   StdOut=/public/home/scnethpc26111/stageweave_p5/p5e_1188637.out\n   GresEnforceBind=Yes\n   TresPerNode=gres/dcu:1\n   TresPerTask=cpu=8\n   \n\n",
+    "environment": {
+      "SLURM_JOB_NODELIST": "f13r2n20,f13r3n01",
+      "SLURM_JOB_CPUS_PER_NODE": "8(x2)",
+      "SLURM_MEM_PER_NODE": "20480",
+      "SLURM_GPUS_ON_NODE": "1"
+    }
+  }
+}

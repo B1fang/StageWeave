@@ -1,0 +1,10 @@
+{
+  "recorded_before_v3_utc": "2026-11-17T11:00:33.695249+00:00",
+  "reason": "008 completed baseline numerical tasks and training inputs, but controller assertion incorrectly expected one glob query; native make_train queries twice, including empty-data check. Preserve failed attempt. V3 fixes only instrumentation call-count assertion; reuses fully completed untouched 005/native_barrier as reference, reruns all prototype numerical tasks. Exact training input comparison retained. Baseline and prototype now occur in different time windows; timing is exploratory n=1.",
+  "source_sha256": {
+    "scripts/e3_native_worker_v3.py": "149b6950028a4535faa522e25085ca9104d71c3d46898348cfe01e3eee5d3be2",
+    "scripts/e3_driver_v3.py": "02995e0824d3c268ca2a2c67ef8c09792eb1d19d6ee189fab055a4cd2d7d03c3",
+    "scripts/011_e3_order_fixed.sh": "b62cbff8187fc6bb7cf24014afa95053602e2d5ac7d42c938ad18ea558f43d9d",
+    "scripts/012_validate_e3_final.sh": "f0fdde9423f61cd0ac40bf9d79327b870478cef3afb0fe25a2457e9d28333452"
+  }
+}

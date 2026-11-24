@@ -1,0 +1,14 @@
+             JOBID                     NAME      STATE     TIME NODES               NODELIST(REASON)
+           1135772                sw_p0_mpi    PENDING     0:00     1                 (AssocGrpGRES)
+           1135668       pb_e1_W1_b5_ScoreP    RUNNING     1:15    20    f13r3n[02-12],f13r4n[10-18]
+1135741|FAILED|1:0|00:00:17|f11r2n20|billing=4,cpu=4,gres/dcu=1,mem=8G,node=1
+1135741.batch|FAILED|1:0|00:00:17|f11r2n20|cpu=4,gres/dcu=1,mem=8G,node=1
+1135741.extern|COMPLETED|0:0|00:00:17|f11r2n20|billing=4,cpu=4,gres/dcu=1,mem=8G,node=1
+1135741.0|COMPLETED|0:0|00:00:08|f11r2n20|cpu=2,mem=8G,node=1
+1135741.1|COMPLETED|0:0|00:00:08|f11r2n20|cpu=2,mem=8G,node=1
+1135760|COMPLETED|0:0|00:00:13|f11r2n14|billing=4,cpu=4,gres/dcu=1,mem=8G,node=1
+1135760.batch|COMPLETED|0:0|00:00:13|f11r2n14|cpu=4,gres/dcu=1,mem=8G,node=1
+1135760.extern|COMPLETED|0:0|00:00:13|f11r2n14|billing=4,cpu=4,gres/dcu=1,mem=8G,node=1
+1135760.0|COMPLETED|0:0|00:00:08|f11r2n14|cpu=2,mem=2G,node=1
+1135760.1|COMPLETED|0:0|00:00:08|f11r2n14|cpu=2,mem=2G,node=1
+1135760.2|COMPLETED|0:0|00:00:03|f11r2n14|cpu=2,gres/dcu=1,mem=4G,node=1

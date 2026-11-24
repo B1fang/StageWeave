@@ -1,0 +1,9 @@
+2026-11-22 00:31:12,654 - INFO : system 000 candidate :      6 in      6 100.00 %
+2026-11-22 00:31:12,657 - INFO : system 000 failed    :      0 in      6   0.00 %
+2026-11-22 00:31:12,657 - INFO : system 000 accurate  :      0 in      6   0.00 %
+2026-11-22 00:31:12,667 - INFO : system 000 accurate_ratio:   0.0000    thresholds: 1.0000 and 1.0000   eff. task min and max   -1    1   number of fp tasks:      1
+2026-11-22 00:31:12,680 - INFO : system 001 candidate :      6 in      6 100.00 %
+2026-11-22 00:31:12,680 - INFO : system 001 failed    :      0 in      6   0.00 %
+2026-11-22 00:31:12,680 - INFO : system 001 accurate  :      0 in      6   0.00 %
+2026-11-22 00:31:12,690 - INFO : system 001 accurate_ratio:   0.0000    thresholds: 1.0000 and 1.0000   eff. task min and max   -1    1   number of fp tasks:      1
+2026-11-22 00:31:54,755 - INFO : failed tasks:      0 in      2    0.00 % 

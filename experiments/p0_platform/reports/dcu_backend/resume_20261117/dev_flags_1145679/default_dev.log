@@ -1,0 +1,126 @@
+{
+  "uid": 115021,
+  "gid": 115021,
+  "groups": [
+    39,
+    115021
+  ],
+  "environment": {
+    "HYDMI_LIB": "/opt/hyhal/lib/libhydmi.so",
+    "ROCR_VISIBLE_DEVICES": "0",
+    "HIP_VISIBLE_DEVICES": "0",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "LD_LIBRARY_PATH": "/opt/hyhal/lib:/opt/hyhal/lib64:/opt/hyhal/rocm_smi/lib:/opt/hyhal/hydm/lib:/opt/dtk/.hyhal/lib:/opt/dtk/.hyhal/lib64:/opt/dtk/.hyhal/rocm_smi/lib:/opt/dtk/.hyhal/hydm/lib:/opt/dtk/.hyhal/NanoLog/lib:/opt/ucx/lib:/opt/dtk/dcc/gcvm/lib:/opt/dtk/hip/lib:/opt/dtk/llvm/lib:/opt/dtk/lib:/opt/dtk/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/opt/dtk/dushmem/lib:/opt/dtk/opencl/lib:/opt/mpi/lib:/opt/hwloc/lib"
+  },
+  "devices": {
+    "/dev/null": "open OK",
+    "/dev/zero": "open OK",
+    "/dev/random": "open OK",
+    "/dev/urandom": "open OK",
+    "/dev/kfd": "open OK",
+    "/dev/mkfd": "open OK",
+    "/dev/dri/renderD128": {
+      "errno": 1,
+      "error": "[Errno 1] Operation not permitted: '/dev/dri/renderD128'"
+    },
+    "/dev/dri/renderD129": {
+      "errno": 1,
+      "error": "[Errno 1] Operation not permitted: '/dev/dri/renderD129'"
+    },
+    "/dev/dri/renderD130": {
+      "errno": 1,
+      "error": "[Errno 1] Operation not permitted: '/dev/dri/renderD130'"
+    },
+    "/dev/dri/renderD131": {
+      "errno": 1,
+      "error": "[Errno 1] Operation not permitted: '/dev/dri/renderD131'"
+    },
+    "/dev/dri/renderD132": "open OK",
+    "/dev/dri/renderD133": {
+      "errno": 1,
+      "error": "[Errno 1] Operation not permitted: '/dev/dri/renderD133'"
+    },
+    "/dev/dri/renderD134": {
+      "errno": 1,
+      "error": "[Errno 1] Operation not permitted: '/dev/dri/renderD134'"
+    },
+    "/dev/dri/renderD135": {
+      "errno": 1,
+      "error": "[Errno 1] Operation not permitted: '/dev/dri/renderD135'"
+    }
+  },
+  "hip": {
+    "status": 0,
+    "count": 1,
+    "error": "no error"
+  }
+}
+loaded GPU libraries:
+7ff584200000-7ff584251000 r-xp 00000000 103:04 4194603                   /opt/hyhal/lib/libhydmi.so.1.5
+7ff584251000-7ff584451000 ---p 00051000 103:04 4194603                   /opt/hyhal/lib/libhydmi.so.1.5
+7ff584451000-7ff584452000 r--p 00051000 103:04 4194603                   /opt/hyhal/lib/libhydmi.so.1.5
+7ff584452000-7ff584453000 rw-p 00052000 103:04 4194603                   /opt/hyhal/lib/libhydmi.so.1.5
+7ff584e00000-7ff58504f000 r-xp 00000000 103:04 4194598                   /opt/hyhal/lib/libhsa-runtime64.so.1.11.0
+7ff58504f000-7ff58524e000 ---p 0024f000 103:04 4194598                   /opt/hyhal/lib/libhsa-runtime64.so.1.11.0
+7ff58524e000-7ff585258000 r--p 0024e000 103:04 4194598                   /opt/hyhal/lib/libhsa-runtime64.so.1.11.0
+7ff585258000-7ff5852e2000 rw-p 00258000 103:04 4194598                   /opt/hyhal/lib/libhsa-runtime64.so.1.11.0
+7ff58ee00000-7ff58ee30000 r--p 00000000 07:00 9359                       /opt/dtk-26.04/hip/lib/libgalaxyhip.so.5.2.26045.2036-6492a726
+7ff58ee30000-7ff58f6df000 r-xp 00030000 07:00 9359                       /opt/dtk-26.04/hip/lib/libgalaxyhip.so.5.2.26045.2036-6492a726
+7ff58f6df000-7ff58f9a0000 r--p 008df000 07:00 9359                       /opt/dtk-26.04/hip/lib/libgalaxyhip.so.5.2.26045.2036-6492a726
+7ff58f9a0000-7ff58f9a1000 ---p 00ba0000 07:00 9359                       /opt/dtk-26.04/hip/lib/libgalaxyhip.so.5.2.26045.2036-6492a726
+7ff58f9a1000-7ff58f9ab000 r--p 00ba0000 07:00 9359                       /opt/dtk-26.04/hip/lib/libgalaxyhip.so.5.2.26045.2036-6492a726
+7ff58f9ab000-7ff58f9be000 rw-p 00baa000 07:00 9359                       /opt/dtk-26.04/hip/lib/libgalaxyhip.so.5.2.26045.2036-6492a726
+stat /dev/kfd 0o20666 0 998 508 0
+stat /dev/mkfd 0o20666 0 998 507 0
+stat /dev/dri/renderD128 0o20666 0 998 226 128
+/proc/self/status
+Uid:	115021	115021	115021	115021
+Gid:	115021	115021	115021	115021
+Groups:	39 115021
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	000001c000000000
+CapAmb:	0000000000000000
+NoNewPrivs:	1
+Seccomp:	0
+Seccomp_filters:	0
+/proc/self/uid_map
+         0          0 4294967295
+/proc/self/gid_map
+         0          0 4294967295
+/proc/self/cgroup
+13:memory:/slurm/uid_115021/job_1145679/step_2/task_0
+12:ioasids:/
+11:freezer:/slurm/uid_115021/job_1145679/step_2
+10:net_cls,net_prio:/
+9:hugetlb:/
+8:cpuset:/slurm/uid_115021/job_1145679/step_2
+7:pids:/system.slice/slurmd.service
+6:cpu,cpuacct:/slurm/uid_115021/job_1145679/step_2/task_0
+5:blkio:/system.slice/slurmd.service
+4:rdma:/
+3:perf_event:/
+2:devices:/slurm/uid_115021/job_1145679/step_2/task_0
+1:name=systemd:/system.slice/slurmd.service
+device mount flags
+952 950 0:5 / /dev rw,nosuid master:407 - devtmpfs devtmpfs rw,size=528033384k,nr_inodes=132008346,mode=755
+953 952 0:23 / /dev/shm rw,nosuid,nodev master:408 - tmpfs tmpfs rw
+954 952 0:24 / /dev/pts rw,nosuid,noexec,relatime master:409 - devpts devpts rw,gid=5,mode=620,ptmxmode=000
+955 952 0:19 / /dev/mqueue rw,relatime master:410 - mqueue mqueue rw
+956 952 0:44 / /dev/hugepages rw,relatime master:411 - hugetlbfs hugetlbfs rw,pagesize=2M
+957 950 259:4 /usr/share/zoneinfo/Asia/Shanghai /usr/share/zoneinfo/Etc/UTC rw,nosuid,nodev,relatime master:335 - ext4 /dev/nvme1n1p3 rw
+958 950 259:4 /etc/hosts /etc/hosts rw,nosuid,nodev,relatime master:335 - ext4 /dev/nvme1n1p3 rw
+965 950 259:4 /tmp /tmp rw,nosuid,nodev,relatime master:335 - ext4 /dev/nvme1n1p3 rw
+966 950 259:4 /var/tmp /var/tmp rw,nosuid,nodev,relatime master:335 - ext4 /dev/nvme1n1p3 rw
+970 950 259:4 /usr/local/hyhal /opt/hyhal ro,nosuid,nodev,relatime master:335 - ext4 /dev/nvme1n1p3 rw
+971 950 259:4 /tmp/sw_vendor_1145679/hylog /var/log/hylog rw,nosuid,nodev,relatime master:335 - ext4 /dev/nvme1n1p3 rw
+{"torch": "2.9.0", "hip": "6.3.26024", "available": true, "count": 1, "visible_env": {"HIP_VISIBLE_DEVICES": "0", "ROCR_VISIBLE_DEVICES": "0", "CUDA_VISIBLE_DEVICES": "0"}}
+{
+  "torch": "2.9.0",
+  "hip": "6.3.26024",
+  "device_count": 1,
+  "device": "_CudaDeviceProperties(name='BW', major=9, minor=3, gcnArchName='gfx936:sramecc+:xnack-', total_memory=65520MB, multi_processor_count=80, uuid=30303134-6330-3532-3338-386531303631, pci_bus_id=133, pci_device_id=0, pci_domain_id=0, L2_cache_size=8MB)",
+  "arch": "gfx936:sramecc+:xnack-",
+  "value": 690880.0
+}

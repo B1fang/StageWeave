@@ -1,0 +1,69 @@
+{
+  "uid": 115021,
+  "gid": 115021,
+  "groups": [
+    39,
+    115021
+  ],
+  "environment": {
+    "LD_LIBRARY_PATH": "/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib",
+    "ROCR_VISIBLE_DEVICES": "0",
+    "HIP_VISIBLE_DEVICES": "0",
+    "CUDA_VISIBLE_DEVICES": "0"
+  },
+  "devices": {
+    "/dev/null": "open OK",
+    "/dev/zero": "open OK",
+    "/dev/random": "open OK",
+    "/dev/urandom": "open OK",
+    "/dev/kfd": "open OK",
+    "/dev/mkfd": "open OK",
+    "/dev/dri/renderD128": {
+      "errno": 1,
+      "error": "[Errno 1] Operation not permitted: '/dev/dri/renderD128'"
+    },
+    "/dev/dri/renderD129": {
+      "errno": 1,
+      "error": "[Errno 1] Operation not permitted: '/dev/dri/renderD129'"
+    },
+    "/dev/dri/renderD130": {
+      "errno": 1,
+      "error": "[Errno 1] Operation not permitted: '/dev/dri/renderD130'"
+    },
+    "/dev/dri/renderD131": {
+      "errno": 1,
+      "error": "[Errno 1] Operation not permitted: '/dev/dri/renderD131'"
+    },
+    "/dev/dri/renderD132": "open OK",
+    "/dev/dri/renderD133": {
+      "errno": 1,
+      "error": "[Errno 1] Operation not permitted: '/dev/dri/renderD133'"
+    },
+    "/dev/dri/renderD134": {
+      "errno": 1,
+      "error": "[Errno 1] Operation not permitted: '/dev/dri/renderD134'"
+    },
+    "/dev/dri/renderD135": {
+      "errno": 1,
+      "error": "[Errno 1] Operation not permitted: '/dev/dri/renderD135'"
+    }
+  },
+  "hip": {
+    "status": 0,
+    "count": 1,
+    "error": "no error"
+  }
+}
+loaded GPU libraries:
+7f9b0d000000-7f9b0d051000 r-xp 00000000 103:04 4194603                   /usr/local/hyhal/lib/libhydmi.so.1.5
+7f9b0d051000-7f9b0d251000 ---p 00051000 103:04 4194603                   /usr/local/hyhal/lib/libhydmi.so.1.5
+7f9b0d251000-7f9b0d252000 r--p 00051000 103:04 4194603                   /usr/local/hyhal/lib/libhydmi.so.1.5
+7f9b0d252000-7f9b0d253000 rw-p 00052000 103:04 4194603                   /usr/local/hyhal/lib/libhydmi.so.1.5
+7f9b0e800000-7f9b0ea4f000 r-xp 00000000 103:04 4194598                   /usr/local/hyhal/lib/libhsa-runtime64.so.1.11.0
+7f9b0ea4f000-7f9b0ec4e000 ---p 0024f000 103:04 4194598                   /usr/local/hyhal/lib/libhsa-runtime64.so.1.11.0
+7f9b0ec4e000-7f9b0ec58000 r--p 0024e000 103:04 4194598                   /usr/local/hyhal/lib/libhsa-runtime64.so.1.11.0
+7f9b0ec58000-7f9b0ece2000 rw-p 00258000 103:04 4194598                   /usr/local/hyhal/lib/libhsa-runtime64.so.1.11.0
+7f9b19a00000-7f9b1a608000 r-xp 00000000 00:31 4081797150                 /public/software/compiler/dtk-26.04/hip/lib/libgalaxyhip.so.5.2.26113.2065-6699a1f0
+7f9b1a608000-7f9b1a808000 ---p 00c08000 00:31 4081797150                 /public/software/compiler/dtk-26.04/hip/lib/libgalaxyhip.so.5.2.26113.2065-6699a1f0
+7f9b1a808000-7f9b1a812000 r--p 00c08000 00:31 4081797150                 /public/software/compiler/dtk-26.04/hip/lib/libgalaxyhip.so.5.2.26113.2065-6699a1f0
+7f9b1a812000-7f9b1a825000 rw-p 00c12000 00:31 4081797150                 /public/software/compiler/dtk-26.04/hip/lib/libgalaxyhip.so.5.2.26113.2065-6699a1f0

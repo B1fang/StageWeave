@@ -1,0 +1,10 @@
+{
+  "recorded_utc": "2026-11-17T10:40:08.086601+00:00",
+  "reason": "004c compared container-local logical device 0; raw probes show distinct UUID/PCI/Slurm physical IDs and CPU sets. Correct validation reuses unchanged successful hardware calculations. 005/005b guard exits retained; E3 numerical code and parameters unchanged.",
+  "source_sha256": {
+    "scripts/004d_validate_physical_dcu.sh": "d10e569cbf97ee9cc1a375c2080d0de43205d13addc86368258bf78b629a87cf",
+    "scripts/005r_e3.sh": "4d4df977ae5d6a8b6f7e81d8c01579cfba56c90b6965af45df50cc1f768b81dd",
+    "scripts/005c_validate_e3.sh": "5013248f10d15a9619aff7747e6146d4dbe7287238202bf1e30b00cf4aa85fcb"
+  },
+  "validation_queue_note": "005c sorts before 005r and exited on missing completion marker. Identical validator queued as 006, after 005r. Original failed guard evidence retained."
+}

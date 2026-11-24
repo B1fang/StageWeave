@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "scf_residual": 1.7115e-07,
+  "energy_eV": -197.48065359547434,
+  "device": "GPU / BW",
+  "hip_launches": {
+    "hipLaunchKernel_success": 4890,
+    "hipModuleLaunchKernel_success": 1150
+  }
+}

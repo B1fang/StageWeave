@@ -1,0 +1,11 @@
+{
+    "sys_idx": [
+        0
+    ],
+    "temps": [
+        50
+    ],
+    "nsteps": 10,
+    "trj_freq": 5,
+    "ensemble": "nvt"
+}

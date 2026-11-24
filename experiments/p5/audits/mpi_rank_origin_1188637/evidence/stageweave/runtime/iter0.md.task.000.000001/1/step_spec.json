@@ -1,0 +1,39 @@
+{
+  "task_id": "iter0.md.task.000.000001",
+  "attempt": 1,
+  "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh md -i input.lammps -v restart 0; else bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh md -i input.lammps -v restart 1; fi }'",
+  "cwd": "/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/runtime/iter0.md.task.000.000001/1/stage/task.000.000001",
+  "native_cwd": "/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/iter.000000/01.model_devi/task.000.000001",
+  "resources": {
+    "cpus": 8,
+    "memory_mib": 20480,
+    "dcus": 1
+  },
+  "placement": {
+    "task_id": "iter0.md.task.000.000001",
+    "nodes": [
+      "f13r3n01"
+    ],
+    "request": {
+      "nodes": 1,
+      "resources": {
+        "cpus": 8,
+        "memory_mib": 20480,
+        "dcus": 1
+      },
+      "total_resources": null,
+      "distributed": false,
+      "ranks_per_node": 1,
+      "cpus_per_rank": 1,
+      "launcher": "shell"
+    },
+    "resources_by_node": {
+      "f13r3n01": {
+        "cpus": 8,
+        "memory_mib": 20480,
+        "dcus": 1
+      }
+    }
+  },
+  "started": 1795278823.210099
+}

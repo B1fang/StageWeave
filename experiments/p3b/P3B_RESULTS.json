@@ -1,0 +1,9 @@
+{
+  "reference": {"systems": 8, "md_tasks": 32, "fp_tasks": 8, "passed": true},
+  "runs": [
+    {"strategy":"FIFO","job_id":"1162568","case":"fifo_1","passed":true,"tasks":40,"makespan_s":1002.5265500545502,"eta_mean_abs_pct":0.40212910193810875,"cold_start":3},
+    {"strategy":"ETA-LPT","job_id":"1162627","case":"lpt_1","passed":true,"tasks":40,"makespan_s":1026.7737455368042,"eta_mean_abs_pct":0.40908933841513945,"cold_start":3}
+  ],
+  "cancelled_repeats":["1162569","1162570","1162571","1162573","1162574"],
+  "tests": {"local_unittest": 10}
+}

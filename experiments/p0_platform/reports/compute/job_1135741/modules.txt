@@ -1,0 +1,4 @@
+Currently Loaded Modulefiles:
+compiler/dtk/26.04
+compiler/gcc/12.2.0
+mpi/openmpi/4.1.8/gcc-12.2.0/shca

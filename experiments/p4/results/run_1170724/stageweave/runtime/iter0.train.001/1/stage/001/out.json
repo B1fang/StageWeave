@@ -1,0 +1,121 @@
+{
+    "model": {
+        "type_map": [
+            "Si"
+        ],
+        "descriptor": {
+            "type": "se_e2_a",
+            "sel": [
+                32
+            ],
+            "rcut_smth": 0.5,
+            "rcut": 3.5,
+            "neuron": [
+                4,
+                8
+            ],
+            "axis_neuron": 4,
+            "seed": 2620905291,
+            "activation_function": "tanh",
+            "resnet_dt": false,
+            "type_one_side": false,
+            "precision": "default",
+            "trainable": true,
+            "exclude_types": [],
+            "env_protection": 0.0,
+            "set_davg_zero": false
+        },
+        "fitting_net": {
+            "neuron": [
+                8,
+                8,
+                8
+            ],
+            "resnet_dt": false,
+            "seed": 4192774515,
+            "type": "ener",
+            "numb_fparam": 0,
+            "numb_aparam": 0,
+            "default_fparam": null,
+            "dim_case_embd": 0,
+            "activation_function": "tanh",
+            "precision": "default",
+            "trainable": true,
+            "rcond": null,
+            "atom_ener": [],
+            "use_aparam_as_mask": false
+        },
+        "data_stat_nbatch": 10,
+        "data_stat_protect": 0.01,
+        "data_bias_nsample": 10,
+        "pair_exclude_types": [],
+        "atom_exclude_types": [],
+        "preset_out_bias": null,
+        "srtab_add_bias": true,
+        "type": "standard",
+        "model_branch_alias": [],
+        "info": {}
+    },
+    "learning_rate": {
+        "type": "exp",
+        "start_lr": 0.001,
+        "stop_lr": 1e-05,
+        "decay_steps": 10,
+        "scale_by_worker": "linear",
+        "decay_rate": null
+    },
+    "loss": {
+        "type": "ener",
+        "start_pref_e": 1,
+        "limit_pref_e": 1,
+        "start_pref_f": 1,
+        "limit_pref_f": 1,
+        "start_pref_v": 0,
+        "limit_pref_v": 0,
+        "start_pref_h": 0.0,
+        "limit_pref_h": 0.0,
+        "start_pref_ae": 0.0,
+        "limit_pref_ae": 0.0,
+        "start_pref_pf": 0.0,
+        "limit_pref_pf": 0.0,
+        "enable_atom_ener_coeff": false,
+        "start_pref_gf": 0.0,
+        "limit_pref_gf": 0.0,
+        "numb_generalized_coord": 0,
+        "use_huber": false,
+        "huber_delta": 0.01
+    },
+    "training": {
+        "training_data": {
+            "systems": [
+                "../data.init/initial"
+            ],
+            "batch_size": [
+                1
+            ],
+            "rglob_patterns": null,
+            "auto_prob": "prob_sys_size",
+            "sys_probs": null
+        },
+        "numb_steps": 20,
+        "seed": 3628875385,
+        "disp_file": "lcurve.out",
+        "disp_freq": 1,
+        "save_freq": 10,
+        "save_ckpt": "model.ckpt",
+        "validation_data": null,
+        "max_ckpt_keep": 5,
+        "change_bias_after_training": false,
+        "disp_training": true,
+        "time_training": true,
+        "disp_avg": false,
+        "profiling": false,
+        "profiling_file": "timeline.json",
+        "enable_profiler": false,
+        "tensorboard": false,
+        "tensorboard_log_dir": "log",
+        "tensorboard_freq": 1,
+        "acc_freq": 1,
+        "opt_type": "Adam"
+    }
+}

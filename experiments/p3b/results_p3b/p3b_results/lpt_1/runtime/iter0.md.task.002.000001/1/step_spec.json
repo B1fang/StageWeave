@@ -1,0 +1,14 @@
+{
+  "task_id": "iter0.md.task.002.000001",
+  "attempt": 1,
+  "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 0; else bash /public/home/scnethpc26111/stageweave_p2/scripts/task_exec.e3.sh md -i input.lammps -v restart 1; fi }'",
+  "cwd": "/public/home/scnethpc26111/stageweave_p3b/run_1162627/lpt_1/runtime/iter0.md.task.002.000001/1/stage/task.002.000001",
+  "outlog": "model_devi.log",
+  "errlog": "model_devi.log",
+  "resources": {
+    "cpus": 4,
+    "memory_mib": 8192,
+    "dcus": 1
+  },
+  "host_metadata": "/public/home/scnethpc26111/stageweave_p3b/run_1162627/lpt_1/runtime/iter0.md.task.002.000001/1/step.json"
+}

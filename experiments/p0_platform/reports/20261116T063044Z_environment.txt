@@ -1,0 +1,332 @@
+
+### Scope: login inventory only; presence is not runtime verification
+
+$ date -u
+Mon Nov 16 06:30:44 UTC 2026
+exit=0
+
+$ hostname
+zz-login01
+exit=0
+
+$ uname -a
+Linux zz-login01 5.10.134-17.1.3.sga8.x86_64 #1 SMP Tue Jan 14 10:52:30 CST 2025 x86_64 x86_64 x86_64 GNU/Linux
+exit=0
+
+$ cat /etc/os-release
+NAME="Sugon OS"
+VERSION="8.9"
+ID="sugon"
+ID_LIKE="rhel fedora centos"
+VERSION_ID="8.9"
+PLATFORM_ID="platform:sga8"
+PRETTY_NAME="Sugon OS 8.9"
+ANSI_COLOR="0;31"
+HOME_URL="https://www.sugon.com/"
+
+exit=0
+
+$ getconf GNU_LIBC_VERSION
+glibc 2.28
+exit=0
+
+$ lscpu
+Architecture:        x86_64
+CPU op-mode(s):      32-bit, 64-bit
+Byte Order:          Little Endian
+CPU(s):              128
+On-line CPU(s) list: 0-127
+Thread(s) per core:  1
+Core(s) per socket:  64
+Socket(s):           2
+NUMA node(s):        8
+Vendor ID:           HygonGenuine
+CPU family:          24
+Model:               4
+Model name:          Hygon C86-4G (OPN:7495)
+Stepping:            1
+CPU MHz:             3000.038
+BogoMIPS:            6000.42
+Virtualization:      AMD-V
+L1d cache:           32K
+L1i cache:           32K
+L2 cache:            512K
+L3 cache:            16384K
+NUMA node0 CPU(s):   0-15
+NUMA node1 CPU(s):   16-31
+NUMA node2 CPU(s):   32-47
+NUMA node3 CPU(s):   48-63
+NUMA node4 CPU(s):   64-79
+NUMA node5 CPU(s):   80-95
+NUMA node6 CPU(s):   96-111
+NUMA node7 CPU(s):   112-127
+Flags:               fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl nonstop_tsc cpuid extd_apicid amd_dcm aperfmperf pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb hw_pstate ssbd ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 rdseed adx smap clflushopt sha_ni xsaveopt xsavec xgetbv1 xsaves clzero irperf xsaveerptr arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif umip overflow_recov succor smca sme csv csv2 csv3 sm3 sm4
+exit=0
+
+### Default shell environment
+/usr/local/bin/python
+/usr/local/python3.12/bin/python3
+NOT_ON_PATH dpgen
+NOT_ON_PATH dpdisp
+NOT_ON_PATH dp
+NOT_ON_PATH lmp
+NOT_ON_PATH lmp_mpi
+NOT_ON_PATH mpirun
+NOT_ON_PATH mpicc
+NOT_ON_PATH vasp_std
+NOT_ON_PATH vasp
+NOT_ON_PATH abacus
+NOT_ON_PATH pw.x
+/opt/gridview/slurm/bin/sbatch
+/opt/gridview/slurm/bin/srun
+NOT_ON_PATH nvidia-smi
+NOT_ON_PATH rocm-smi
+NOT_ON_PATH rocminfo
+NOT_ON_PATH hipcc
+NOT_ON_PATH apptainer
+NOT_ON_PATH singularity
+
+$ python3 -V
+Python 3.12.6
+exit=0
+
+$ python3 -c import\ importlib.metadata\ as\ m\;\ import\ sys\;\ print\(\"executable\"\,sys.executable\)\;\ names=\[\"dpgen\"\,\"dpdispatcher\"\,\"deepmd-kit\"\,\"torch\"\,\"tensorflow\"\,\"numpy\"\,\"mpi4py\"\]\;\ \[\(print\(n\,m.version\(n\)\)\ if\ m.packages_distributions\(\)\ and\ any\(d.metadata\[\"Name\"\].lower\(\)==n.lower\(\)\ for\ d\ in\ m.distributions\(\)\)\ else\ print\(n\,\"NOT_INSTALLED_IN_THIS_PYTHON\"\)\)\ for\ n\ in\ names\]
+executable /usr/local/python3.12/bin/python3
+dpgen NOT_INSTALLED_IN_THIS_PYTHON
+dpdispatcher NOT_INSTALLED_IN_THIS_PYTHON
+deepmd-kit NOT_INSTALLED_IN_THIS_PYTHON
+torch NOT_INSTALLED_IN_THIS_PYTHON
+tensorflow NOT_INSTALLED_IN_THIS_PYTHON
+numpy 2.4.0
+mpi4py NOT_INSTALLED_IN_THIS_PYTHON
+exit=0
+
+### Modules (available software, not loaded or verified)
+No Modulefiles Currently Loaded.
+/public/software/modules/lagacy:
+anaconda2/4.3.0
+anaconda3/5.2.0
+anaconda3/2023.09
+apps/apptainer/1.2.4
+apps/apptainer/1.3.4
+apptainer/1.2.4
+automake/1.16.1
+compiler/cmake/3.15.6
+compiler/cmake/3.23.3
+compiler/gcc/9.3.0
+compiler/gcc/10.3.0
+compiler/gcc/11.4.0
+compiler/gcc/12.2.0
+compiler/intel/2013.2.146
+compiler/intel/2015.2.164
+compiler/intel/2017.5.239
+compiler/intel/2018.5.274
+compiler/intel/2020.1.217
+compiler/intel/2021.3.0
+compiler/intel/oneapi/oneapi-2021.3.0
+compiler/intel/oneapi/oneapi-2023.2.0
+compiler/intel/oneapi/oneapi-2024.0.1
+mathlib/antlr/2.7.7-intel-2017
+mathlib/blas/3.5.0-intel-2017
+mathlib/fftw/3.3.8-gcc-7.3.1-double
+mathlib/fftw/3.3.8-gcc-7.3.1-single
+mathlib/fftw/3.3.8-intel-2017-double
+mathlib/fftw/3.3.8-intel-2017-single
+mathlib/fftw/3.3.10-intelmpi_21-double
+mathlib/fftw/3.3.10-intelmpi_21-single
+mathlib/fftw/3.3.10_intel21_double
+mathlib/fftw/3.3.10_intel21_single
+mathlib/grib2/2.0.7-intel-2017
+mathlib/grib_api/1.28.0-intel-2017
+mathlib/gsl/2.6-intel-2017
+mathlib/hdf4/4.2r1-intel-2017
+mathlib/hdf5/1.8.20-intel-2017
+mathlib/hdf5/1.12.0-intel-2021
+mathlib/hdf5/1.12.2-gnu-7.3.1
+mathlib/hdf5/1.12.2-gnu-7.3.1-parallel
+mathlib/hdf5/1.12.2-intel-21
+mathlib/ioapi/3.2-intel-2017
+mathlib/jasper/1.900.1-gcc-7.3.1
+mathlib/jasper/1.900.1-intel-2017
+mathlib/jasper/1.900.1-intel-2021
+mathlib/lapack/3.8.0-gcc-7.3.1
+mathlib/lapack/3.8.0-intel-2017
+mathlib/libjpeg/9.1.0-intel-2017
+mathlib/libjpeg/9.1.0-intel-2021
+mathlib/libpng/1.2.50-gcc-7.3.1
+mathlib/libpng/1.2.50-intel-2017
+mathlib/libpng/1.2.50-intel-2021
+mathlib/libxc/4.3.4-intel-2017
+mathlib/netcdf/3.6.3-intel-2017
+mathlib/netcdf/4.4.1-intel-2017
+mathlib/netcdf/4.6.1-intel-2021
+mathlib/netcdf/c4.9.2_f4.6.1-gcc731
+mathlib/netcdf/c4.9.2_f4.6.1-intel21
+mathlib/opencv/3.1.0-gcc-7.3.1
+mathlib/openjpeg/2.3.1-intel-2017
+mathlib/petsc/3.8.3-gcc7.3.1_hpcx
+mathlib/pnetcdf/1.8.1-hpcx-intel-2017
+mathlib/pnetcdf/1.12.0-gcc-7.3.1
+mathlib/pnetcdf/1.12.0-impi-2017
+mathlib/pnetcdf/1.12.1-hpcx-intel-2017
+mathlib/pnetcdf/1.12.2-impi-2021
+mathlib/scalapack/2.0.0-intel-2017
+mathlib/udunits/2.2.25-intel-2017
+mathlib/udunits/2.2.26-intel-2017
+mathlib/zlib/1.2.8-gcc-7.3.1
+mathlib/zlib/1.2.8-intel-2017
+mathlib/zlib/1.2.11-intel-2017
+mathlib/zlib/1.3-intel-2021
+mpi/hpcx/2.7.4-gcc-7.3.1
+mpi/hpcx/gcc-7.3.1
+mpi/hpcx/intel-2017.5.239
+mpi/intelmpi/5.0.2.044
+mpi/intelmpi/2017.4.239
+mpi/intelmpi/2017.5.239
+mpi/intelmpi/2018.4.274
+mpi/intelmpi/2020.1.217
+mpi/intelmpi/2021.3.0
+mpi/mpich/3.1.3-intel2013
+mpi/mpich/3.3.2-gcc-7.3.1
+mpi/mpich/4.1.2-gcc-9.3.0
+mpi/openmpi/2.1.6/gcc-4.8.5
+mpi/openmpi/3.1.4-intel-2017
+mpi/openmpi/openmpi-3.1.6
+mpi/openmpi/openmpi-4.0.5-gcc7.3.1
+mpi/openmpi/openmpi-4.1.5-gcc9.3.0
+python/3.8.10
+R/3.6.3-gcc-7.3.1
+singularity/3.7.3
+
+/public/software/sghpc_sdk/modulefiles:
+sghpc-mpi-gcc/26.3
+sghpcdas/25.6
+
+/public/software/modules/base:
+app/p7zip/9.20.1
+app/rccl/dtk-25.04/26.01.1
+app/rccl/shca_rdma_plugins/v8
+app/rccl/topos/default
+compiler/cmake/3.24.1
+compiler/devtoolset/7.3.1
+compiler/dtk/24.04.2
+compiler/dtk/24.04.3
+compiler/dtk/25.04
+compiler/dtk/25.04.1
+compiler/dtk/25.04.2
+compiler/dtk/25.04.4
+compiler/dtk/26.04
+hwloc-dtk_2604/2.12.2
+libevent-dtk_2604/2.1.12
+mathlib/hdf5/1.12.2-dtk-openmpi
+mathlib/netcdf/4.8.1-dtk-openmpi
+mathlib/openblas/0.3.7
+mathlib/scalapack/2.0.2
+mpi/hpcx/2.18.0/gcc-8.5.0/mlnx
+mpi/hpcx/2.18.0/gcc-8.5.0/shca
+mpi/intelmpi/2021.14.0
+mpi/intelmpi/2021.17.2.94/mlnx
+mpi/intelmpi/2021.17.2.94/shca
+mpi/openmpi/4.1.8/gcc-12.2.0/mlnx
+mpi/openmpi/4.1.8/gcc-12.2.0/shca
+mpi/openmpi/5.0.3/clang/mlnx
+mpi/openmpi/5.0.3/clang/shca
+mpi/openmpi/5.0.3/gcc-8.5.0/mlnx
+mpi/openmpi/5.0.3/gcc-8.5.0/shca
+mpi/ucx/1.18.0/dtk-25.04.4/mlnx
+mpi/ucx/1.18.0/dtk-25.04.4/shca
+mpi/ucx/1.18.0/dtk-25.04/mlnx
+mpi/ucx/1.18.0/dtk-25.04/shca
+pmix-dtk_2604/5.0.8
+ucx-dtk_2504_mlnx/1.18.0
+ucx-dtk_2604/1.17.0
+zlib-gcc_8.5.0/1.3.2
+
+### Slurm
+
+$ srun --version
+slurm 24.05.8-3.1.3-668-20260723
+exit=0
+
+$ sinfo -o %P\ %a\ %l\ %D\ %c\ %G
+PARTITION AVAIL TIMELIMIT NODES CPUS GRES
+hx1hdnormal01 up 333-08:00:00 252 128 dcu:Hygon:8(S:0-7)
+exit=0
+
+$ scontrol show partition
+PartitionName=hx1hdnormal01
+   AllowGroups=ALL AllowAccounts=acoodt9bbg,yangli007,yuanshuai0718,gx_fluid1,suzh1122,ac3wg58vve,ac36g0kf0o,acymkxdx47,ac99m5vw52,acazch8iui,acetatj501,cyc2024,ackvwrmhmz,achgtronlb,acjpejonkn,acdewwc75h,zhangqi66,ac20ohpmhj,acyxippo7s,acl0rhc0bi,scnethpc2601,wngdonghun,nmefchaishen,actopjvjsr,ac2jz6g0h3,acnjj4dbdp,hirty,wangyu11,mantunsci,optixyz,hyz123456,sd3team,lpppl,acphdl584z,ac2d7s7u1r,jshuang0824,newspace,acw953zvp7,acwdrgew85,scnethpc2618,acfl3mzgb5,fuyu0511,ac8bxhsa2h,acmzz00c0b,logic2333,acs9mmxu1v,aczypty07g,ackp7h2tju,djzsss,ac21ujhbvo,ac7jvn5mcp,ac6f92tz6w,galaxy123,scnethpc2621,acidqp3qqh,achnh7ek4x,acagh7rlee,andy_lyh,ac5jjgfo89,sugontest2,ac6wa5bur1,qefeewf,acw9gsqsl0,denglf,acgvribwtl,acunoyk1m2,a12123156,acs1rfezy1,sysuzx989,accoletr9s,scnethpc2639,ac1gnrt71i,accs_110,rick_c137,mengjiz,wangxiang,ac62lww5rc199,ac3rursscp,ac09xzt51i,ac9y8bq1bm,ac7jey6dlx,ac48lsw34d,ack7w1aej1,ac2khrgj56,acomh2dg3a,acywgv9thr,scnethpc2650,kangyy,acgn6l0y09,acatrfjwjj,acth6wqtuk,achhzgyiwj,scnethpc2654,zousf,ict_hpc,acix6rnawi,nn_112611,tilamisu,ac7mcwb1t2,ac0sr9uiz1,lijm123,aczj0839eq,acapp7905d,mhr200218,acyke38ja4,acdgoqqo1y,ac9hoauhrq,sizhimao,cfdsimer,acqudf4sxn,yangmingzhi,acsteddgn9,acztodja9h,aculahe3zh,acdg44lwpl,actsjcg0x5,zhaojin,sugonhpctest02,acsjidjecj,jiaweile089,bitlxd,acujre8y03,ac19hi4696,acftm8vath,dzy10086,xingzoudeguizi,acamalcrfm,zhuangzikun,aciimoeozs,aniu1452911658,zhongkai24,ypl132,accae351go,ackxqpwoe8,ach0z93exg,zhangjianlin1204,zhangqingyang,albizia,bogroup,acgo00c08s,ac4l31rvwv,acqy4cauor,ac7pwip36d,acrpqq553r,accqdbu6ni,ac0lcbh9g8,dailuguan,chensiyu0525,operation_admin,xiedongfang,lxllm9,acamqlfeb7,bigben446,jxxcr149,yyq1222,achk8svmoi,isc_testzhiw,wangsh298,ackkyoftrf,ack8qhc6bz,acrn977opo,acr4qmm2gu,acvn3cx6md,actkyhdvtw,hcbgba_,aciocmr3if,njtest,ac66z2j5h0,ac99r08wve,ac916ej8fl,zz26z,ac573xedsv,ac5qahkpdz,acklyo1bp2,wangrong2002,roc504,acqnroij4n,ac30clyhoa,fhrforest,lvbailin,acldy1ge9n,null,musidanhuang,ac9d7gte0q,chenkun2025,acjvcfq6ol,sysu_llli_1,szq18053787381,aclsylqidf,ac977lskld,wenxuan2590,zhouzz,liuruxin_gpu,ac4qn7229f,ilovepeking,acfyhftd5d,act8kdbk5s,acgv5eclid,aca9t3jtkm,zengxy,acvzjd5xjy,ac4tq6q0yt,ac8567ghj4,sdjgertest,actbcmwjxj,ac6ksiqdok,fandixia,wangweinoo1,acc9zttc4u,double_wk,ac8ap5pcpb,zhangby,ovo23,shiqiu,acn4l2lkq3,accpfqmxuj,acv7gl42b0,acop366vva,acffp2fj2h,actg6art8j,acb6e9xdzx,dreamgg,acpjit7hfc,yy0123,ac9qxswh4u,xxpbcxhs,acn6k38urd,ac61elaasz,zhangyq6,xdzs2025_efa,acxhuokpui,superherozjl,acl1gg5qe9,ustb_shared,accmkcgefy,acjhjlnmhg,ac3wovrlmc,acixfxakvy,acythsdxqo,ack4jvt8cj,acaw56brk4,lww90,scnsd6td7f,hesiyuan,hhshyhx,jugan96,naicissi3,jsyadmin,ac1yxj33wy,ac63gutolo,chenjiejie,acz9tfqlsc,acmzynf2nx,acru8er4it,scalefabric_test,acwrdxuzgf,acsfup7ytn,acqe7gq05z,acb44wzzn1,ac2rk7l6d0,acbwmg135i,w15661083589,ac6vx5pmzg,acoah0ll0s,ssct0015,acklpdjkqd,ac7zl93f5k,ac4yt739g1,acbogesccp,acwy5ecjm6,acjdxzoc7d,acnnprvuzd,likeyi,ac5oextlys,acop9iw6fw,acpl46t5fp,scnethpc26140,hsy_mn,acsfavg9vt,acj6epjmdy,acbbgkhs8l,acbdb3bhk7,aczjnk679p,acy6cv9f72,acrmwmpxib,acr1cf94kn,aaa12389,liuruxin_cpu,scnethpc26111,acc9jhjm10,ac7sgcf0lh,acqyf7oy1a,acvg6akhig,ac6zcmh33z,songbibo,acz33tuv99,ac7igp4azy,ac783j210j,cy2976240700,acemjeg1lr,msse_lab,acxdwmmvfh,ykeye,wangke11,ac5pvkcdpu,fangyiming,acfymfertk,gengjunyuan,giggleliu,acruyqtdr4,scnet_zhangzhb,ac65ab3xvv,acwrlihogf,jamjamm,acd4n8hq91,acbig7617m,acewmmfxzd,act49rx22p,yushengwei,acukothh58,tianyuzhou,acvvgfwasy,acyzlphyv9,shinnnnei,ac71hre6zf,acplxywpel,wenwenyang,acez18qcrp,aclhl3hbth,acfpvxwtgv,ljyljy123,ac0xl1igr0,hias182,yanzexixixi,ac4zappeiu,acmca0kqsv,ac8ywwk2sx,sugang2025,acomb069xl,sugonproject,jiyczy,double_kw,aczfuyrlpu,acbsa7l8fs,scastteam,acbo0imc5o,tianjie,acilub9lgc,aquuna,ac8nu9iuuz,accp38valb,cx_hpcttt,acfvcd5r4h,zhenxingwu,acvgyxwvx2,zhangjie_public1,aclk1met7m,zgcai,acyvtfclxh,acvueaoq7f,mafeng001,pznwhu,senyaoliu,liangzhi,acbmr4bnjf,acaopezkvg,hg1111111112323d,claming,sugonhpcapp01,acghb4hctf,acjvhtevs1,xxfxgd,ac0ehxkc9v,d123321,acxylaziv6,acmqjji5v4,ac4jgyxbic,ac3fbgzqig,ac2w5ptybh,achcxr7k8r,acmxz9kdif,acs4r6epny,acytymu5xn,actg3sldgx,ac2olvi3z2,sd3op,zhangjie96,acebo2nqzf,acjdjvdcj8,ach8i8sare,programfan,gdugongcheng AllowQos=ALL
+   AllocNodes=ALL Default=NO QoS=partition_hx1hdnormal01
+   DefaultTime=333-08:00:00 DisableRootJobs=YES ExclusiveUser=NO ExclusiveTopo=NO GraceTime=0 Hidden=NO
+   MaxNodes=UNLIMITED MaxTime=333-08:00:00 MinNodes=0 LLN=NO LLS=NO HetPart=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED RBN=NO
+   Nodes=a01r3n[02-04,13,16,19],a01r4n[13-16],a14r1n[11,17,20],a14r2n02,a14r3n[02,04,06,12,14,17],f11r1n[01-20],f11r2n[01-20],f11r3n[01-20],f11r4n[01-20],f12r1n[01-20],f12r2n[05-20],f12r3n[01-20],f13r1n[01-20],f13r2n[01-20],f13r3n[01-20],f13r4n[01-20],f14r3n[01-07,09-16,18]
+   PriorityJobFactor=1 PriorityTier=6000 RootOnly=NO ReqResv=NO OverSubscribe=NO
+   OverTimeLimit=NONE PreemptMode=OFF
+   State=UP TotalCPUs=32256 TotalNodes=252 SelectTypeParameters=NONE
+   JobDefaults=(null)
+   SuspendKeepIdle=n/a
+   DefMemPerCPU=3888 MaxMemPerNode=UNLIMITED
+   TRES=cpu=32256,mem=138920000M,node=252,billing=32256,gres/dcu=2016
+
+exit=0
+
+$ bash -c scontrol\ show\ config\ \|\ grep\ -Ei\ \"SelectType\|TaskPlugin\|ProctrackType\|GresTypes\|SlurmctldVersion\|MpiDefault\|LaunchParameters\|SchedulerType\"
+GresTypes               = dcu,gpu
+LaunchParameters        = (null)
+MpiDefault              = (null)
+ProctrackType           = proctrack/cgroup
+SchedulerType           = sched/backfill
+SelectType              = select/cons_tres
+SelectTypeParameters    = CR_CORE_MEMORY
+TaskPlugin              = task/cgroup,task/affinity
+TaskPluginParam         = (null type)
+exit=0
+
+### Known existing application build
+
+$ ls -l /public/home/scnethpc26111/lammps-bw-20261015/build/lmp
+-rwxrwxr-x 1 scnethpc26111 scnethpc26111 8820336 Oct 15 16:12 /public/home/scnethpc26111/lammps-bw-20261015/build/lmp
+exit=0
+
+$ bash -c ls\ /public/home/scnethpc26111/lammps-bw-20261015/build/CMakeCache.txt\ \&\&\ grep\ -Ei\ \"deepmd\|CMAKE_INSTALL_PREFIX\|MPI_CXX_COMPILER\|CMAKE_CXX_COMPILER\"\ /public/home/scnethpc26111/lammps-bw-20261015/build/CMakeCache.txt
+/public/home/scnethpc26111/lammps-bw-20261015/build/CMakeCache.txt
+CMAKE_CXX_COMPILER:UNINITIALIZED=g++
+CMAKE_CXX_COMPILER_AR:FILEPATH=/public/software/compiler/gcc-12.2.0/bin/gcc-ar
+CMAKE_CXX_COMPILER_RANLIB:FILEPATH=/public/software/compiler/gcc-12.2.0/bin/gcc-ranlib
+CMAKE_INSTALL_PREFIX:PATH=/public/home/scnethpc26111/.local
+MPI_CXX_COMPILER:FILEPATH=/public/software/mpi/openmpi/openmpi-4.1.8/bin/mpicxx
+MPI_CXX_COMPILER_INCLUDE_DIRS:STRING=/public/software/mpi/openmpi/openmpi-4.1.8/include;/public/software/mpi/openmpi/openmpi-4.1.8/include/openmpi;/public/software/mpi/hwloc/2.12.0/include
+//ADVANCED property for variable: CMAKE_CXX_COMPILER
+CMAKE_CXX_COMPILER-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: CMAKE_CXX_COMPILER_AR
+CMAKE_CXX_COMPILER_AR-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: CMAKE_CXX_COMPILER_RANLIB
+CMAKE_CXX_COMPILER_RANLIB-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: MPI_CXX_COMPILER
+MPI_CXX_COMPILER-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: MPI_CXX_COMPILER_INCLUDE_DIRS
+MPI_CXX_COMPILER_INCLUDE_DIRS-ADVANCED:INTERNAL=1
+//CMAKE_INSTALL_PREFIX during last run
+_GNUInstallDirs_LAST_CMAKE_INSTALL_PREFIX:INTERNAL=/public/home/scnethpc26111/.local
+exit=0
+
+### Compute devices on login node only
+
+$ bash -c ls\ -l\ /dev/kfd\ /dev/dri\ /dev/nvidia\*\ 2\>/dev/null
+/dev/dri:
+total 0
+drwxr-xr-x 2 root root      60 Aug 12 13:23 by-path
+crw-rw---- 1 root video 226, 0 Aug 12 13:23 card0
+exit=2
+
+### Summary follows in separate file
+DP-GEN on Sugon P0 — login-node inventory
+UTC: 20261116T063044Z
+Host: zz-login01
+Evidence: 20261116T063044Z_environment.txt
+This inventory does not execute training, inference, DFT or compute-node probes.
+Slurm/resource/application presence must not be interpreted as P0 PASS.
+Python package absence applies only to the recorded interpreter.
+Missing PATH entries do not prove cluster-wide absence; inspect module inventory.
+CPU task isolation, concurrent steps, accelerator compatibility, training,
+LAMMPS deepmd runtime and a working FP solver remain UNVERIFIED.

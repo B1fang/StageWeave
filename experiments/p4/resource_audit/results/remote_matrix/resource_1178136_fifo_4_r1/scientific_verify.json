@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "reference": "/public/home/scnethpc26111/stageweave_resource/results/resource_1178136_fifo_4_r1/native_reference",
+  "case": {
+    "case": "/public/home/scnethpc26111/stageweave_resource/results/resource_1178136_fifo_4_r1/stageweave",
+    "train_tasks": 2,
+    "md_tasks": 32,
+    "fp_tasks": 8,
+    "scientific_equal": true,
+    "rng": {
+      "rng.after_train.pkl": {
+        "exact_bytes": false,
+        "core_equal": true
+      },
+      "rng.after_md.pkl": {
+        "exact_bytes": true,
+        "core_equal": true
+      },
+      "rng.after_fp.pkl": {
+        "exact_bytes": false,
+        "core_equal": true
+      },
+      "rng.final.pkl": {
+        "exact_bytes": false,
+        "core_equal": true
+      }
+    }
+  }
+}

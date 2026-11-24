@@ -1,0 +1,694 @@
+[
+  {
+    "task_id": "iter0.train.000",
+    "stage": "train",
+    "original_resources": {
+      "number_node": 1,
+      "cpu_per_node": 8,
+      "gpu_per_node": 1,
+      "group_size": 1,
+      "para_deg": 1,
+      "memory_size": 20
+    },
+    "original_machine": {
+      "batch_type": "Shell",
+      "context_type": "LocalContext",
+      "local_root": "./",
+      "remote_root": "/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/dispatcher/train"
+    },
+    "captured_command": "/bin/sh -c '{ if [ ! -f model.ckpt.pt ]; then bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh train --pt train input.json; else bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh train --pt train input.json --restart model.ckpt; fi }'&&bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh train --pt freeze",
+    "captured_topology_defaults": {
+      "nodes": 1,
+      "ranks_per_node": 1,
+      "cpus_per_rank": 1,
+      "launcher": "shell",
+      "distributed": false
+    },
+    "actual_launch_argv": [
+      "srun",
+      "--export=ALL,LD_LIBRARY_PATH=/tmp/sw_p0_1188637/site/lib:/tmp/sw_p0_1188637/site/nvidia/cuda_runtime/lib:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib",
+      "--jobid=1188637",
+      "--exclusive",
+      "--exact",
+      "--nodes=1",
+      "--nodelist=f13r2n20",
+      "--ntasks-per-node=1",
+      "--cpus-per-task=1",
+      "--mem=20480M",
+      "--gres=dcu:1",
+      "--cpu-bind=cores",
+      "--mpi=none",
+      "--chdir=/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/runtime/iter0.train.000/1/stage/000",
+      "env",
+      "LD_LIBRARY_PATH=/tmp/sw_p0_1188637/site/lib:/tmp/sw_p0_1188637/site/nvidia/cuda_runtime/lib:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib",
+      "bash",
+      "-c",
+      "/bin/sh -c '{ if [ ! -f model.ckpt.pt ]; then bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh train --pt train input.json; else bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh train --pt train input.json --restart model.ckpt; fi }'&&bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh train --pt freeze > /public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/runtime/iter0.train.000/1/stage/000/train.log 2>&1"
+    ],
+    "actual_launch_shell": "srun --export=ALL,LD_LIBRARY_PATH=/tmp/sw_p0_1188637/site/lib:/tmp/sw_p0_1188637/site/nvidia/cuda_runtime/lib:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib --jobid=1188637 --exclusive --exact --nodes=1 --nodelist=f13r2n20 --ntasks-per-node=1 --cpus-per-task=1 --mem=20480M --gres=dcu:1 --cpu-bind=cores --mpi=none --chdir=/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/runtime/iter0.train.000/1/stage/000 env LD_LIBRARY_PATH=/tmp/sw_p0_1188637/site/lib:/tmp/sw_p0_1188637/site/nvidia/cuda_runtime/lib:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib bash -c '/bin/sh -c '\"'\"'{ if [ ! -f model.ckpt.pt ]; then bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh train --pt train input.json; else bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh train --pt train input.json --restart model.ckpt; fi }'\"'\"'&&bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh train --pt freeze > /public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/runtime/iter0.train.000/1/stage/000/train.log 2>&1'",
+    "placement": {
+      "task_id": "iter0.train.000",
+      "nodes": [
+        "f13r2n20"
+      ],
+      "request": {
+        "nodes": 1,
+        "resources": {
+          "cpus": 8,
+          "memory_mib": 20480,
+          "dcus": 1
+        },
+        "total_resources": null,
+        "distributed": false,
+        "ranks_per_node": 1,
+        "cpus_per_rank": 1,
+        "launcher": "shell"
+      },
+      "resources_by_node": {
+        "f13r2n20": {
+          "cpus": 8,
+          "memory_mib": 20480,
+          "dcus": 1
+        }
+      }
+    },
+    "exit_code": 0,
+    "outputs_validated": true,
+    "process_tree_observation": null,
+    "command_derived_trainer_processes": 1,
+    "mpi_ranks": "not an MPI launch; no observed communicator size"
+  },
+  {
+    "task_id": "iter0.train.001",
+    "stage": "train",
+    "original_resources": {
+      "number_node": 1,
+      "cpu_per_node": 8,
+      "gpu_per_node": 1,
+      "group_size": 1,
+      "para_deg": 1,
+      "memory_size": 20
+    },
+    "original_machine": {
+      "batch_type": "Shell",
+      "context_type": "LocalContext",
+      "local_root": "./",
+      "remote_root": "/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/dispatcher/train"
+    },
+    "captured_command": "/bin/sh -c '{ if [ ! -f model.ckpt.pt ]; then bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh train --pt train input.json; else bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh train --pt train input.json --restart model.ckpt; fi }'&&bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh train --pt freeze",
+    "captured_topology_defaults": {
+      "nodes": 1,
+      "ranks_per_node": 1,
+      "cpus_per_rank": 1,
+      "launcher": "shell",
+      "distributed": false
+    },
+    "actual_launch_argv": [
+      "srun",
+      "--export=ALL,LD_LIBRARY_PATH=/tmp/sw_p0_1188637/site/lib:/tmp/sw_p0_1188637/site/nvidia/cuda_runtime/lib:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib",
+      "--jobid=1188637",
+      "--exclusive",
+      "--exact",
+      "--nodes=1",
+      "--nodelist=f13r3n01",
+      "--ntasks-per-node=1",
+      "--cpus-per-task=1",
+      "--mem=20480M",
+      "--gres=dcu:1",
+      "--cpu-bind=cores",
+      "--mpi=none",
+      "--chdir=/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/runtime/iter0.train.001/1/stage/001",
+      "env",
+      "LD_LIBRARY_PATH=/tmp/sw_p0_1188637/site/lib:/tmp/sw_p0_1188637/site/nvidia/cuda_runtime/lib:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib",
+      "bash",
+      "-c",
+      "/bin/sh -c '{ if [ ! -f model.ckpt.pt ]; then bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh train --pt train input.json; else bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh train --pt train input.json --restart model.ckpt; fi }'&&bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh train --pt freeze > /public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/runtime/iter0.train.001/1/stage/001/train.log 2>&1"
+    ],
+    "actual_launch_shell": "srun --export=ALL,LD_LIBRARY_PATH=/tmp/sw_p0_1188637/site/lib:/tmp/sw_p0_1188637/site/nvidia/cuda_runtime/lib:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib --jobid=1188637 --exclusive --exact --nodes=1 --nodelist=f13r3n01 --ntasks-per-node=1 --cpus-per-task=1 --mem=20480M --gres=dcu:1 --cpu-bind=cores --mpi=none --chdir=/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/runtime/iter0.train.001/1/stage/001 env LD_LIBRARY_PATH=/tmp/sw_p0_1188637/site/lib:/tmp/sw_p0_1188637/site/nvidia/cuda_runtime/lib:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib bash -c '/bin/sh -c '\"'\"'{ if [ ! -f model.ckpt.pt ]; then bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh train --pt train input.json; else bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh train --pt train input.json --restart model.ckpt; fi }'\"'\"'&&bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh train --pt freeze > /public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/runtime/iter0.train.001/1/stage/001/train.log 2>&1'",
+    "placement": {
+      "task_id": "iter0.train.001",
+      "nodes": [
+        "f13r3n01"
+      ],
+      "request": {
+        "nodes": 1,
+        "resources": {
+          "cpus": 8,
+          "memory_mib": 20480,
+          "dcus": 1
+        },
+        "total_resources": null,
+        "distributed": false,
+        "ranks_per_node": 1,
+        "cpus_per_rank": 1,
+        "launcher": "shell"
+      },
+      "resources_by_node": {
+        "f13r3n01": {
+          "cpus": 8,
+          "memory_mib": 20480,
+          "dcus": 1
+        }
+      }
+    },
+    "exit_code": 0,
+    "outputs_validated": true,
+    "process_tree_observation": null,
+    "command_derived_trainer_processes": 1,
+    "mpi_ranks": "not an MPI launch; no observed communicator size"
+  },
+  {
+    "task_id": "iter0.md.task.000.000000",
+    "stage": "md",
+    "original_resources": {
+      "number_node": 1,
+      "cpu_per_node": 8,
+      "gpu_per_node": 1,
+      "group_size": 1,
+      "para_deg": 1,
+      "memory_size": 20
+    },
+    "original_machine": {
+      "batch_type": "Shell",
+      "context_type": "LocalContext",
+      "local_root": "./",
+      "remote_root": "/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/dispatcher/model_devi"
+    },
+    "captured_command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh md -i input.lammps -v restart 0; else bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh md -i input.lammps -v restart 1; fi }'",
+    "captured_topology_defaults": {
+      "nodes": 1,
+      "ranks_per_node": 1,
+      "cpus_per_rank": 1,
+      "launcher": "shell",
+      "distributed": false
+    },
+    "actual_launch_argv": [
+      "srun",
+      "--export=ALL,LD_LIBRARY_PATH=/tmp/sw_p0_1188637/site/lib:/tmp/sw_p0_1188637/site/nvidia/cuda_runtime/lib:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib",
+      "--jobid=1188637",
+      "--exclusive",
+      "--exact",
+      "--nodes=1",
+      "--nodelist=f13r2n20",
+      "--ntasks-per-node=1",
+      "--cpus-per-task=1",
+      "--mem=20480M",
+      "--gres=dcu:1",
+      "--cpu-bind=cores",
+      "--mpi=none",
+      "--chdir=/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/runtime/iter0.md.task.000.000000/1/stage/task.000.000000",
+      "env",
+      "LD_LIBRARY_PATH=/tmp/sw_p0_1188637/site/lib:/tmp/sw_p0_1188637/site/nvidia/cuda_runtime/lib:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib",
+      "bash",
+      "-c",
+      "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh md -i input.lammps -v restart 0; else bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh md -i input.lammps -v restart 1; fi }' > /public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/runtime/iter0.md.task.000.000000/1/stage/task.000.000000/model_devi.log 2>&1"
+    ],
+    "actual_launch_shell": "srun --export=ALL,LD_LIBRARY_PATH=/tmp/sw_p0_1188637/site/lib:/tmp/sw_p0_1188637/site/nvidia/cuda_runtime/lib:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib --jobid=1188637 --exclusive --exact --nodes=1 --nodelist=f13r2n20 --ntasks-per-node=1 --cpus-per-task=1 --mem=20480M --gres=dcu:1 --cpu-bind=cores --mpi=none --chdir=/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/runtime/iter0.md.task.000.000000/1/stage/task.000.000000 env LD_LIBRARY_PATH=/tmp/sw_p0_1188637/site/lib:/tmp/sw_p0_1188637/site/nvidia/cuda_runtime/lib:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib bash -c '/bin/bash -c '\"'\"'{ if [ ! -f dpgen.restart.10000 ]; then bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh md -i input.lammps -v restart 0; else bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh md -i input.lammps -v restart 1; fi }'\"'\"' > /public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/runtime/iter0.md.task.000.000000/1/stage/task.000.000000/model_devi.log 2>&1'",
+    "placement": {
+      "task_id": "iter0.md.task.000.000000",
+      "nodes": [
+        "f13r2n20"
+      ],
+      "request": {
+        "nodes": 1,
+        "resources": {
+          "cpus": 8,
+          "memory_mib": 20480,
+          "dcus": 1
+        },
+        "total_resources": null,
+        "distributed": false,
+        "ranks_per_node": 1,
+        "cpus_per_rank": 1,
+        "launcher": "shell"
+      },
+      "resources_by_node": {
+        "f13r2n20": {
+          "cpus": 8,
+          "memory_mib": 20480,
+          "dcus": 1
+        }
+      }
+    },
+    "exit_code": 0,
+    "outputs_validated": true,
+    "mpi_evidence": [
+      "  1 by 1 by 1 MPI processor grid",
+      "87.4% CPU use with 1 MPI tasks x no OpenMP threads"
+    ],
+    "scientific_mpi_world_size_observed": 1
+  },
+  {
+    "task_id": "iter0.md.task.000.000001",
+    "stage": "md",
+    "original_resources": {
+      "number_node": 1,
+      "cpu_per_node": 8,
+      "gpu_per_node": 1,
+      "group_size": 1,
+      "para_deg": 1,
+      "memory_size": 20
+    },
+    "original_machine": {
+      "batch_type": "Shell",
+      "context_type": "LocalContext",
+      "local_root": "./",
+      "remote_root": "/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/dispatcher/model_devi"
+    },
+    "captured_command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh md -i input.lammps -v restart 0; else bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh md -i input.lammps -v restart 1; fi }'",
+    "captured_topology_defaults": {
+      "nodes": 1,
+      "ranks_per_node": 1,
+      "cpus_per_rank": 1,
+      "launcher": "shell",
+      "distributed": false
+    },
+    "actual_launch_argv": [
+      "srun",
+      "--export=ALL,LD_LIBRARY_PATH=/tmp/sw_p0_1188637/site/lib:/tmp/sw_p0_1188637/site/nvidia/cuda_runtime/lib:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib",
+      "--jobid=1188637",
+      "--exclusive",
+      "--exact",
+      "--nodes=1",
+      "--nodelist=f13r3n01",
+      "--ntasks-per-node=1",
+      "--cpus-per-task=1",
+      "--mem=20480M",
+      "--gres=dcu:1",
+      "--cpu-bind=cores",
+      "--mpi=none",
+      "--chdir=/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/runtime/iter0.md.task.000.000001/1/stage/task.000.000001",
+      "env",
+      "LD_LIBRARY_PATH=/tmp/sw_p0_1188637/site/lib:/tmp/sw_p0_1188637/site/nvidia/cuda_runtime/lib:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib",
+      "bash",
+      "-c",
+      "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh md -i input.lammps -v restart 0; else bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh md -i input.lammps -v restart 1; fi }' > /public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/runtime/iter0.md.task.000.000001/1/stage/task.000.000001/model_devi.log 2>&1"
+    ],
+    "actual_launch_shell": "srun --export=ALL,LD_LIBRARY_PATH=/tmp/sw_p0_1188637/site/lib:/tmp/sw_p0_1188637/site/nvidia/cuda_runtime/lib:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib --jobid=1188637 --exclusive --exact --nodes=1 --nodelist=f13r3n01 --ntasks-per-node=1 --cpus-per-task=1 --mem=20480M --gres=dcu:1 --cpu-bind=cores --mpi=none --chdir=/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/runtime/iter0.md.task.000.000001/1/stage/task.000.000001 env LD_LIBRARY_PATH=/tmp/sw_p0_1188637/site/lib:/tmp/sw_p0_1188637/site/nvidia/cuda_runtime/lib:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib bash -c '/bin/bash -c '\"'\"'{ if [ ! -f dpgen.restart.10000 ]; then bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh md -i input.lammps -v restart 0; else bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh md -i input.lammps -v restart 1; fi }'\"'\"' > /public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/runtime/iter0.md.task.000.000001/1/stage/task.000.000001/model_devi.log 2>&1'",
+    "placement": {
+      "task_id": "iter0.md.task.000.000001",
+      "nodes": [
+        "f13r3n01"
+      ],
+      "request": {
+        "nodes": 1,
+        "resources": {
+          "cpus": 8,
+          "memory_mib": 20480,
+          "dcus": 1
+        },
+        "total_resources": null,
+        "distributed": false,
+        "ranks_per_node": 1,
+        "cpus_per_rank": 1,
+        "launcher": "shell"
+      },
+      "resources_by_node": {
+        "f13r3n01": {
+          "cpus": 8,
+          "memory_mib": 20480,
+          "dcus": 1
+        }
+      }
+    },
+    "exit_code": 0,
+    "outputs_validated": true,
+    "mpi_evidence": [
+      "  1 by 1 by 1 MPI processor grid",
+      "83.5% CPU use with 1 MPI tasks x no OpenMP threads"
+    ],
+    "scientific_mpi_world_size_observed": 1
+  },
+  {
+    "task_id": "iter0.md.task.001.000000",
+    "stage": "md",
+    "original_resources": {
+      "number_node": 1,
+      "cpu_per_node": 8,
+      "gpu_per_node": 1,
+      "group_size": 1,
+      "para_deg": 1,
+      "memory_size": 20
+    },
+    "original_machine": {
+      "batch_type": "Shell",
+      "context_type": "LocalContext",
+      "local_root": "./",
+      "remote_root": "/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/dispatcher/model_devi"
+    },
+    "captured_command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh md -i input.lammps -v restart 0; else bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh md -i input.lammps -v restart 1; fi }'",
+    "captured_topology_defaults": {
+      "nodes": 1,
+      "ranks_per_node": 1,
+      "cpus_per_rank": 1,
+      "launcher": "shell",
+      "distributed": false
+    },
+    "actual_launch_argv": [
+      "srun",
+      "--export=ALL,LD_LIBRARY_PATH=/tmp/sw_p0_1188637/site/lib:/tmp/sw_p0_1188637/site/nvidia/cuda_runtime/lib:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib",
+      "--jobid=1188637",
+      "--exclusive",
+      "--exact",
+      "--nodes=1",
+      "--nodelist=f13r2n20",
+      "--ntasks-per-node=1",
+      "--cpus-per-task=1",
+      "--mem=20480M",
+      "--gres=dcu:1",
+      "--cpu-bind=cores",
+      "--mpi=none",
+      "--chdir=/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/runtime/iter0.md.task.001.000000/1/stage/task.001.000000",
+      "env",
+      "LD_LIBRARY_PATH=/tmp/sw_p0_1188637/site/lib:/tmp/sw_p0_1188637/site/nvidia/cuda_runtime/lib:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib",
+      "bash",
+      "-c",
+      "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh md -i input.lammps -v restart 0; else bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh md -i input.lammps -v restart 1; fi }' > /public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/runtime/iter0.md.task.001.000000/1/stage/task.001.000000/model_devi.log 2>&1"
+    ],
+    "actual_launch_shell": "srun --export=ALL,LD_LIBRARY_PATH=/tmp/sw_p0_1188637/site/lib:/tmp/sw_p0_1188637/site/nvidia/cuda_runtime/lib:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib --jobid=1188637 --exclusive --exact --nodes=1 --nodelist=f13r2n20 --ntasks-per-node=1 --cpus-per-task=1 --mem=20480M --gres=dcu:1 --cpu-bind=cores --mpi=none --chdir=/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/runtime/iter0.md.task.001.000000/1/stage/task.001.000000 env LD_LIBRARY_PATH=/tmp/sw_p0_1188637/site/lib:/tmp/sw_p0_1188637/site/nvidia/cuda_runtime/lib:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib bash -c '/bin/bash -c '\"'\"'{ if [ ! -f dpgen.restart.10000 ]; then bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh md -i input.lammps -v restart 0; else bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh md -i input.lammps -v restart 1; fi }'\"'\"' > /public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/runtime/iter0.md.task.001.000000/1/stage/task.001.000000/model_devi.log 2>&1'",
+    "placement": {
+      "task_id": "iter0.md.task.001.000000",
+      "nodes": [
+        "f13r2n20"
+      ],
+      "request": {
+        "nodes": 1,
+        "resources": {
+          "cpus": 8,
+          "memory_mib": 20480,
+          "dcus": 1
+        },
+        "total_resources": null,
+        "distributed": false,
+        "ranks_per_node": 1,
+        "cpus_per_rank": 1,
+        "launcher": "shell"
+      },
+      "resources_by_node": {
+        "f13r2n20": {
+          "cpus": 8,
+          "memory_mib": 20480,
+          "dcus": 1
+        }
+      }
+    },
+    "exit_code": 0,
+    "outputs_validated": true,
+    "mpi_evidence": [
+      "  1 by 1 by 1 MPI processor grid",
+      "87.8% CPU use with 1 MPI tasks x no OpenMP threads"
+    ],
+    "scientific_mpi_world_size_observed": 1
+  },
+  {
+    "task_id": "iter0.md.task.001.000001",
+    "stage": "md",
+    "original_resources": {
+      "number_node": 1,
+      "cpu_per_node": 8,
+      "gpu_per_node": 1,
+      "group_size": 1,
+      "para_deg": 1,
+      "memory_size": 20
+    },
+    "original_machine": {
+      "batch_type": "Shell",
+      "context_type": "LocalContext",
+      "local_root": "./",
+      "remote_root": "/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/dispatcher/model_devi"
+    },
+    "captured_command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh md -i input.lammps -v restart 0; else bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh md -i input.lammps -v restart 1; fi }'",
+    "captured_topology_defaults": {
+      "nodes": 1,
+      "ranks_per_node": 1,
+      "cpus_per_rank": 1,
+      "launcher": "shell",
+      "distributed": false
+    },
+    "actual_launch_argv": [
+      "srun",
+      "--export=ALL,LD_LIBRARY_PATH=/tmp/sw_p0_1188637/site/lib:/tmp/sw_p0_1188637/site/nvidia/cuda_runtime/lib:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib",
+      "--jobid=1188637",
+      "--exclusive",
+      "--exact",
+      "--nodes=1",
+      "--nodelist=f13r3n01",
+      "--ntasks-per-node=1",
+      "--cpus-per-task=1",
+      "--mem=20480M",
+      "--gres=dcu:1",
+      "--cpu-bind=cores",
+      "--mpi=none",
+      "--chdir=/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/runtime/iter0.md.task.001.000001/1/stage/task.001.000001",
+      "env",
+      "LD_LIBRARY_PATH=/tmp/sw_p0_1188637/site/lib:/tmp/sw_p0_1188637/site/nvidia/cuda_runtime/lib:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib",
+      "bash",
+      "-c",
+      "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh md -i input.lammps -v restart 0; else bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh md -i input.lammps -v restart 1; fi }' > /public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/runtime/iter0.md.task.001.000001/1/stage/task.001.000001/model_devi.log 2>&1"
+    ],
+    "actual_launch_shell": "srun --export=ALL,LD_LIBRARY_PATH=/tmp/sw_p0_1188637/site/lib:/tmp/sw_p0_1188637/site/nvidia/cuda_runtime/lib:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib --jobid=1188637 --exclusive --exact --nodes=1 --nodelist=f13r3n01 --ntasks-per-node=1 --cpus-per-task=1 --mem=20480M --gres=dcu:1 --cpu-bind=cores --mpi=none --chdir=/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/runtime/iter0.md.task.001.000001/1/stage/task.001.000001 env LD_LIBRARY_PATH=/tmp/sw_p0_1188637/site/lib:/tmp/sw_p0_1188637/site/nvidia/cuda_runtime/lib:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib bash -c '/bin/bash -c '\"'\"'{ if [ ! -f dpgen.restart.10000 ]; then bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh md -i input.lammps -v restart 0; else bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh md -i input.lammps -v restart 1; fi }'\"'\"' > /public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/runtime/iter0.md.task.001.000001/1/stage/task.001.000001/model_devi.log 2>&1'",
+    "placement": {
+      "task_id": "iter0.md.task.001.000001",
+      "nodes": [
+        "f13r3n01"
+      ],
+      "request": {
+        "nodes": 1,
+        "resources": {
+          "cpus": 8,
+          "memory_mib": 20480,
+          "dcus": 1
+        },
+        "total_resources": null,
+        "distributed": false,
+        "ranks_per_node": 1,
+        "cpus_per_rank": 1,
+        "launcher": "shell"
+      },
+      "resources_by_node": {
+        "f13r3n01": {
+          "cpus": 8,
+          "memory_mib": 20480,
+          "dcus": 1
+        }
+      }
+    },
+    "exit_code": 0,
+    "outputs_validated": true,
+    "mpi_evidence": [
+      "  1 by 1 by 1 MPI processor grid",
+      "87.1% CPU use with 1 MPI tasks x no OpenMP threads"
+    ],
+    "scientific_mpi_world_size_observed": 1
+  },
+  {
+    "task_id": "iter0.fp.task.000.000000",
+    "stage": "fp",
+    "original_resources": {
+      "number_node": 1,
+      "cpu_per_node": 8,
+      "gpu_per_node": 0,
+      "group_size": 1,
+      "para_deg": 1,
+      "memory_size": 20
+    },
+    "original_machine": {
+      "batch_type": "Shell",
+      "context_type": "LocalContext",
+      "local_root": "./",
+      "remote_root": "/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/system_views/000/dispatcher/fp"
+    },
+    "captured_command": "bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh fp_cpu",
+    "captured_topology_defaults": {
+      "nodes": 1,
+      "ranks_per_node": 1,
+      "cpus_per_rank": 1,
+      "launcher": "shell",
+      "distributed": false
+    },
+    "actual_launch_argv": [
+      "srun",
+      "--export=ALL,LD_LIBRARY_PATH=/tmp/sw_p0_1188637/site/lib:/tmp/sw_p0_1188637/site/nvidia/cuda_runtime/lib:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib",
+      "--jobid=1188637",
+      "--exclusive",
+      "--exact",
+      "--nodes=1",
+      "--nodelist=f13r2n20",
+      "--ntasks-per-node=1",
+      "--cpus-per-task=1",
+      "--mem=20480M",
+      "--gres=dcu:1",
+      "--cpu-bind=cores",
+      "--mpi=none",
+      "--chdir=/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/runtime/iter0.fp.task.000.000000/1/stage/task.000.000000",
+      "env",
+      "LD_LIBRARY_PATH=/tmp/sw_p0_1188637/site/lib:/tmp/sw_p0_1188637/site/nvidia/cuda_runtime/lib:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib",
+      "bash",
+      "-c",
+      "bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh fp_cpu > /public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/runtime/iter0.fp.task.000.000000/1/stage/task.000.000000/output 2>&1"
+    ],
+    "actual_launch_shell": "srun --export=ALL,LD_LIBRARY_PATH=/tmp/sw_p0_1188637/site/lib:/tmp/sw_p0_1188637/site/nvidia/cuda_runtime/lib:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib --jobid=1188637 --exclusive --exact --nodes=1 --nodelist=f13r2n20 --ntasks-per-node=1 --cpus-per-task=1 --mem=20480M --gres=dcu:1 --cpu-bind=cores --mpi=none --chdir=/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/runtime/iter0.fp.task.000.000000/1/stage/task.000.000000 env LD_LIBRARY_PATH=/tmp/sw_p0_1188637/site/lib:/tmp/sw_p0_1188637/site/nvidia/cuda_runtime/lib:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib bash -c 'bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh fp_cpu > /public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/runtime/iter0.fp.task.000.000000/1/stage/task.000.000000/output 2>&1'",
+    "placement": {
+      "task_id": "iter0.fp.task.000.000000",
+      "nodes": [
+        "f13r2n20"
+      ],
+      "request": {
+        "nodes": 1,
+        "resources": {
+          "cpus": 8,
+          "memory_mib": 20480,
+          "dcus": 1
+        },
+        "total_resources": null,
+        "distributed": false,
+        "ranks_per_node": 1,
+        "cpus_per_rank": 1,
+        "launcher": "shell"
+      },
+      "resources_by_node": {
+        "f13r2n20": {
+          "cpus": 8,
+          "memory_mib": 20480,
+          "dcus": 1
+        }
+      }
+    },
+    "exit_code": 0,
+    "outputs_validated": true,
+    "process_metadata": {
+      "start": 1795278941.3652034,
+      "mode": "fp_cpu",
+      "command": [
+        "/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/shared_stage/abacus_build/abacus_pw_serial"
+      ],
+      "pid": 2397790,
+      "affinity": [
+        112
+      ],
+      "env": {
+        "SLURM_JOB_ID": null,
+        "SLURM_STEP_ID": null,
+        "HIP_VISIBLE_DEVICES": "0",
+        "ROCR_VISIBLE_DEVICES": "0",
+        "CUDA_VISIBLE_DEVICES": "0",
+        "OMP_NUM_THREADS": "1"
+      },
+      "cgroup": "13:rdma:/\n12:memory:/slurm/uid_115021/job_1188637/step_16/task_0\n11:blkio:/system.slice/slurmd.service\n10:perf_event:/\n9:pids:/system.slice/slurmd.service\n8:cpu,cpuacct:/slurm/uid_115021/job_1188637/step_16/task_0\n7:ioasids:/\n6:cpuset:/slurm/uid_115021/job_1188637/step_16\n5:hugetlb:/\n4:freezer:/slurm/uid_115021/job_1188637/step_16\n3:devices:/slurm/uid_115021/job_1188637/step_16/task_0\n2:net_cls,net_prio:/\n1:name=systemd:/system.slice/slurmd.service\n",
+      "end": 1795278946.0152028,
+      "exit_code": 0,
+      "maxrss_kib": 149552,
+      "wall_s": 4.649999380111694
+    },
+    "sampled_descendant_pid_counts": [
+      1
+    ],
+    "sample_count": 7,
+    "mpi_enabled": false
+  },
+  {
+    "task_id": "iter0.fp.task.001.000000",
+    "stage": "fp",
+    "original_resources": {
+      "number_node": 1,
+      "cpu_per_node": 8,
+      "gpu_per_node": 0,
+      "group_size": 1,
+      "para_deg": 1,
+      "memory_size": 20
+    },
+    "original_machine": {
+      "batch_type": "Shell",
+      "context_type": "LocalContext",
+      "local_root": "./",
+      "remote_root": "/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/system_views/001/dispatcher/fp"
+    },
+    "captured_command": "bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh fp_cpu",
+    "captured_topology_defaults": {
+      "nodes": 1,
+      "ranks_per_node": 1,
+      "cpus_per_rank": 1,
+      "launcher": "shell",
+      "distributed": false
+    },
+    "actual_launch_argv": [
+      "srun",
+      "--export=ALL,LD_LIBRARY_PATH=/tmp/sw_p0_1188637/site/lib:/tmp/sw_p0_1188637/site/nvidia/cuda_runtime/lib:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib",
+      "--jobid=1188637",
+      "--exclusive",
+      "--exact",
+      "--nodes=1",
+      "--nodelist=f13r2n20",
+      "--ntasks-per-node=1",
+      "--cpus-per-task=1",
+      "--mem=20480M",
+      "--gres=dcu:1",
+      "--cpu-bind=cores",
+      "--mpi=none",
+      "--chdir=/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/runtime/iter0.fp.task.001.000000/1/stage/task.001.000000",
+      "env",
+      "LD_LIBRARY_PATH=/tmp/sw_p0_1188637/site/lib:/tmp/sw_p0_1188637/site/nvidia/cuda_runtime/lib:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib",
+      "bash",
+      "-c",
+      "bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh fp_cpu > /public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/runtime/iter0.fp.task.001.000000/1/stage/task.001.000000/output 2>&1"
+    ],
+    "actual_launch_shell": "srun --export=ALL,LD_LIBRARY_PATH=/tmp/sw_p0_1188637/site/lib:/tmp/sw_p0_1188637/site/nvidia/cuda_runtime/lib:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib --jobid=1188637 --exclusive --exact --nodes=1 --nodelist=f13r2n20 --ntasks-per-node=1 --cpus-per-task=1 --mem=20480M --gres=dcu:1 --cpu-bind=cores --mpi=none --chdir=/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/runtime/iter0.fp.task.001.000000/1/stage/task.001.000000 env LD_LIBRARY_PATH=/tmp/sw_p0_1188637/site/lib:/tmp/sw_p0_1188637/site/nvidia/cuda_runtime/lib:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib bash -c 'bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh fp_cpu > /public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/runtime/iter0.fp.task.001.000000/1/stage/task.001.000000/output 2>&1'",
+    "placement": {
+      "task_id": "iter0.fp.task.001.000000",
+      "nodes": [
+        "f13r2n20"
+      ],
+      "request": {
+        "nodes": 1,
+        "resources": {
+          "cpus": 8,
+          "memory_mib": 20480,
+          "dcus": 1
+        },
+        "total_resources": null,
+        "distributed": false,
+        "ranks_per_node": 1,
+        "cpus_per_rank": 1,
+        "launcher": "shell"
+      },
+      "resources_by_node": {
+        "f13r2n20": {
+          "cpus": 8,
+          "memory_mib": 20480,
+          "dcus": 1
+        }
+      }
+    },
+    "exit_code": 0,
+    "outputs_validated": true,
+    "process_metadata": {
+      "start": 1795278952.0483813,
+      "mode": "fp_cpu",
+      "command": [
+        "/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/shared_stage/abacus_build/abacus_pw_serial"
+      ],
+      "pid": 2397883,
+      "affinity": [
+        112
+      ],
+      "env": {
+        "SLURM_JOB_ID": null,
+        "SLURM_STEP_ID": null,
+        "HIP_VISIBLE_DEVICES": "0",
+        "ROCR_VISIBLE_DEVICES": "0",
+        "CUDA_VISIBLE_DEVICES": "0",
+        "OMP_NUM_THREADS": "1"
+      },
+      "cgroup": "13:rdma:/\n12:memory:/slurm/uid_115021/job_1188637/step_17/task_0\n11:blkio:/system.slice/slurmd.service\n10:perf_event:/\n9:pids:/system.slice/slurmd.service\n8:cpu,cpuacct:/slurm/uid_115021/job_1188637/step_17/task_0\n7:ioasids:/\n6:cpuset:/slurm/uid_115021/job_1188637/step_17\n5:hugetlb:/\n4:freezer:/slurm/uid_115021/job_1188637/step_17\n3:devices:/slurm/uid_115021/job_1188637/step_17/task_0\n2:net_cls,net_prio:/\n1:name=systemd:/system.slice/slurmd.service\n",
+      "end": 1795278956.6900072,
+      "exit_code": 0,
+      "maxrss_kib": 149352,
+      "wall_s": 4.641625881195068
+    },
+    "sampled_descendant_pid_counts": [
+      1
+    ],
+    "sample_count": 7,
+    "mpi_enabled": false
+  }
+]

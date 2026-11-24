@@ -1,0 +1,137 @@
+{"time": 1794912317.9986405, "line": " MAKE THE DIR         : OUT.ABACUS/"}
+{"time": 1794912318.0140202, "line": " RUNNING WITH DEVICE  : CPU / Hygon C86 (OPN:7581B)"}
+{"time": 1794912318.0554593, "line": " UNIFORM GRID DIM        : 54 * 54 * 108"}
+{"time": 1794912318.055506, "line": " UNIFORM GRID DIM(BIG)   : 54 * 54 * 108"}
+{"time": 1794912318.0579026, "line": " DONE(0.086738   SEC) : SETUP UNITCELL"}
+{"time": 1794912318.0639613, "line": " DONE(0.092776   SEC) : INIT K-POINTS"}
+{"time": 1794912318.0639954, "line": " ---------------------------------------------------------"}
+{"time": 1794912318.0640094, "line": " Self-consistent calculations for electrons"}
+{"time": 1794912318.0640194, "line": " ---------------------------------------------------------"}
+{"time": 1794912318.0640287, "line": " SPIN    KPOINTS         PROCESSORS  THREADS"}
+{"time": 1794912318.064038, "line": " 1       1               1           1"}
+{"time": 1794912318.0640466, "line": " ---------------------------------------------------------"}
+{"time": 1794912318.0640552, "line": " Use plane wave basis"}
+{"time": 1794912318.0640645, "line": " ---------------------------------------------------------"}
+{"time": 1794912318.0640728, "line": " ELEMENT NATOM       XC"}
+{"time": 1794912318.0640814, "line": " Si      32"}
+{"time": 1794912318.0640903, "line": " ---------------------------------------------------------"}
+{"time": 1794912318.0640988, "line": " Initial plane wave basis and FFT box"}
+{"time": 1794912318.0641072, "line": " ---------------------------------------------------------"}
+{"time": 1794912318.0685184, "line": " DONE(0.097346   SEC) : INIT PLANEWAVE"}
+{"time": 1794912318.21888, "line": " DONE(0.247709   SEC) : LOCAL POTENTIAL"}
+{"time": 1794912318.2528837, "line": " DONE(0.281716   SEC) : NON-LOCAL POTENTIAL"}
+{"time": 1794912318.2529016, "line": " MEMORY FOR PSI (MB)  : 23.4004"}
+{"time": 1794912318.253021, "line": " DONE(0.281781   SEC) : INIT BASIS"}
+{"time": 1794912318.2530305, "line": " -------------------------------------------"}
+{"time": 1794912318.2530398, "line": " SELF-CONSISTENT :"}
+{"time": 1794912318.253049, "line": " -------------------------------------------"}
+{"time": 1794912318.2587504, "line": " START CHARGE      : atomic"}
+{"time": 1794912320.1129868, "line": " DONE(2.14178    SEC) : INIT SCF"}
+{"time": 1794912407.2656906, "line": " ITER       ETOT/eV          EDIFF/eV         DRHO     TIME/s"}
+{"time": 1794912407.2657602, "line": " CG1     -3.40847438e+03   0.00000000e+00   1.2941e+00  36.15"}
+{"time": 1794912407.2657733, "line": " CG2     -3.40951626e+03  -1.04187450e+00   5.7150e-02   6.01"}
+{"time": 1794912407.2657826, "line": " CG3     -3.40967516e+03  -1.58904820e-01   1.4493e-03   8.84"}
+{"time": 1794912407.265791, "line": " CG4     -3.40968396e+03  -8.80486245e-03   3.2988e-04   9.08"}
+{"time": 1794912407.2657993, "line": " CG5     -3.40968490e+03  -9.35670655e-04   2.1438e-05   8.03"}
+{"time": 1794912407.2658076, "line": " CG6     -3.40968499e+03  -8.53110594e-05   1.8493e-06   8.62"}
+{"time": 1794912407.2658155, "line": " CG7     -3.40968499e+03  -7.81687034e-06   3.9542e-07   8.89"}
+{"time": 1794912407.2658238, "line": "----------------------------------------------------------------"}
+{"time": 1794912407.2658324, "line": " TOTAL-STRESS (KBAR)"}
+{"time": 1794912407.2658412, "line": "----------------------------------------------------------------"}
+{"time": 1794912407.2658489, "line": "        89.4592887110         0.4819175810         0.3397727132"}
+{"time": 1794912407.2658572, "line": "         0.4819175810       101.0017707216        -4.1845873167"}
+{"time": 1794912407.2658653, "line": "         0.3397727132        -4.1845873167         1.4514753439"}
+{"time": 1794912407.2658732, "line": "----------------------------------------------------------------"}
+{"time": 1794912407.2658813, "line": " TOTAL-PRESSURE: 63.970845 KBAR"}
+{"time": 1794912407.2658904, "line": ""}
+{"time": 1794912407.273186, "line": "TIME STATISTICS"}
+{"time": 1794912407.2731984, "line": "-----------------------------------------------------------------------------"}
+{"time": 1794912407.273212, "line": "    CLASS_NAME                NAME             TIME/s  CALLS   AVG/s  PER/%"}
+{"time": 1794912407.2732205, "line": "-----------------------------------------------------------------------------"}
+{"time": 1794912407.273229, "line": "                   total                       89.30  15       5.95   100.00"}
+{"time": 1794912407.2732375, "line": " Driver            reading                     0.04   1        0.04   0.05"}
+{"time": 1794912407.2732458, "line": " Input_Conv        Convert                     0.00   1        0.00   0.00"}
+{"time": 1794912407.273254, "line": " Driver            driver_line                 89.26  1        89.26  99.95"}
+{"time": 1794912407.273262, "line": " UnitCell          check_tau                   0.00   1        0.00   0.00"}
+{"time": 1794912407.2732701, "line": " PW_Basis_Sup      setuptransform              0.01   1        0.01   0.01"}
+{"time": 1794912407.273278, "line": " PW_Basis_Sup      distributeg                 0.00   1        0.00   0.00"}
+{"time": 1794912407.2732863, "line": " mymath            heapsort                    0.02   1        0.02   0.02"}
+{"time": 1794912407.2732944, "line": " Charge_Mixing     init_mixing                 0.00   2        0.00   0.00"}
+{"time": 1794912407.2733026, "line": " PW_Basis_K        setuptransform              0.00   1        0.00   0.00"}
+{"time": 1794912407.2733104, "line": " PW_Basis_K        distributeg                 0.00   1        0.00   0.00"}
+{"time": 1794912407.2733188, "line": " PW_Basis          setup_struc_factor          0.13   1        0.13   0.15"}
+{"time": 1794912407.2733269, "line": " ppcell_vl         init_vloc                   0.01   1        0.01   0.01"}
+{"time": 1794912407.273335, "line": " ppcell_vnl        init                        0.01   1        0.01   0.01"}
+{"time": 1794912407.2733433, "line": " ppcell_vnl        init_vnl                    0.02   1        0.02   0.03"}
+{"time": 1794912407.2733514, "line": " WF_atomic         init_at_1                   0.00   1        0.00   0.00"}
+{"time": 1794912407.2733595, "line": " wavefunc          wfcinit                     0.00   1        0.00   0.00"}
+{"time": 1794912407.273368, "line": " Ions              opt_ions                    89.01  1        89.01  99.68"}
+{"time": 1794912407.273376, "line": " ESolver_KS_PW     runner                      87.57  1        87.57  98.06"}
+{"time": 1794912407.2733843, "line": " ESolver_KS_PW     before_scf                  1.86   1        1.86   2.08"}
+{"time": 1794912407.2733924, "line": " H_Ewald_pw        compute_ewald               0.01   1        0.01   0.01"}
+{"time": 1794912407.2734005, "line": " Charge            set_rho_core                0.00   1        0.00   0.00"}
+{"time": 1794912407.2734115, "line": " Charge            atomic_rho                  0.05   2        0.02   0.05"}
+{"time": 1794912407.2734199, "line": " PW_Basis_Sup      recip2real                  0.40   52       0.01   0.45"}
+{"time": 1794912407.2734277, "line": " PW_Basis_Sup      gathers_scatterp            0.03   52       0.00   0.03"}
+{"time": 1794912407.273436, "line": " Potential         init_pot                    0.20   1        0.20   0.22"}
+{"time": 1794912407.273444, "line": " Potential         update_from_charge          1.47   8        0.18   1.65"}
+{"time": 1794912407.273452, "line": " Potential         cal_fixed_v                 0.01   1        0.01   0.01"}
+{"time": 1794912407.27346, "line": " PotLocal          cal_fixed_v                 0.01   1        0.01   0.01"}
+{"time": 1794912407.273468, "line": " Potential         cal_v_eff                   1.46   8        0.18   1.64"}
+{"time": 1794912407.273476, "line": " H_Hartree_pw      v_hartree                   0.13   8        0.02   0.15"}
+{"time": 1794912407.273484, "line": " PW_Basis_Sup      real2recip                  0.48   71       0.01   0.54"}
+{"time": 1794912407.2734919, "line": " PW_Basis_Sup      gatherp_scatters            0.02   71       0.00   0.02"}
+{"time": 1794912407.2735002, "line": " PotXC             cal_v_eff                   1.32   8        0.17   1.48"}
+{"time": 1794912407.2735217, "line": " XC_Functional     v_xc                        1.32   8        0.17   1.48"}
+{"time": 1794912407.2735312, "line": " Potential         interpolate_vrs             0.00   8        0.00   0.00"}
+{"time": 1794912407.2735393, "line": " PSIInit           initialize_psi              1.63   1        1.63   1.82"}
+{"time": 1794912407.2735472, "line": " Nonlocal          getvnl                      0.15   9        0.02   0.17"}
+{"time": 1794912407.2735555, "line": " pp_cell_vnl       getvnl                      0.15   9        0.02   0.17"}
+{"time": 1794912407.2735646, "line": " Structure_Factor  get_sk                      0.06   11       0.01   0.07"}
+{"time": 1794912407.273573, "line": " DiagoIterAssist   diagH_subspace              9.86   7        1.41   11.04"}
+{"time": 1794912407.2735815, "line": " Operator          hPsi                        71.09  4664     0.02   79.61"}
+{"time": 1794912407.2735896, "line": " Operator          EkineticPW                  0.10   4664     0.00   0.11"}
+{"time": 1794912407.2735977, "line": " Operator          VeffPW                      46.70  4664     0.01   52.29"}
+{"time": 1794912407.2736056, "line": " PW_Basis_K        recip2real                  27.87  6577     0.00   31.21"}
+{"time": 1794912407.2736154, "line": " PW_Basis_K        gathers_scatterp            2.22   6577     0.00   2.48"}
+{"time": 1794912407.2736235, "line": " PW_Basis_K        real2recip                  20.94  5553     0.00   23.45"}
+{"time": 1794912407.2736318, "line": " PW_Basis_K        gatherp_scatters            0.32   5553     0.00   0.36"}
+{"time": 1794912407.2736397, "line": " Operator          NonlocalPW                  24.28  4664     0.01   27.19"}
+{"time": 1794912407.273649, "line": " Nonlocal          add_nonlocal_pp             11.70  4664     0.00   13.10"}
+{"time": 1794912407.273657, "line": " DiagoIterAssist   diagH_LAPACK                0.11   7        0.02   0.13"}
+{"time": 1794912407.2736652, "line": " ESolver_KS_PW     hamilt2density_single       84.17  8        10.52  94.25"}
+{"time": 1794912407.2736733, "line": " HSolverPW         solve                       84.15  8        10.52  94.24"}
+{"time": 1794912407.2736814, "line": " DiagoCG           diag_once                   71.14  8        8.89   79.66"}
+{"time": 1794912407.2736893, "line": " DiagoCG_New       spsi_func                   0.12   9314     0.00   0.14"}
+{"time": 1794912407.2736976, "line": " DiagoCG_New       hpsi_func                   62.39  4657     0.01   69.86"}
+{"time": 1794912407.2737067, "line": " ElecStatePW       psiToRho                    4.44   8        0.55   4.97"}
+{"time": 1794912407.2737148, "line": " Charge_Mixing     get_drho                    0.11   8        0.01   0.12"}
+{"time": 1794912407.2737226, "line": " Charge_Mixing     inner_product_recip_rho     0.00   8        0.00   0.00"}
+{"time": 1794912407.2737305, "line": " Charge            mix_rho                     0.07   6        0.01   0.08"}
+{"time": 1794912407.2737398, "line": " Charge            Broyden_mixing              0.01   6        0.00   0.01"}
+{"time": 1794912407.273748, "line": " Charge_Mixing     inner_product_recip_hartree 0.01   30       0.00   0.01"}
+{"time": 1794912407.2737563, "line": " ESolver_KS_PW     after_scf                   0.06   1        0.06   0.07"}
+{"time": 1794912407.2737641, "line": " ModuleIO          write_rhog                  0.03   1        0.03   0.04"}
+{"time": 1794912407.2737718, "line": " Forces            cal_force                   0.59   1        0.59   0.67"}
+{"time": 1794912407.2737813, "line": " Forces            cal_force_loc               0.11   1        0.11   0.12"}
+{"time": 1794912407.2737894, "line": " Forces            cal_force_ew                0.10   1        0.10   0.11"}
+{"time": 1794912407.2737973, "line": " Forces            cal_force_nl                0.26   1        0.26   0.29"}
+{"time": 1794912407.2738056, "line": " FS_Nonlocal_tools cal_becp                    0.66   1        0.66   0.74"}
+{"time": 1794912407.273817, "line": " Forces            cal_force_cc                0.00   1        0.00   0.00"}
+{"time": 1794912407.2738252, "line": " Forces            cal_force_scc               0.12   1        0.12   0.14"}
+{"time": 1794912407.2738335, "line": " Stress_PW         cal_stress                  0.85   1        0.85   0.96"}
+{"time": 1794912407.2738414, "line": " Stress_Func       stress_kin                  0.01   1        0.01   0.01"}
+{"time": 1794912407.2738492, "line": " Stress_Func       stress_har                  0.01   1        0.01   0.01"}
+{"time": 1794912407.27386, "line": " Stress_Func       stress_ewa                  0.12   1        0.12   0.13"}
+{"time": 1794912407.273868, "line": " Stress_Func       stress_gga                  0.10   1        0.10   0.12"}
+{"time": 1794912407.2738762, "line": " Stress_Func       stress_loc                  0.03   1        0.03   0.04"}
+{"time": 1794912407.2738845, "line": " Stress_Func       stress_cc                   0.00   1        0.00   0.00"}
+{"time": 1794912407.2738924, "line": " Stress_Func       stress_nl                   0.58   1        0.58   0.65"}
+{"time": 1794912407.2739003, "line": " ModuleIO          write_istate_info           0.01   1        0.01   0.01"}
+{"time": 1794912407.2739081, "line": "-----------------------------------------------------------------------------"}
+{"time": 1794912407.2739165, "line": ""}
+{"time": 1794912407.2805963, "line": ""}
+{"time": 1794912407.2806075, "line": " START  Time  : Tue Nov 17 18:45:17 2026"}
+{"time": 1794912407.2806165, "line": " FINISH Time  : Tue Nov 17 18:46:47 2026"}
+{"time": 1794912407.2806249, "line": " TOTAL  Time  : 90"}
+{"time": 1794912407.2806334, "line": " SEE INFORMATION IN : OUT.ABACUS/"}

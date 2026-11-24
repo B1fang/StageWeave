@@ -1,0 +1,91 @@
+{"time": 1794911403.7427864, "line": "[2026-11-17 18:30:03,742] DEEPMD INFO    DeePMD version: 3.1.2"}
+{"time": 1794911403.7429035, "line": "[2026-11-17 18:30:03,742] DEEPMD INFO    Configuration path: input.json"}
+{"time": 1794911403.775303, "line": "[2026-11-17 18:30:03,775] DEEPMD INFO     _____               _____   __  __  _____           _     _  _"}
+{"time": 1794911403.7753718, "line": "[2026-11-17 18:30:03,775] DEEPMD INFO    |  __ \\             |  __ \\ |  \\/  ||  __ \\         | |   (_)| |"}
+{"time": 1794911403.7753904, "line": "[2026-11-17 18:30:03,775] DEEPMD INFO    | |  | |  ___   ___ | |__) || \\  / || |  | | ______ | | __ _ | |_"}
+{"time": 1794911403.7754307, "line": "[2026-11-17 18:30:03,775] DEEPMD INFO    | |  | | / _ \\ / _ \\|  ___/ | |\\/| || |  | ||______|| |/ /| || __|"}
+{"time": 1794911403.7754421, "line": "[2026-11-17 18:30:03,775] DEEPMD INFO    | |__| ||  __/|  __/| |     | |  | || |__| |        |   < | || |_"}
+{"time": 1794911403.7754822, "line": "[2026-11-17 18:30:03,775] DEEPMD INFO    |_____/  \\___| \\___||_|     |_|  |_||_____/         |_|\\_\\|_| \\__|"}
+{"time": 1794911403.775506, "line": "[2026-11-17 18:30:03,775] DEEPMD INFO    Please read and cite:"}
+{"time": 1794911403.775567, "line": "[2026-11-17 18:30:03,775] DEEPMD INFO    Wang, Zhang, Han and E, Comput.Phys.Comm. 228, 178-184 (2018)"}
+{"time": 1794911403.7755988, "line": "[2026-11-17 18:30:03,775] DEEPMD INFO    Zeng et al, J. Chem. Phys., 159, 054801 (2023)"}
+{"time": 1794911403.775613, "line": "[2026-11-17 18:30:03,775] DEEPMD INFO    Zeng et al, J. Chem. Theory Comput., 21, 4375-4385 (2025)"}
+{"time": 1794911403.7756512, "line": "[2026-11-17 18:30:03,775] DEEPMD INFO    See https://deepmd.rtfd.io/credits/ for details."}
+{"time": 1794911403.7756627, "line": "[2026-11-17 18:30:03,775] DEEPMD INFO    -------------------------------------------------------"}
+{"time": 1794911403.775673, "line": "[2026-11-17 18:30:03,775] DEEPMD INFO    installed to:          /tmp/sw_p2_1146607/python/deepmd"}
+{"time": 1794911403.7756824, "line": "[2026-11-17 18:30:03,775] DEEPMD INFO    source:"}
+{"time": 1794911403.7756934, "line": "[2026-11-17 18:30:03,775] DEEPMD INFO    source branch:"}
+{"time": 1794911403.7757032, "line": "[2026-11-17 18:30:03,775] DEEPMD INFO    source commit:"}
+{"time": 1794911403.7757447, "line": "[2026-11-17 18:30:03,775] DEEPMD INFO    source commit at:"}
+{"time": 1794911403.7757688, "line": "[2026-11-17 18:30:03,775] DEEPMD INFO    use float prec:        double"}
+{"time": 1794911403.7757964, "line": "[2026-11-17 18:30:03,775] DEEPMD INFO    build variant:         cpu"}
+{"time": 1794911403.7758517, "line": "[2026-11-17 18:30:03,775] DEEPMD INFO    Backend:               PyTorch"}
+{"time": 1794911403.7758656, "line": "[2026-11-17 18:30:03,775] DEEPMD INFO    PT ver:                v2.9.0-g22910426114"}
+{"time": 1794911403.775894, "line": "[2026-11-17 18:30:03,775] DEEPMD INFO    Enable custom OP:      False"}
+{"time": 1794911403.775904, "line": "[2026-11-17 18:30:03,775] DEEPMD INFO    running on:            f12r1n08"}
+{"time": 1794911403.7759435, "line": "[2026-11-17 18:30:03,775] DEEPMD INFO    computing device:      cpu"}
+{"time": 1794911403.7759657, "line": "[2026-11-17 18:30:03,775] DEEPMD INFO    HIP_VISIBLE_DEVICES:   unset"}
+{"time": 1794911403.7759902, "line": "[2026-11-17 18:30:03,775] DEEPMD INFO    Count of visible GPUs: 0"}
+{"time": 1794911403.7760003, "line": "[2026-11-17 18:30:03,775] DEEPMD INFO    num_intra_threads:     1"}
+{"time": 1794911403.7760386, "line": "[2026-11-17 18:30:03,775] DEEPMD INFO    num_inter_threads:     1"}
+{"time": 1794911403.7760603, "line": "[2026-11-17 18:30:03,775] DEEPMD INFO    -------------------------------------------------------"}
+{"time": 1794911403.8596647, "line": "[2026-11-17 18:30:03,859] DEEPMD INFO    Calculate neighbor statistics... (add --skip-neighbor-stat to skip this step)"}
+{"time": 1794911403.889964, "line": "[2026-11-17 18:30:03,889] DEEPMD WARNING You can use the environment variable DP_INFER_BATCH_SIZE tocontrol the inference batch size (nframes * natoms). The default value is 1024."}
+{"time": 1794911404.4969325, "line": "[2026-11-17 18:30:04,496] DEEPMD INFO    Neighbor statistics: training data with minimal neighbor distance: 2.339769"}
+{"time": 1794911404.4970503, "line": "[2026-11-17 18:30:04,497] DEEPMD INFO    Neighbor statistics: training data with maximum neighbor size: [4] (cutoff radius: 3.500000)"}
+{"time": 1794911404.5110817, "line": "[2026-11-17 18:30:04,511] DEEPMD INFO    Constructing DataLoaders from 1 systems"}
+{"time": 1794911404.5321653, "line": "[2026-11-17 18:30:04,532] DEEPMD INFO    Packing data for statistics from 1 systems"}
+{"time": 1794911404.5694113, "line": "[2026-11-17 18:30:04,569] DEEPMD INFO    RMSE of energy per atom after linear regression is: 1.4062499786860367e-07 in the unit of energy."}
+{"time": 1794911404.5705924, "line": "[2026-11-17 18:30:04,570] DEEPMD INFO    ---Summary of DataSystem: training     -----------------------------------------------"}
+{"time": 1794911404.570711, "line": "[2026-11-17 18:30:04,570] DEEPMD INFO    found 1 system(s):"}
+{"time": 1794911404.5707533, "line": "[2026-11-17 18:30:04,570] DEEPMD INFO                                        system  natoms  bch_sz   n_bch       prob  pbc"}
+{"time": 1794911404.5707915, "line": "[2026-11-17 18:30:04,570] DEEPMD INFO                                     ../data16      16       2       1  1.000e+00    T"}
+{"time": 1794911404.5708187, "line": "[2026-11-17 18:30:04,570] DEEPMD INFO    --------------------------------------------------------------------------------------"}
+{"time": 1794911404.5737479, "line": "[2026-11-17 18:30:04,573] DEEPMD INFO    Start to train 2000 steps."}
+{"time": 1794911404.5755198, "line": "/usr/local/lib/python3.10/dist-packages/torch/utils/data/dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used."}
+{"time": 1794911404.5755422, "line": "  warnings.warn(warn_msg)"}
+{"time": 1794911404.6463974, "line": "[2026-11-17 18:30:04,646] DEEPMD INFO    batch       1: trn: rmse = 7.15e+00, rmse_e = 1.79e+00, rmse_f = 1.95e-01, lr = 1.00e-03"}
+{"time": 1794911404.6466098, "line": "[2026-11-17 18:30:04,646] DEEPMD INFO    batch       1: total wall time = 0.07 s, eta = 0:02:25"}
+{"time": 1794911407.5509703, "line": "[2026-11-17 18:30:07,550] DEEPMD INFO    batch     100: trn: rmse = 1.07e-01, rmse_e = 7.20e-03, rmse_f = 1.03e-01, lr = 1.00e-03"}
+{"time": 1794911407.551168, "line": "[2026-11-17 18:30:07,551] DEEPMD INFO    batch     100: total wall time = 2.90 s, eta = 0:00:55"}
+{"time": 1794911410.4685848, "line": "[2026-11-17 18:30:10,468] DEEPMD INFO    batch     200: trn: rmse = 3.25e-02, rmse_e = 8.94e-05, rmse_f = 3.25e-02, lr = 1.00e-03"}
+{"time": 1794911410.4687872, "line": "[2026-11-17 18:30:10,468] DEEPMD INFO    batch     200: total wall time = 2.92 s, eta = 0:00:52"}
+{"time": 1794911413.398958, "line": "[2026-11-17 18:30:13,398] DEEPMD INFO    batch     300: trn: rmse = 9.24e-03, rmse_e = 2.84e-05, rmse_f = 9.24e-03, lr = 6.31e-04"}
+{"time": 1794911413.3991532, "line": "[2026-11-17 18:30:13,399] DEEPMD INFO    batch     300: total wall time = 2.93 s, eta = 0:00:49"}
+{"time": 1794911416.3171725, "line": "[2026-11-17 18:30:16,317] DEEPMD INFO    batch     400: trn: rmse = 2.76e-03, rmse_e = 4.98e-06, rmse_f = 2.76e-03, lr = 6.31e-04"}
+{"time": 1794911416.3173735, "line": "[2026-11-17 18:30:16,317] DEEPMD INFO    batch     400: total wall time = 2.92 s, eta = 0:00:46"}
+{"time": 1794911419.2579107, "line": "[2026-11-17 18:30:19,257] DEEPMD INFO    batch     500: trn: rmse = 2.36e-03, rmse_e = 1.38e-06, rmse_f = 2.36e-03, lr = 3.98e-04"}
+{"time": 1794911419.2581108, "line": "[2026-11-17 18:30:19,258] DEEPMD INFO    batch     500: total wall time = 2.94 s, eta = 0:00:44"}
+{"time": 1794911422.194745, "line": "[2026-11-17 18:30:22,194] DEEPMD INFO    batch     600: trn: rmse = 2.32e-03, rmse_e = 3.42e-07, rmse_f = 2.32e-03, lr = 3.98e-04"}
+{"time": 1794911422.1949537, "line": "[2026-11-17 18:30:22,194] DEEPMD INFO    batch     600: total wall time = 2.94 s, eta = 0:00:41"}
+{"time": 1794911425.157603, "line": "[2026-11-17 18:30:25,157] DEEPMD INFO    batch     700: trn: rmse = 2.32e-03, rmse_e = 1.81e-07, rmse_f = 2.32e-03, lr = 2.51e-04"}
+{"time": 1794911425.1578043, "line": "[2026-11-17 18:30:25,157] DEEPMD INFO    batch     700: total wall time = 2.96 s, eta = 0:00:38"}
+{"time": 1794911428.102234, "line": "[2026-11-17 18:30:28,102] DEEPMD INFO    batch     800: trn: rmse = 2.32e-03, rmse_e = 1.45e-07, rmse_f = 2.32e-03, lr = 2.51e-04"}
+{"time": 1794911428.1024394, "line": "[2026-11-17 18:30:28,102] DEEPMD INFO    batch     800: total wall time = 2.94 s, eta = 0:00:35"}
+{"time": 1794911431.0309083, "line": "[2026-11-17 18:30:31,030] DEEPMD INFO    batch     900: trn: rmse = 2.32e-03, rmse_e = 1.42e-07, rmse_f = 2.32e-03, lr = 1.58e-04"}
+{"time": 1794911431.0311017, "line": "[2026-11-17 18:30:31,031] DEEPMD INFO    batch     900: total wall time = 2.93 s, eta = 0:00:32"}
+{"time": 1794911433.9566567, "line": "[2026-11-17 18:30:33,956] DEEPMD INFO    batch    1000: trn: rmse = 2.32e-03, rmse_e = 1.41e-07, rmse_f = 2.32e-03, lr = 1.58e-04"}
+{"time": 1794911433.956851, "line": "[2026-11-17 18:30:33,956] DEEPMD INFO    batch    1000: total wall time = 2.93 s, eta = 0:00:29"}
+{"time": 1794911436.885602, "line": "[2026-11-17 18:30:36,885] DEEPMD INFO    batch    1100: trn: rmse = 2.32e-03, rmse_e = 1.41e-07, rmse_f = 2.32e-03, lr = 1.00e-04"}
+{"time": 1794911436.8857958, "line": "[2026-11-17 18:30:36,885] DEEPMD INFO    batch    1100: total wall time = 2.93 s, eta = 0:00:26"}
+{"time": 1794911439.8385034, "line": "[2026-11-17 18:30:39,838] DEEPMD INFO    batch    1200: trn: rmse = 2.32e-03, rmse_e = 1.41e-07, rmse_f = 2.32e-03, lr = 1.00e-04"}
+{"time": 1794911439.8387086, "line": "[2026-11-17 18:30:39,838] DEEPMD INFO    batch    1200: total wall time = 2.95 s, eta = 0:00:23"}
+{"time": 1794911442.795155, "line": "[2026-11-17 18:30:42,794] DEEPMD INFO    batch    1300: trn: rmse = 2.32e-03, rmse_e = 1.41e-07, rmse_f = 2.32e-03, lr = 6.31e-05"}
+{"time": 1794911442.7953372, "line": "[2026-11-17 18:30:42,795] DEEPMD INFO    batch    1300: total wall time = 2.96 s, eta = 0:00:20"}
+{"time": 1794911445.7101457, "line": "[2026-11-17 18:30:45,710] DEEPMD INFO    batch    1400: trn: rmse = 2.32e-03, rmse_e = 1.41e-07, rmse_f = 2.32e-03, lr = 6.31e-05"}
+{"time": 1794911445.7103539, "line": "[2026-11-17 18:30:45,710] DEEPMD INFO    batch    1400: total wall time = 2.92 s, eta = 0:00:17"}
+{"time": 1794911448.626122, "line": "[2026-11-17 18:30:48,625] DEEPMD INFO    batch    1500: trn: rmse = 2.32e-03, rmse_e = 1.41e-07, rmse_f = 2.32e-03, lr = 3.98e-05"}
+{"time": 1794911448.6263134, "line": "[2026-11-17 18:30:48,626] DEEPMD INFO    batch    1500: total wall time = 2.92 s, eta = 0:00:14"}
+{"time": 1794911451.5763743, "line": "[2026-11-17 18:30:51,576] DEEPMD INFO    batch    1600: trn: rmse = 2.32e-03, rmse_e = 1.41e-07, rmse_f = 2.32e-03, lr = 3.98e-05"}
+{"time": 1794911451.576577, "line": "[2026-11-17 18:30:51,576] DEEPMD INFO    batch    1600: total wall time = 2.95 s, eta = 0:00:11"}
+{"time": 1794911454.5208225, "line": "[2026-11-17 18:30:54,520] DEEPMD INFO    batch    1700: trn: rmse = 2.32e-03, rmse_e = 1.41e-07, rmse_f = 2.32e-03, lr = 2.51e-05"}
+{"time": 1794911454.5210142, "line": "[2026-11-17 18:30:54,520] DEEPMD INFO    batch    1700: total wall time = 2.94 s, eta = 0:00:08"}
+{"time": 1794911457.450133, "line": "[2026-11-17 18:30:57,449] DEEPMD INFO    batch    1800: trn: rmse = 2.32e-03, rmse_e = 1.41e-07, rmse_f = 2.32e-03, lr = 2.51e-05"}
+{"time": 1794911457.4503245, "line": "[2026-11-17 18:30:57,450] DEEPMD INFO    batch    1800: total wall time = 2.93 s, eta = 0:00:05"}
+{"time": 1794911460.3835335, "line": "[2026-11-17 18:31:00,383] DEEPMD INFO    batch    1900: trn: rmse = 2.32e-03, rmse_e = 1.41e-07, rmse_f = 2.32e-03, lr = 1.58e-05"}
+{"time": 1794911460.383726, "line": "[2026-11-17 18:31:00,383] DEEPMD INFO    batch    1900: total wall time = 2.93 s, eta = 0:00:02"}
+{"time": 1794911463.3381612, "line": "[2026-11-17 18:31:03,338] DEEPMD INFO    batch    2000: trn: rmse = 2.32e-03, rmse_e = 1.41e-07, rmse_f = 2.32e-03, lr = 1.58e-05"}
+{"time": 1794911463.3383527, "line": "[2026-11-17 18:31:03,338] DEEPMD INFO    batch    2000: total wall time = 2.95 s, eta = 0:00:00"}
+{"time": 1794911463.360155, "line": "[2026-11-17 18:31:03,360] DEEPMD INFO    Saved model to model.ckpt-2000.pt"}
+{"time": 1794911463.3682597, "line": "[2026-11-17 18:31:03,368] DEEPMD INFO    average training time: 0.0294 s/batch (100 batches excluded)"}
+{"time": 1794911463.3682985, "line": "[2026-11-17 18:31:03,368] DEEPMD INFO    Trained model has been saved to: model.ckpt"}

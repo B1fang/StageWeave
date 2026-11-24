@@ -1,0 +1,16 @@
+[
+  {
+    "pattern": "iter.000000/02.fp/data.*",
+    "ordered_datasets": [
+      "iter.000000/02.fp/data.000",
+      "iter.000000/02.fp/data.001"
+    ]
+  },
+  {
+    "pattern": "iter.000000/02.fp/data.*",
+    "ordered_datasets": [
+      "iter.000000/02.fp/data.000",
+      "iter.000000/02.fp/data.001"
+    ]
+  }
+]

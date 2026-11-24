@@ -1,0 +1,17 @@
+LOG INIT:dpdispatcher log direct to /public/home/scnethpc26111/stageweave-p0-20261116/minimal_case/dpdispatcher.log
+2026-11-16 15:24:08,333 - INFO : check_all_finished: False
+2026-11-16 15:24:08,424 - INFO : job ab5b4c969a1f555e9259e3f19b40a9946fb85d5f was submitted; job_id is 2826367
+2026-11-16 15:24:08,468 - INFO : job 8718042299732e2f52ed59276b54e2d77808a00b was submitted; job_id is 2826375
+2026-11-16 15:25:10,121 - INFO : job: ab5b4c969a1f555e9259e3f19b40a9946fb85d5f 2826367 finished
+2026-11-16 15:25:10,185 - INFO : job: 8718042299732e2f52ed59276b54e2d77808a00b 2826375 finished
+2026-11-16 15:25:10,435 - INFO : check_all_finished: False
+2026-11-16 15:25:10,505 - INFO : job 2c34e7b7dd6b51db636ef5db863075ab9038858b was submitted; job_id is 2829458
+2026-11-16 15:25:41,716 - INFO : job: 2c34e7b7dd6b51db636ef5db863075ab9038858b 2829458 finished
+2026-11-16 15:25:41,826 - INFO : check_all_finished: False
+2026-11-16 15:25:41,886 - INFO : job 4c457f22756f1a7dd301b1997c94748ff190b868 was submitted; job_id is 2831545
+2026-11-16 15:26:13,092 - INFO : job: 4c457f22756f1a7dd301b1997c94748ff190b868 2831545 finished
+2026-11-16 15:26:13,359 - INFO : check_all_finished: False
+2026-11-16 15:26:13,455 - INFO : job ab5b4c969a1f555e9259e3f19b40a9946fb85d5f was submitted; job_id is 2832377
+2026-11-16 15:26:13,490 - INFO : job 8718042299732e2f52ed59276b54e2d77808a00b was submitted; job_id is 2832384
+2026-11-16 15:27:15,104 - INFO : job: ab5b4c969a1f555e9259e3f19b40a9946fb85d5f 2832377 finished
+2026-11-16 15:27:15,166 - INFO : job: 8718042299732e2f52ed59276b54e2d77808a00b 2832384 finished

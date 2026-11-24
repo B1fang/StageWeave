@@ -1,0 +1,13 @@
+/public/home/scnethpc26111/stageweave-p0-20261116/minimal_case
+dpgen 0.14.0
+dpdispatcher 1.1.0
+deepmd-kit 3.1.2
+tensorflow-cpu 2.20.0
+torch 2.8.0+cpu
+lammps 2025.7.22.2.0
+TF accelerators: []
+Real seed 0 energy [-197.48065137] forces [[[ 5.74072646e-01 -5.63941000e-04 -9.07011000e-05]
+  [-5.74072646e-01  5.63941000e-04  9.07011000e-05]]]
+Real seed 1 energy [-197.48065289] forces [[[-5.73526889e-01  3.85227400e-04  2.33760200e-04]
+  [ 5.73526889e-01 -3.85227400e-04 -2.33760200e-04]]]
+Wrote 2 real FP frames

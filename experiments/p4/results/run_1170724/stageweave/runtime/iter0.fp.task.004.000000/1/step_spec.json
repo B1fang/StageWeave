@@ -1,0 +1,14 @@
+{
+  "task_id": "iter0.fp.task.004.000000",
+  "attempt": 1,
+  "command": "bash /public/home/scnethpc26111/stageweave_p4/scripts/task_exec_p4.sh fp_cpu",
+  "cwd": "/public/home/scnethpc26111/stageweave_p4/run_1170724/stageweave/runtime/iter0.fp.task.004.000000/1/stage/task.004.000000",
+  "outlog": "output",
+  "errlog": "output",
+  "resources": {
+    "cpus": 8,
+    "memory_mib": 20480,
+    "dcus": 1
+  },
+  "host_metadata": "/public/home/scnethpc26111/stageweave_p4/run_1170724/stageweave/runtime/iter0.fp.task.004.000000/1/step.json"
+}

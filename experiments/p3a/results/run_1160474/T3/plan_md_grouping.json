@@ -1,0 +1,10 @@
+{
+  "tasks": [
+    "task.000.000000",
+    "task.000.000001",
+    "task.001.000000",
+    "task.001.000001"
+  ],
+  "groups": 4,
+  "numerical_execution": false
+}

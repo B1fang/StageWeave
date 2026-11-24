@@ -1,0 +1,1 @@
+/tmp/sw_vendor_1145658/vendor_hygon.sqsh: OK

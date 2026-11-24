@@ -1,0 +1,62 @@
+{
+  "model": {
+    "type_map": [
+      "Si"
+    ],
+    "descriptor": {
+      "type": "se_e2_a",
+      "sel": [
+        32
+      ],
+      "rcut_smth": 0.5,
+      "rcut": 3.5,
+      "neuron": [
+        16,
+        32,
+        64
+      ],
+      "axis_neuron": 8,
+      "seed": 20261117
+    },
+    "fitting_net": {
+      "neuron": [
+        64,
+        64,
+        64
+      ],
+      "resnet_dt": false,
+      "seed": 20261118
+    }
+  },
+  "learning_rate": {
+    "type": "exp",
+    "start_lr": 0.001,
+    "stop_lr": 1e-05,
+    "decay_steps": 2000
+  },
+  "loss": {
+    "type": "ener",
+    "start_pref_e": 1,
+    "limit_pref_e": 1,
+    "start_pref_f": 1,
+    "limit_pref_f": 1,
+    "start_pref_v": 0,
+    "limit_pref_v": 0
+  },
+  "training": {
+    "training_data": {
+      "systems": [
+        "../data16"
+      ],
+      "batch_size": [
+        2
+      ]
+    },
+    "numb_steps": 20000,
+    "seed": 20261119,
+    "disp_file": "lcurve.out",
+    "disp_freq": 1000,
+    "save_freq": 20000,
+    "save_ckpt": "model.ckpt"
+  }
+}

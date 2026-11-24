@@ -1,0 +1,1 @@
+/tmp/sw_p3_1160474/vendor.sqsh: OK

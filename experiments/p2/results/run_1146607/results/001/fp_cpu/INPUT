@@ -1,0 +1,14 @@
+INPUT_PARAMETERS
+calculation scf
+basis_type pw
+ntype 1
+ecutwfc 30.000000
+scf_thr 1.000000e-06
+scf_nmax 80
+symmetry 0
+cal_force 1
+cal_stress 1
+nbands 64
+smearing_method gaussian
+smearing_sigma 0.010000
+device cpu

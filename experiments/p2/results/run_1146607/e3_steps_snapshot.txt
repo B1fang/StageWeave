@@ -1,0 +1,27 @@
+StepId=1146607.extern UserId=115021 StartTime=2026-11-17T17:09:55 TimeLimit=UNLIMITED
+   State=RUNNING Partition=hx1hdnormal01 NodeList=f12r1n08
+   Nodes=1 CPUs=0 Tasks=1 Name=extern Network=(null)
+   TRES=(null)
+   ResvPorts=(null)
+   CPUFreqReq=Default
+   SrunHost:Pid=(null):0
+
+StepId=1146607.batch UserId=115021 StartTime=2026-11-17T17:09:55 TimeLimit=UNLIMITED
+   State=RUNNING Partition=hx1hdnormal01 NodeList=f12r1n08
+   Nodes=1 CPUs=0 Tasks=1 Name=batch Network=(null)
+   TRES=(null)
+   ResvPorts=(null)
+   CPUFreqReq=Default
+   SrunHost:Pid=(null):0
+
+StepId=1146607.89 UserId=115021 StartTime=2026-11-17T18:44:03 TimeLimit=UNLIMITED
+   State=RUNNING Partition=hx1hdnormal01 NodeList=f12r1n08
+   Nodes=1 CPUs=4 Tasks=1 Name=bash Network=(null)
+   TRES=cpu=4,gres/dcu=1,mem=8G,node=1
+   ResvPorts=(null)
+   CPUFreqReq=Default Dist=Cyclic
+   SrunHost:Pid=f12r1n08:1970541
+   TresPerStep=cpu:4
+   TresPerNode=gres/dcu:1
+   TresPerTask=cpu=4,cpu:4
+

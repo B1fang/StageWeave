@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "physical_identity": [
+    {
+      "Unique ID": "TCA24309031001",
+      "PCI Bus": "0000:55:00.0 --> SN: 01-000206-07SCC2"
+    },
+    {
+      "Unique ID": "TCA24608030701",
+      "PCI Bus": "0000:36:00.0 --> SN: 01-000206-07SCC2"
+    }
+  ],
+  "uuids": [
+    "30303134-6330-3532-3430-393231393431",
+    "30303134-6330-3532-3431-353031386531"
+  ],
+  "disjoint_cpu": true,
+  "correction": "004c incorrectly compared container-local logical device indices; original failure retained"
+}

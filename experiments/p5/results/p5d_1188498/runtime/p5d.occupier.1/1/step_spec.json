@@ -1,0 +1,38 @@
+{
+  "task_id": "p5d.occupier.1",
+  "attempt": 1,
+  "command": "sleep 10",
+  "cwd": "/public/home/scnethpc26111/stageweave_p5/results/p5d_1188498/task",
+  "resources": {
+    "cpus": 4,
+    "memory_mib": 8192,
+    "dcus": 0
+  },
+  "placement": {
+    "task_id": "p5d.occupier.1",
+    "nodes": [
+      "f13r3n07"
+    ],
+    "request": {
+      "nodes": 1,
+      "resources": {
+        "cpus": 4,
+        "memory_mib": 8192,
+        "dcus": 0
+      },
+      "total_resources": null,
+      "distributed": false,
+      "ranks_per_node": 1,
+      "cpus_per_rank": 4,
+      "launcher": "shell"
+    },
+    "resources_by_node": {
+      "f13r3n07": {
+        "cpus": 4,
+        "memory_mib": 8192,
+        "dcus": 0
+      }
+    }
+  },
+  "started": 1795276305.5950441
+}

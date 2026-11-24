@@ -1,0 +1,15 @@
+test_atomic_release_replay_and_reopen (test_bridge.ManagerTests.test_atomic_release_replay_and_reopen) ... ok
+test_inverse_system_completion_does_not_serialize_fp (test_bridge.ManagerTests.test_inverse_system_completion_does_not_serialize_fp) ... ok
+test_real_local_command_requires_validator (test_bridge.ManagerTests.test_real_local_command_requires_validator) ... ok
+test_seal_and_multiple_members (test_bridge.ManagerTests.test_seal_and_multiple_members) ... ok
+test_task_dependencies (test_bridge.ManagerTests.test_task_dependencies) ... ok
+test_validation_retry_and_stale_attempt (test_bridge.ManagerTests.test_validation_retry_and_stale_attempt) ... ok
+test_native_md_and_fp_are_individual_specs_without_execution (test_bridge.NativeCaptureTests.test_native_md_and_fp_are_individual_specs_without_execution) ... /home/asus/projects/StageWeave/provisioning/site/dpgen/generator/run.py:3269: ResourceWarning: unclosed file <_io.TextIOWrapper name='iter.000000/01.model_devi/cur_job.json' mode='r' encoding='UTF-8'>
+  run_md_model_devi(iter_index, jdata, mdata)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.952s
+
+OK

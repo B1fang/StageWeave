@@ -1,0 +1,1 @@
+CPU 20000-step pilot explicitly cancelled after measured ~29s/1000steps; final CPU input set to 2000 steps, expected ~58s compute. Cancelled pilot excluded, logs retained; replenish third successful run in 003c.

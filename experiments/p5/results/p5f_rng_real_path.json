@@ -1,0 +1,42 @@
+{
+  "derived_seeds": {
+    "0": 94069591904129487480603831781207011053463888485408180958767503364262123469593,
+    "1": 37842773409880712442047353809549451009468721536261296439039816930431768819947
+  },
+  "dispatcher_scientific_stream_isolated": true,
+  "logical_ids": [
+    [
+      0,
+      "select",
+      0
+    ],
+    [
+      0,
+      "select",
+      1
+    ]
+  ],
+  "master_seed": 20261119,
+  "numpy_path": "module-local Generator binding",
+  "real_dpdispatcher_generate_jobs": true,
+  "real_dpgen_make_fp": true,
+  "select_order_independent": true,
+  "system_results": {
+    "0": {
+      "candidate_count": 7,
+      "candidate_sha256": "4b8132857ba67003a266ef31e750419c20e839e7a17878c0a0a2cc879ec9dc31",
+      "task_count": 1,
+      "task_hashes": {
+        "task.000.000000": "41a05710d228f8eafc9a877d6216648ec129b0d9772d4c3956fa190582d42c0c"
+      }
+    },
+    "1": {
+      "candidate_count": 121,
+      "candidate_sha256": "bd8760042fb7db032f110ee93ff9bb82a0a8fafe425c4fc7abfe95e74d7cda62",
+      "task_count": 1,
+      "task_hashes": {
+        "task.001.000000": "1ec83c2927895ce309fecc77c2976b135b9eb20d20281647c165e633203da1f5"
+      }
+    }
+  }
+}

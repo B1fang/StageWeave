@@ -1,0 +1,39 @@
+[
+  {
+    "id": "iter0.fp.task.001.000000",
+    "scope": "iter0.fp.system1",
+    "command": "bash /public/home/scnethpc26111/stageweave_p4/scripts/task_exec_p4.sh fp_cpu",
+    "cwd": "/public/home/scnethpc26111/stageweave_p4/run_1170724/stageweave/system_views/001/iter.000000/02.fp/task.001.000000",
+    "outlog": "output",
+    "errlog": "output",
+    "contract": {
+      "forward_files": [
+        "INPUT",
+        "STRU",
+        "pporb",
+        "KPT"
+      ],
+      "backward_files": [
+        "output",
+        "OUT.ABACUS"
+      ],
+      "forward_common_files": [],
+      "work_base": "/public/home/scnethpc26111/stageweave_p4/run_1170724/stageweave/system_views/001/iter.000000/02.fp",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 8,
+        "gpu_per_node": 0,
+        "group_size": 1,
+        "para_deg": 1,
+        "memory_size": 20
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p4/run_1170724/stageweave/system_views/001/dispatcher/fp"
+      },
+      "group_size": 1
+    }
+  }
+]

@@ -1,0 +1,84 @@
+{
+  "passed": true,
+  "train_gpu_tasks": [
+    "iter.000000/00.train/000",
+    "iter.000000/00.train/001",
+    "iter.000001/00.train/000",
+    "iter.000001/00.train/001"
+  ],
+  "model_devi_gpu_tasks": [
+    {
+      "task": "iter.000000/01.model_devi/task.000.000000",
+      "hip_launches": {
+        "hipLaunchKernel_success": 2579,
+        "hipModuleLaunchKernel_success": 48
+      }
+    }
+  ],
+  "fp_gpu_tasks": [
+    {
+      "task": "iter.000000/02.fp/task.000.000000",
+      "hip_launches": {
+        "hipLaunchKernel_success": 4944,
+        "hipModuleLaunchKernel_success": 1158
+      }
+    }
+  ],
+  "new_fp_frames": [
+    1
+  ],
+  "next_training_systems": [
+    "../data.init/initial",
+    "../data.iters/iter.000000/02.fp/data.000"
+  ],
+  "records": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      0,
+      5
+    ],
+    [
+      0,
+      6
+    ],
+    [
+      0,
+      7
+    ],
+    [
+      0,
+      8
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      2
+    ]
+  ]
+}

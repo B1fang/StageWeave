@@ -1,0 +1,4 @@
+slurmstepd: error: *** STEP 1146607.31 ON f12r1n08 CANCELLED AT 2026-11-17T17:40:07 ***
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+srun: error: f12r1n08: task 0: Killed
+srun: Terminating StepId=1146607.31

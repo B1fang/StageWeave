@@ -1,0 +1,151 @@
+Traceback (most recent call last):
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/engine/base.py", line 154, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/engine/base.py", line 3303, in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/pool/base.py", line 445, in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/pool/base.py", line 1340, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/pool/base.py", line 713, in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/pool/impl.py", line 176, in _do_get
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/util/langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/pool/impl.py", line 174, in _do_get
+    return self._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/pool/base.py", line 386, in _create_connection
+    return _ConnectionRecord(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/pool/base.py", line 675, in __init__
+    self.__connect()
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/pool/base.py", line 955, in __connect
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/util/langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/pool/base.py", line 947, in __connect
+    )._exec_w_sync_on_first_run(self.dbapi_connection, self)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/event/attr.py", line 500, in _exec_w_sync_on_first_run
+    self(*args, **kw)
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/event/attr.py", line 514, in __call__
+    fn(*args, **kw)
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/engine/create.py", line 723, in on_connect
+    do_on_connect(dbapi_connection)
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/dialects/sqlite/pysqlite.py", line 747, in connect
+    fn(conn)
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/dialects/sqlite/pysqlite.py", line 730, in set_regexp
+    dbapi_connection.create_function(
+sqlite3.NotSupportedError: deterministic=True requires SQLite 3.8.3 or higher
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/sw_p0_1135892/site/bin/dp", line 10, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/tmp/sw_p0_1135892/site/deepmd/main.py", line 1003, in main
+    from deepmd.entrypoints.main import main as deepmd_main
+  File "/tmp/sw_p0_1135892/site/deepmd/entrypoints/main.py", line 30, in <module>
+    from deepmd.entrypoints.show import (
+  File "/tmp/sw_p0_1135892/site/deepmd/entrypoints/show.py", line 10, in <module>
+    from deepmd.utils.econf_embd import (
+  File "/tmp/sw_p0_1135892/site/deepmd/utils/econf_embd.py", line 8, in <module>
+    from mendeleev import (
+  File "/tmp/sw_p0_1135892/site/mendeleev/__init__.py", line 7, in <module>
+    from .mendeleev import (  # noqa: F401
+  File "/tmp/sw_p0_1135892/site/mendeleev/mendeleev.py", line 9, in <module>
+    from .models import Element, Isotope
+  File "/tmp/sw_p0_1135892/site/mendeleev/models.py", line 137, in <module>
+    UNIT_CACHE = fetch_unit_metadata()
+                 ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sw_p0_1135892/site/mendeleev/models.py", line 130, in fetch_unit_metadata
+    session.query(PropertyMetadata).filter(PropertyMetadata.unit.isnot(None)).all()
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/orm/query.py", line 2768, in all
+    return self._iter().all()  # type: ignore[return-value]
+           ^^^^^^^^^^^^
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/orm/query.py", line 2921, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+                                                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/orm/session.py", line 2555, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/orm/session.py", line 2432, in _execute_internal
+    conn = self._connection_for_bind(bind)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/orm/session.py", line 2255, in _connection_for_bind
+    return trans._connection_for_bind(engine, execution_options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction._connection_for_bind>", line 2, in _connection_for_bind
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/orm/state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/orm/session.py", line 1282, in _connection_for_bind
+    conn = bind.connect()
+           ^^^^^^^^^^^^^^
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/engine/base.py", line 3279, in connect
+    return self._connection_cls(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/engine/base.py", line 156, in __init__
+    Connection._handle_dbapi_exception_noconnection(
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/engine/base.py", line 2436, in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/engine/base.py", line 154, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/engine/base.py", line 3303, in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/pool/base.py", line 445, in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/pool/base.py", line 1340, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/pool/base.py", line 713, in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/pool/impl.py", line 176, in _do_get
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/util/langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/pool/impl.py", line 174, in _do_get
+    return self._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/pool/base.py", line 386, in _create_connection
+    return _ConnectionRecord(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/pool/base.py", line 675, in __init__
+    self.__connect()
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/pool/base.py", line 955, in __connect
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/util/langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/pool/base.py", line 947, in __connect
+    )._exec_w_sync_on_first_run(self.dbapi_connection, self)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/event/attr.py", line 500, in _exec_w_sync_on_first_run
+    self(*args, **kw)
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/event/attr.py", line 514, in __call__
+    fn(*args, **kw)
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/engine/create.py", line 723, in on_connect
+    do_on_connect(dbapi_connection)
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/dialects/sqlite/pysqlite.py", line 747, in connect
+    fn(conn)
+  File "/tmp/sw_p0_1135892/site/sqlalchemy/dialects/sqlite/pysqlite.py", line 730, in set_regexp
+    dbapi_connection.create_function(
+sqlalchemy.exc.NotSupportedError: (sqlite3.NotSupportedError) deterministic=True requires SQLite 3.8.3 or higher
+(Background on this error at: https://sqlalche.me/e/21/tw8g)
+srun: error: f11r2n19: task 0: Exited with exit code 1
+srun: Terminating StepId=1135892.26

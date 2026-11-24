@@ -1,0 +1,23 @@
+{
+  "start": 1795005126.0157125,
+  "task_id": "iter0.md.task.000.000001",
+  "attempt": 1,
+  "env": {
+    "SLURM_JOB_ID": "1160474",
+    "SLURM_STEP_ID": "2",
+    "SLURM_STEP_GPUS": "6",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "ROCR_VISIBLE_DEVICES": "0",
+    "HIP_VISIBLE_DEVICES": "0"
+  },
+  "affinity": [
+    96,
+    97,
+    98,
+    99
+  ],
+  "cgroup": "13:memory:/slurm/uid_115021/job_1160474/step_2/task_0\n12:cpuset:/slurm/uid_115021/job_1160474/step_2\n11:blkio:/system.slice/slurmd.service\n10:devices:/slurm/uid_115021/job_1160474/step_2/task_0\n9:perf_event:/\n8:rdma:/\n7:pids:/system.slice/slurmd.service\n6:net_cls,net_prio:/\n5:ioasids:/\n4:freezer:/slurm/uid_115021/job_1160474/step_2\n3:cpu,cpuacct:/slurm/uid_115021/job_1160474/step_2/task_0\n2:hugetlb:/\n1:name=systemd:/system.slice/slurmd.service\n",
+  "scontrol": "StepId=1160474.1 UserId=115021 StartTime=2026-11-18T20:32:05 TimeLimit=UNLIMITED\n   State=RUNNING Partition=hx1hdnormal01 NodeList=f12r1n19\n   Nodes=1 CPUs=4 Tasks=1 Name=bash Network=(null)\n   TRES=cpu=4,gres/dcu=1,mem=8G,node=1\n   ResvPorts=(null)\n   CPUFreqReq=Default Dist=Cyclic\n   SrunHost:Pid=f12r1n19:2850176\n   TresPerStep=cpu:4\n   TresPerNode=gres/dcu:1\n   TresPerTask=cpu=4,cpu:4\n\nStepId=1160474.2 UserId=115021 StartTime=2026-11-18T20:32:05 TimeLimit=UNLIMITED\n   State=RUNNING Partition=hx1hdnormal01 NodeList=f12r1n19\n   Nodes=1 CPUs=4 Tasks=1 Name=bash Network=(null)\n   TRES=cpu=4,gres/dcu=1,mem=8G,node=1\n   ResvPorts=(null)\n   CPUFreqReq=Default Dist=Cyclic\n   SrunHost:Pid=f12r1n19:2850177\n   TresPerStep=cpu:4\n   TresPerNode=gres/dcu:1\n   TresPerTask=cpu=4,cpu:4\n\n",
+  "end": 1795005183.309198,
+  "exit_code": 0
+}

@@ -1,0 +1,200 @@
+{
+  "jdata": {
+    "type_map": [
+      "Si"
+    ],
+    "mass_map": [
+      28.0855
+    ],
+    "numb_models": 2,
+    "init_data_prefix": "/public/home/scnethpc26111/stageweave-p0-20261116/gpu_closure_1145823/case",
+    "init_data_sys": [
+      "initial"
+    ],
+    "sys_configs_prefix": "/public/home/scnethpc26111/stageweave_p4/run_1170296/native_reference",
+    "sys_configs": [
+      [
+        "POSCAR0"
+      ],
+      [
+        "POSCAR1"
+      ]
+    ],
+    "init_batch_size": [
+      1
+    ],
+    "sys_batch_size": [
+      1,
+      1
+    ],
+    "train_backend": "pytorch",
+    "model_format": "pth",
+    "default_training_param": {
+      "model": {
+        "type_map": [
+          "Si"
+        ],
+        "descriptor": {
+          "type": "se_e2_a",
+          "sel": [
+            32
+          ],
+          "rcut_smth": 0.5,
+          "rcut": 3.5,
+          "neuron": [
+            4,
+            8
+          ],
+          "axis_neuron": 4,
+          "seed": 1
+        },
+        "fitting_net": {
+          "neuron": [
+            8,
+            8,
+            8
+          ],
+          "resnet_dt": false,
+          "seed": 1
+        }
+      },
+      "learning_rate": {
+        "type": "exp",
+        "start_lr": 0.001,
+        "stop_lr": 1e-05,
+        "decay_steps": 10
+      },
+      "loss": {
+        "type": "ener",
+        "start_pref_e": 1,
+        "limit_pref_e": 1,
+        "start_pref_f": 1,
+        "limit_pref_f": 1,
+        "start_pref_v": 0,
+        "limit_pref_v": 0
+      },
+      "training": {
+        "training_data": {
+          "systems": [
+            "initial"
+          ],
+          "batch_size": 1
+        },
+        "numb_steps": 20,
+        "seed": 1,
+        "disp_file": "lcurve.out",
+        "disp_freq": 1,
+        "save_freq": 10,
+        "save_ckpt": "model.ckpt"
+      }
+    },
+    "model_devi_dt": 0.0001,
+    "model_devi_skip": 0,
+    "model_devi_f_trust_lo": 0.0,
+    "model_devi_f_trust_hi": 100000.0,
+    "model_devi_jobs": [
+      {
+        "sys_idx": [
+          0,
+          1
+        ],
+        "temps": [
+          20,
+          25
+        ],
+        "nsteps": 10,
+        "trj_freq": 5,
+        "ensemble": "nvt"
+      }
+    ],
+    "fp_style": "abacus",
+    "fp_task_min": 1,
+    "fp_task_max": 1,
+    "fp_accurate_threshold": 1.0,
+    "fp_accurate_soft_threshold": 1.0,
+    "fp_pp_path": "/public/home/scnethpc26111/stageweave-p0-20261116/gpu_closure_1145823/case/pseudo",
+    "fp_pp_files": [
+      "Si.upf"
+    ],
+    "user_fp_params": {
+      "calculation": "scf",
+      "basis_type": "pw",
+      "ntype": 1,
+      "ecutwfc": 30,
+      "scf_thr": 1e-06,
+      "scf_nmax": 80,
+      "symmetry": 0,
+      "cal_force": 1,
+      "cal_stress": 1,
+      "nbands": 8,
+      "smearing_method": "gaussian",
+      "smearing_sigma": 0.01,
+      "device": "gpu"
+    },
+    "k_points": [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "ratio_failed": 0.0,
+    "model_devi_clean_traj": false
+  },
+  "mdata": {
+    "api_version": "1.0",
+    "deepmd_version": "3.1.2",
+    "train": {
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p4/run_1170296/native_reference/dispatcher/train"
+      },
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 8,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 1,
+        "memory_size": 20
+      },
+      "command": "/public/home/scnethpc26111/stageweave-p0-20261116/gpu_closure_1145823/bin/train"
+    },
+    "model_devi": {
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p4/run_1170296/native_reference/dispatcher/model_devi"
+      },
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 8,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 1,
+        "memory_size": 20
+      },
+      "command": "/public/home/scnethpc26111/stageweave-p0-20261116/gpu_closure_1145823/bin/model_devi"
+    },
+    "fp": {
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p4/run_1170296/native_reference/dispatcher/fp"
+      },
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 8,
+        "gpu_per_node": 0,
+        "group_size": 1,
+        "para_deg": 1,
+        "memory_size": 20
+      },
+      "command": "/public/home/scnethpc26111/stageweave-p0-20261116/gpu_closure_1145823/bin/fp"
+    }
+  }
+}

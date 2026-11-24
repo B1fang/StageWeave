@@ -1,0 +1,23 @@
+1135741|FAILED|1:0|00:00:17|f11r2n20|billing=4,cpu=4,gres/dcu=1,mem=8G,node=1
+1135741.batch|FAILED|1:0|00:00:17|f11r2n20|cpu=4,gres/dcu=1,mem=8G,node=1
+1135741.extern|COMPLETED|0:0|00:00:17|f11r2n20|billing=4,cpu=4,gres/dcu=1,mem=8G,node=1
+1135741.0|COMPLETED|0:0|00:00:08|f11r2n20|cpu=2,mem=8G,node=1
+1135741.1|COMPLETED|0:0|00:00:08|f11r2n20|cpu=2,mem=8G,node=1
+1135760|COMPLETED|0:0|00:00:13|f11r2n14|billing=4,cpu=4,gres/dcu=1,mem=8G,node=1
+1135760.batch|COMPLETED|0:0|00:00:13|f11r2n14|cpu=4,gres/dcu=1,mem=8G,node=1
+1135760.extern|COMPLETED|0:0|00:00:13|f11r2n14|billing=4,cpu=4,gres/dcu=1,mem=8G,node=1
+1135760.0|COMPLETED|0:0|00:00:08|f11r2n14|cpu=2,mem=2G,node=1
+1135760.1|COMPLETED|0:0|00:00:08|f11r2n14|cpu=2,mem=2G,node=1
+1135760.2|COMPLETED|0:0|00:00:03|f11r2n14|cpu=2,gres/dcu=1,mem=4G,node=1
+1135772|CANCELLED by 115021|0:0|00:00:00|None assigned|
+1135788|COMPLETED|0:0|00:00:05|f11r3n04|billing=4,cpu=4,gres/dcu=1,mem=8G,node=1
+1135788.batch|COMPLETED|0:0|00:00:05|f11r3n04|cpu=4,gres/dcu=1,mem=8G,node=1
+1135788.extern|COMPLETED|0:0|00:00:05|f11r3n04|billing=4,cpu=4,gres/dcu=1,mem=8G,node=1
+1135788.0|COMPLETED|0:0|00:00:02|f11r3n04|cpu=2,mem=2G,node=1
+1135788.1|COMPLETED|0:0|00:00:02|f11r3n04|cpu=2,gres/dcu=1,mem=4G,node=1
+2e0cde1b25896b7a31b2ff0e47dce0148fbff7dcaa0040a9b571b97944277b28  cpu_task.py
+c218d53f4e737ecf6e46bd3545b7b605dbe913ede2dba175170858bb2bbf4299  hip_smoke.cpp
+8db486e9541f269ef4eba95ddf85e273817255d3afa1ec2a57d24fbc7a08c54d  mpi_smoke.c
+bffede409089c2a98a51c1f1bcda46460f63c8a482d1f77ed258f2b1ae9d77b0  slurm_step_probe_v1.sbatch
+15f78cb990960ddbfeef0eca77c4e54c6e9a80eca8d98e54a6b610eda3671e0d  slurm_step_probe.sbatch
+29663f512ef645d5e337ace096a461925f94bae7b799570313d5f482b8909bc9  mpi_probe_with_dcu.sbatch

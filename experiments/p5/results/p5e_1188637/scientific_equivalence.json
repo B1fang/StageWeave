@@ -1,0 +1,65 @@
+{
+  "candidate_and_inputs_equal": true,
+  "exact_artifacts": {
+    "iter.000000/02.fp/candidate.shuffled.000.out": true,
+    "iter.000000/02.fp/candidate.shuffled.001.out": true,
+    "iter.000000/02.fp/task.000.000000/STRU": true,
+    "iter.000000/02.fp/task.001.000000/STRU": true,
+    "record.dpgen": true
+  },
+  "labels": {
+    "iter.000000/02.fp/data.000/energy.raw": {
+      "allclose_1e-8": true,
+      "max_abs_error": 0.0,
+      "shape_equal": true
+    },
+    "iter.000000/02.fp/data.000/force.raw": {
+      "allclose_1e-8": true,
+      "max_abs_error": 1.000000082740371e-10,
+      "shape_equal": true
+    },
+    "iter.000000/02.fp/data.000/virial.raw": {
+      "allclose_1e-8": true,
+      "max_abs_error": 9.992007221626409e-12,
+      "shape_equal": true
+    },
+    "iter.000000/02.fp/data.001/energy.raw": {
+      "allclose_1e-8": true,
+      "max_abs_error": 0.0,
+      "shape_equal": true
+    },
+    "iter.000000/02.fp/data.001/force.raw": {
+      "allclose_1e-8": true,
+      "max_abs_error": 0.0,
+      "shape_equal": true
+    },
+    "iter.000000/02.fp/data.001/virial.raw": {
+      "allclose_1e-8": true,
+      "max_abs_error": 1.7541523789077473e-11,
+      "shape_equal": true
+    }
+  },
+  "labels_within_tolerance": true,
+  "numpy_rng_equal": true,
+  "python_rng_exact": false,
+  "rng": {
+    "rng.after_fp.pkl": {
+      "numpy_state_equal": true,
+      "python_index_native": 2,
+      "python_index_stageweave": 17,
+      "python_mt_vector_equal": true
+    },
+    "rng.after_md.pkl": {
+      "numpy_state_equal": true,
+      "python_index_native": 5,
+      "python_index_stageweave": 5,
+      "python_mt_vector_equal": true
+    },
+    "rng.final.pkl": {
+      "numpy_state_equal": true,
+      "python_index_native": 2,
+      "python_index_stageweave": 17,
+      "python_mt_vector_equal": true
+    }
+  }
+}

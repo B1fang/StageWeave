@@ -1,0 +1,2 @@
+perf_event_paranoid=1
+/usr/bin/perf

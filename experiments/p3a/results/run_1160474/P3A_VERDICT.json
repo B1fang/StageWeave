@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "T1": true,
+  "T2": true,
+  "T3": true,
+  "unique_stageweave_job_steps": [
+    "1160474.0",
+    "1160474.3",
+    "1160474.2",
+    "1160474.1",
+    "1160474.14",
+    "1160474.13",
+    "1160474.15",
+    "1160474.11",
+    "1160474.12",
+    "1160474.10"
+  ],
+  "actual_compute_overlap_s": 63.507933378219604,
+  "label_comparisons": [
+    {
+      "task": "task.000.000000",
+      "max_abs_differences": {
+        "coords": 0.0,
+        "cells": 0.0,
+        "energies": 0.0,
+        "forces": 0.0,
+        "virials": 0.0
+      }
+    },
+    {
+      "task": "task.001.000000",
+      "max_abs_differences": {
+        "coords": 0.0,
+        "cells": 0.0,
+        "energies": 0.0,
+        "forces": 0.0,
+        "virials": 0.0
+      }
+    }
+  ],
+  "candidate_reports_identical": true,
+  "training_inputs_identical": true,
+  "rng_states_identical": true,
+  "record_identical": true,
+  "same_system_multiple_md_gate_verified": true,
+  "dynamic_registration_after_scope_completion": true
+}

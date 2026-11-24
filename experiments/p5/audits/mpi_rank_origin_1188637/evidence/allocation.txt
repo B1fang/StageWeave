@@ -1,0 +1,32 @@
+JobId=1188637 JobName=stageweave_p5e
+   UserId=scnethpc26111(115021) GroupId=scnethpc26111(115021) MCS_label=N/A
+   Priority=1116 Nice=0 Account=scnethpc26111 QOS=user_scnethpc26111
+   JobState=RUNNING Reason=None Dependency=(null)
+   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:02:09 TimeLimit=02:00:00 TimeMin=N/A
+   SubmitTime=2026-11-22T00:24:21 EligibleTime=2026-11-22T00:24:21
+   AccrueTime=2026-11-22T00:24:21
+   StartTime=2026-11-22T00:24:23 EndTime=2026-11-22T02:24:23 Deadline=N/A
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-11-22T00:24:23 Scheduler=Main
+   Partition=hx1hdnormal01 AllocNode:Sid=zz-login02:1386292
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList=f13r2n20,f13r3n01
+   BatchHost=f13r2n20
+   StepMgrEnabled=Yes
+   NumNodes=2 NumCPUs=16 NumTasks=2 CPUs/Task=8 ReqB:S:C:T=0:0:*:*
+   ReqTRES=cpu=16,mem=40G,node=2,billing=16,gres/dcu=2
+   AllocTRES=cpu=16,mem=40G,node=2,billing=16,gres/dcu=2
+   Socks/Node=* NtasksPerN:B:S:C=1:0:*:* CoreSpec=*
+   MinCPUsNode=8 MinMemoryNode=20G MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null)
+   Command=/public/home/scnethpc26111/stageweave_p5/scripts/p5_e_dpgen.sbatch
+   WorkDir=/public/home/scnethpc26111/stageweave_p5
+   StdErr=/public/home/scnethpc26111/stageweave_p5/p5e_1188637.err
+   StdIn=/dev/null
+   StdOut=/public/home/scnethpc26111/stageweave_p5/p5e_1188637.out
+   GresEnforceBind=Yes
+   TresPerNode=gres/dcu:1
+   TresPerTask=cpu=8
+   
+

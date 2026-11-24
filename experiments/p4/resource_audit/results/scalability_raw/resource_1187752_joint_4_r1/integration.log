@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/public/home/scnethpc26111/stageweave_resource/stageweave_p4/scripts/integration_p4.py", line 290, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "/public/home/scnethpc26111/stageweave_resource/stageweave_p4/scripts/integration_p4.py", line 286, in main
+    prepare(ref,native=True); run_native(ref)
+                              ^^^^^^^^^^^^^^^
+  File "/public/home/scnethpc26111/stageweave_resource/stageweave_p4/scripts/integration_p4.py", line 280, in run_native
+    out=case/name; op(case,mode,state,out); state=out
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/public/home/scnethpc26111/stageweave_resource/stageweave_p4/scripts/integration_p4.py", line 40, in op
+    subprocess.run(args,cwd=case,stdout=log,stderr=subprocess.STDOUT,check=True)
+  File "/usr/local/python3.12/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/local/python3.12/bin/python3', '/public/home/scnethpc26111/stageweave_resource/stageweave_p4/scripts/control.py', 'train', '/public/home/scnethpc26111/stageweave_resource/results/resource_1187752_joint_4_r1/native_reference/config.json', '/public/home/scnethpc26111/stageweave_resource/results/resource_1187752_joint_4_r1/native_reference/rng.after_make_train.pkl', '/public/home/scnethpc26111/stageweave_resource/results/resource_1187752_joint_4_r1/native_reference/rng.after_train.pkl']' returned non-zero exit status 1.

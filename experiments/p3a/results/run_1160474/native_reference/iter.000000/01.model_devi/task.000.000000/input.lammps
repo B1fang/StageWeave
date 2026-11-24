@@ -1,0 +1,31 @@
+variable        NSTEPS          equal 1200
+variable        THERMO_FREQ     equal 200
+variable        DUMP_FREQ       equal 200
+variable        TEMP            equal 20.000000
+variable        PRES            equal -1.000000
+variable        TAU_T           equal 0.100000
+variable        TAU_P           equal 0.500000
+
+units           metal
+boundary        p p p
+atom_style      atomic
+
+neighbor        1.0 bin
+
+box          tilt large
+if "${restart} > 0" then "read_restart dpgen.restart.*" else "read_data conf.lmp"
+change_box   all triclinic
+mass            1 28.085500
+pair_style      deepmd ../graph.000.pth ../graph.001.pth  out_freq ${THERMO_FREQ} out_file model_devi.out 
+pair_coeff      * * Si
+
+thermo_style    custom step temp pe ke etotal press vol lx ly lz xy xz yz
+thermo          ${THERMO_FREQ}
+dump            1 all custom ${DUMP_FREQ} traj/*.lammpstrj id type x y z fx fy fz
+restart         10000 dpgen.restart
+
+if "${restart} == 0" then "velocity        all create ${TEMP} 900911"
+fix             1 all nve
+
+timestep        0.000010
+run             ${NSTEPS} upto

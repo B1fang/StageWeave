@@ -1,0 +1,8 @@
+../hip_smoke.cpp:4:48: warning: void function is missing a return statement [-Wreturn-type]
+__global__ void write_value(int *p) { *p = 42; }
+                                               ^
+1 warning generated when compiling for gfx936.
+../hip_smoke.cpp:4:48: warning: void function is missing a return statement [-Wreturn-type]
+__global__ void write_value(int *p) { *p = 42; }
+                                               ^
+1 warning generated when compiling for host.

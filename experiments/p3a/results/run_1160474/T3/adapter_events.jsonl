@@ -1,0 +1,20 @@
+{"time": 1795005674.5047383, "kind": "operation_start", "mode": "plan_md"}
+{"time": 1795005679.532443, "kind": "operation_complete", "mode": "plan_md"}
+{"time": 1795005679.534248, "kind": "operation_start", "mode": "capture_md"}
+{"time": 1795005684.5449386, "kind": "operation_complete", "mode": "capture_md"}
+{"time": 1795005744.6298935, "kind": "manager_event", "sequence": 1, "event": "task_succeeded", "subject": "iter0.md.task.000.000001"}
+{"time": 1795005745.3991086, "kind": "manager_event", "sequence": 2, "event": "task_succeeded", "subject": "iter0.md.task.000.000000"}
+{"time": 1795005745.4004214, "kind": "manager_event", "sequence": 3, "event": "scope_completed", "subject": "iter0.md.system0"}
+{"time": 1795005755.9261172, "kind": "fp_registered", "system": 0, "tasks": ["iter0.fp.task.000.000000"]}
+{"time": 1795005851.4128022, "kind": "manager_event", "sequence": 5, "event": "task_succeeded", "subject": "iter0.fp.task.000.000000"}
+{"time": 1795005851.4142244, "kind": "manager_event", "sequence": 7, "event": "scope_completed", "subject": "iter0.fp.system0"}
+{"time": 1795005929.753511, "kind": "manager_event", "sequence": 8, "event": "task_succeeded", "subject": "iter0.md.task.001.000000"}
+{"time": 1795005942.9055836, "kind": "manager_event", "sequence": 11, "event": "task_succeeded", "subject": "iter0.md.task.001.000001"}
+{"time": 1795005942.9069474, "kind": "manager_event", "sequence": 13, "event": "scope_completed", "subject": "iter0.md.system1"}
+{"time": 1795005954.7399492, "kind": "fp_registered", "system": 1, "tasks": ["iter0.fp.task.001.000000"]}
+{"time": 1795005999.0711162, "kind": "manager_event", "sequence": 18, "event": "task_succeeded", "subject": "iter0.fp.task.001.000000"}
+{"time": 1795005999.0726733, "kind": "manager_event", "sequence": 22, "event": "scope_completed", "subject": "iter0.fp.system1"}
+{"time": 1795005999.464789, "kind": "operation_start", "mode": "plan_fp"}
+{"time": 1795006004.341444, "kind": "operation_complete", "mode": "plan_fp"}
+{"time": 1795006004.357029, "kind": "operation_start", "mode": "finalize"}
+{"time": 1795006009.4887154, "kind": "operation_complete", "mode": "finalize"}

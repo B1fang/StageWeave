@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "completed_stages": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      0,
+      5
+    ],
+    [
+      0,
+      6
+    ],
+    [
+      0,
+      7
+    ],
+    [
+      0,
+      8
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "new_fp_frames": [
+    1
+  ],
+  "models": [
+    "iter.000000/00.train/graph.000.pb",
+    "iter.000000/00.train/graph.001.pb"
+  ],
+  "next_training_systems": [
+    "../data.init/initial",
+    "../data.iters/iter.000000/02.fp/data.000"
+  ]
+}

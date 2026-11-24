@@ -1,0 +1,104 @@
+[
+  {
+    "id": "iter0.train.000",
+    "scope": "iter0.train",
+    "command": "/bin/sh -c '{ if [ ! -f model.ckpt.pt ]; then bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh train --pt train input.json; else bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh train --pt train input.json --restart model.ckpt; fi }'&&bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh train --pt freeze",
+    "cwd": "/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/iter.000000/00.train/000",
+    "outlog": "train.log",
+    "errlog": "train.log",
+    "contract": {
+      "forward_files": [
+        "input.json"
+      ],
+      "backward_files": [
+        "lcurve.out",
+        "train.log",
+        "checkpoint",
+        "frozen_model.pth",
+        "model.ckpt.pt"
+      ],
+      "forward_common_files": [
+        "data.init/initial/type.raw",
+        "data.init/initial/type_map.raw",
+        "data.init/initial/set.000"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/iter.000000/00.train",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 8,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 1,
+        "memory_size": 20
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/dispatcher/train"
+      },
+      "group_size": 1
+    },
+    "nodes": 1,
+    "ranks_per_node": 1,
+    "cpus_per_rank": 1,
+    "memory_per_node_mib": 0,
+    "dcus_per_node": 0,
+    "launcher": "shell",
+    "distributed": false,
+    "total_cpus": 0,
+    "total_memory_mib": 0,
+    "total_dcus": 0
+  },
+  {
+    "id": "iter0.train.001",
+    "scope": "iter0.train",
+    "command": "/bin/sh -c '{ if [ ! -f model.ckpt.pt ]; then bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh train --pt train input.json; else bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh train --pt train input.json --restart model.ckpt; fi }'&&bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p5/scripts/task_exec_p4.sh train --pt freeze",
+    "cwd": "/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/iter.000000/00.train/001",
+    "outlog": "train.log",
+    "errlog": "train.log",
+    "contract": {
+      "forward_files": [
+        "input.json"
+      ],
+      "backward_files": [
+        "lcurve.out",
+        "train.log",
+        "checkpoint",
+        "frozen_model.pth",
+        "model.ckpt.pt"
+      ],
+      "forward_common_files": [
+        "data.init/initial/type.raw",
+        "data.init/initial/type_map.raw",
+        "data.init/initial/set.000"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/iter.000000/00.train",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 8,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 1,
+        "memory_size": 20
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p5/results/p5e_1188637/stageweave/dispatcher/train"
+      },
+      "group_size": 1
+    },
+    "nodes": 1,
+    "ranks_per_node": 1,
+    "cpus_per_rank": 1,
+    "memory_per_node_mib": 0,
+    "dcus_per_node": 0,
+    "launcher": "shell",
+    "distributed": false,
+    "total_cpus": 0,
+    "total_memory_mib": 0,
+    "total_dcus": 0
+  }
+]

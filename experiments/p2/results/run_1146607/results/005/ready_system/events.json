@@ -1,0 +1,129 @@
+[
+  {
+    "time": 1794912233.3631244,
+    "event": "launch",
+    "mode": "plan_md",
+    "cwd": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/005/ready_system"
+  },
+  {
+    "time": 1794912238.209313,
+    "event": "complete",
+    "mode": "plan_md",
+    "cwd": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/005/ready_system",
+    "exit_code": 0
+  },
+  {
+    "time": 1794912238.3008716,
+    "event": "launch",
+    "mode": "md",
+    "cwd": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/005/ready_system/system_views/000"
+  },
+  {
+    "time": 1794912238.3985991,
+    "event": "launch",
+    "mode": "md",
+    "cwd": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/005/ready_system/system_views/001"
+  },
+  {
+    "time": 1794912304.8226783,
+    "event": "complete",
+    "mode": "md",
+    "cwd": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/005/ready_system/system_views/000",
+    "exit_code": 0
+  },
+  {
+    "time": 1794912304.8326294,
+    "event": "system_ready",
+    "system": 0
+  },
+  {
+    "time": 1794912304.8388255,
+    "event": "launch",
+    "mode": "select",
+    "cwd": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/005/ready_system/system_views/000"
+  },
+  {
+    "time": 1794912309.8723617,
+    "event": "complete",
+    "mode": "select",
+    "cwd": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/005/ready_system/system_views/000",
+    "exit_code": 0
+  },
+  {
+    "time": 1794912309.883964,
+    "event": "launch",
+    "mode": "fp",
+    "cwd": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/005/ready_system/system_views/000"
+  },
+  {
+    "time": 1794912455.5240123,
+    "event": "complete",
+    "mode": "md",
+    "cwd": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/005/ready_system/system_views/001",
+    "exit_code": 0
+  },
+  {
+    "time": 1794912455.532339,
+    "event": "system_ready",
+    "system": 1
+  },
+  {
+    "time": 1794912455.540068,
+    "event": "launch",
+    "mode": "select",
+    "cwd": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/005/ready_system/system_views/001"
+  },
+  {
+    "time": 1794912460.4899259,
+    "event": "complete",
+    "mode": "select",
+    "cwd": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/005/ready_system/system_views/001",
+    "exit_code": 0
+  },
+  {
+    "time": 1794912460.497344,
+    "event": "launch",
+    "mode": "fp",
+    "cwd": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/005/ready_system/system_views/001"
+  },
+  {
+    "time": 1794912460.5021212,
+    "event": "complete",
+    "mode": "fp",
+    "cwd": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/005/ready_system/system_views/000",
+    "exit_code": 0
+  },
+  {
+    "time": 1794912526.980557,
+    "event": "complete",
+    "mode": "fp",
+    "cwd": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/005/ready_system/system_views/001",
+    "exit_code": 0
+  },
+  {
+    "time": 1794912528.4010317,
+    "event": "launch",
+    "mode": "plan_fp",
+    "cwd": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/005/ready_system"
+  },
+  {
+    "time": 1794912533.2275155,
+    "event": "complete",
+    "mode": "plan_fp",
+    "cwd": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/005/ready_system",
+    "exit_code": 0
+  },
+  {
+    "time": 1794912533.2439928,
+    "event": "launch",
+    "mode": "finalize",
+    "cwd": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/005/ready_system"
+  },
+  {
+    "time": 1794912538.4726555,
+    "event": "complete",
+    "mode": "finalize",
+    "cwd": "/public/home/scnethpc26111/stageweave_p2/run_1146607/results/005/ready_system",
+    "exit_code": 0
+  }
+]

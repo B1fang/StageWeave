@@ -1,0 +1,110 @@
+LAMMPS (29 Aug 2024 - Update 2)
+Loading plugin: deepmd pair style  by Han Wang
+Loading plugin: deepspin pair style  by Duo Zhang
+Loading plugin: compute deeptensor/atom  by Han Wang
+Loading plugin: fix dplr  by Han Wang
+Loading plugin: kspace pppm/dplr  by Han Wang
+Reading data file ...
+  triclinic box = (0 0 0) to (3.8395898 3.3251823 3.135012) with tilt (1.9197949 1.9197949 1.1083941)
+WARNING: Triclinic box skew is large. LAMMPS will run inefficiently. (src/domain.cpp:221)
+  1 by 1 by 1 MPI processor grid
+  reading atoms ...
+  2 atoms
+  read_data CPU = 0.001 seconds
+Summary of lammps deepmd module ...
+  >>> Info of deepmd-kit:
+  installed to:       /tmp/sw_gpu_closure_1145823/prefix
+  source:             
+  source branch:      
+  source commit:      
+  source commit at:   
+  support model ver.: 1.1 
+  build variant:      cpu
+  build with pt lib:  torch;torch_library;/usr/local/lib/python3.10/dist-packages/torch/lib/libc10.so
+  set tf intra_op_parallelism_threads: 1
+  set tf inter_op_parallelism_threads: 1
+  >>> Info of lammps module:
+  use deepmd-kit at:  /tmp/sw_gpu_closure_1145823/prefix
+  source:             
+  source branch:      
+  source commit:      
+  source commit at:   
+  build with inc:     /usr/local/lib/python3.10/dist-packages/torch/include;/usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/api/include
+  build with lib:     /usr/local/lib/python3.10/dist-packages/torch/lib
+load model from: model.pth to gpu 0
+PyTorch profiler enabled, output file: lammps_dcu_trace_gpu0.json
+  >>> Info of model(s):
+  using   1 model(s): model.pth 
+  rcut in model:      3.5
+  ntypes in model:    1
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+W1117 16:06:04.771265 2667826 collection.cpp:1133] Warning: ROCTracer produced duplicate flow start: 12 (function operator())
+
+CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE
+
+Your simulation uses code contributions which should be cited:
+- USER-DEEPMD package:
+The log file lists these citations in BibTeX format.
+
+CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE
+
+Generated 0 of 0 mixed pair_coeff terms from geometric mixing rule
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 4.5
+  ghost atom cutoff = 4.5
+  binsize = 2.25, bins = 4 2 2
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair deepmd, perpetual
+      attributes: full, newton on
+      pair build: full/bin/atomonly
+      stencil: full/bin/3d
+      bin: standard
+Setting up Verlet run ...
+  Unit style    : metal
+  Current step  : 0
+  Time step     : 0.0001
+Per MPI rank memory allocation (min/avg/max) = 3.083 | 3.083 | 3.083 Mbytes
+   Step          Temp          PotEng         KinEng         TotEng         Press     
+         0   50            -198.96572      0.0064630072  -198.95925      1717.1672    
+         1   49.996209     -198.96572      0.0064625172  -198.95925      1717.193     
+         2   49.992351     -198.96572      0.0064620186  -198.95925      1717.2193    
+         3   49.988427     -198.96572      0.0064615114  -198.95925      1717.246     
+         4   49.984437     -198.96572      0.0064609956  -198.95925      1717.2731    
+         5   49.980381     -198.96572      0.0064604712  -198.95925      1717.3007    
+         6   49.976258     -198.96571      0.0064599383  -198.95925      1717.3288    
+         7   49.972069     -198.96571      0.0064593969  -198.95925      1717.3573    
+         8   49.967814     -198.96571      0.0064588468  -198.95925      1717.3863    
+         9   49.963492     -198.96571      0.0064582883  -198.95925      1717.4157    
+        10   49.959105     -198.96571      0.0064577211  -198.95925      1717.4456    
+Loop time of 2.69243 on 1 procs for 10 steps with 2 atoms
+
+Performance: 0.032 ns/day, 747.896 hours/ns, 3.714 timesteps/s, 7.428 atom-step/s
+66.7% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 2.6851     | 2.6851     | 2.6851     |   0.0 | 99.73
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 2.766e-05  | 2.766e-05  | 2.766e-05  |   0.0 |  0.00
+Output  | 0.00015393 | 0.00015393 | 0.00015393 |   0.0 |  0.01
+Modify  | 0.0070844  | 0.0070844  | 0.0070844  |   0.0 |  0.26
+Other   |            | 2.984e-05  |            |       |  0.00
+
+Nlocal:              2 ave           2 max           2 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:            126 ave         126 max         126 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+FullNghs:           44 ave          44 max          44 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 44
+Ave neighs/atom = 22
+Neighbor list builds = 0
+Dangerous builds = 0
+PyTorch profiler result saved to lammps_dcu_trace_gpu0.json
+Total wall time: 0:00:44

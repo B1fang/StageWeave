@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/public/home/scnethpc26111/stageweave_p2/scripts/validate_e3.py", line 32, in <module>
+    x=(t/'input.json').read_text().replace(str(a),'<CASE>');y=(b/'iter.000001/00.train'/t.name/'input.json').read_text().replace(str(b),'<CASE>');assert json.loads(x)==json.loads(y),str(t)
+                                                                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: /public/home/scnethpc26111/stageweave_p2/run_1146607/results/005/native_barrier/iter.000001/00.train/001

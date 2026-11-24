@@ -1,0 +1,37 @@
+crw-rw-rw- 1 root  998 508, 0 Oct 14 01:32 /dev/kfd
+crw-rw-rw- 1 root  998 507, 0 Oct 14 01:32 /dev/mkfd
+
+/dev/dri:
+total 0
+drwxr-xr-x 2 root root      380 Oct 14 01:32 by-path
+crw-rw---- 1 root irc  226,   0 Oct 13 23:48 card0
+crw-rw---- 1 root irc  226,   1 Oct 14 01:32 card1
+crw-rw---- 1 root irc  226,   2 Oct 14 01:32 card2
+crw-rw---- 1 root irc  226,   3 Oct 14 01:32 card3
+crw-rw---- 1 root irc  226,   4 Oct 14 01:32 card4
+crw-rw---- 1 root irc  226,   5 Oct 14 01:32 card5
+crw-rw---- 1 root irc  226,   6 Oct 14 01:32 card6
+crw-rw---- 1 root irc  226,   7 Oct 14 01:32 card7
+crw-rw---- 1 root irc  226,   8 Oct 14 01:32 card8
+crw-rw-rw- 1 root  998 226, 128 Oct 14 01:32 renderD128
+crw-rw-rw- 1 root  998 226, 129 Oct 14 01:32 renderD129
+crw-rw-rw- 1 root  998 226, 130 Oct 14 01:32 renderD130
+crw-rw-rw- 1 root  998 226, 131 Oct 14 01:32 renderD131
+crw-rw-rw- 1 root  998 226, 132 Oct 14 01:32 renderD132
+crw-rw-rw- 1 root  998 226, 133 Oct 14 01:32 renderD133
+crw-rw-rw- 1 root  998 226, 134 Oct 14 01:32 renderD134
+crw-rw-rw- 1 root  998 226, 135 Oct 14 01:32 renderD135
+13:memory:/slurm/uid_115021/job_1145704/step_1/task_0
+12:ioasids:/
+11:freezer:/slurm/uid_115021/job_1145704/step_1
+10:net_cls,net_prio:/
+9:hugetlb:/
+8:cpuset:/slurm/uid_115021/job_1145704/step_1
+7:pids:/system.slice/slurmd.service
+6:cpu,cpuacct:/slurm/uid_115021/job_1145704/step_1/task_0
+5:blkio:/system.slice/slurmd.service
+4:rdma:/
+3:perf_event:/
+2:devices:/slurm/uid_115021/job_1145704/step_1/task_0
+1:name=systemd:/system.slice/slurmd.service
+{"torch": "2.9.0", "hip": "6.3.26024", "available": true, "count": 1, "visible_env": {"HIP_VISIBLE_DEVICES": "0", "ROCR_VISIBLE_DEVICES": "0", "CUDA_VISIBLE_DEVICES": "0"}}

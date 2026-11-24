@@ -1,0 +1,6 @@
+{
+  "pass_cpu": true,
+  "overlap_seconds": 8.000063827,
+  "disjoint": true,
+  "same_host_allocation": true
+}

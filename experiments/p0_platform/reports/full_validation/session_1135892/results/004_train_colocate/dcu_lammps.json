@@ -1,0 +1,25 @@
+{
+  "host": "f11r2n19",
+  "affinity": [
+    50,
+    51
+  ],
+  "job": "1135892",
+  "step": "10",
+  "command": [
+    "/public/home/scnethpc26111/lammps-bw-20261015/build/lmp",
+    "-sf",
+    "gpu",
+    "-pk",
+    "gpu",
+    "1",
+    "-in",
+    "/public/home/scnethpc26111/stageweave-p0-20261116/colocated_gpu.in",
+    "-log",
+    "gpu_lammps.log"
+  ],
+  "start_ns": 2907313085471030,
+  "cgroup": "13:memory:/slurm/uid_115021/job_1135892/step_10/task_0\n12:ioasids:/\n11:freezer:/slurm/uid_115021/job_1135892/step_10\n10:net_cls,net_prio:/\n9:hugetlb:/\n8:cpuset:/slurm/uid_115021/job_1135892/step_10\n7:pids:/system.slice/slurmd.service\n6:cpu,cpuacct:/slurm/uid_115021/job_1135892/step_10/task_0\n5:blkio:/system.slice/slurmd.service\n4:rdma:/\n3:perf_event:/\n2:devices:/slurm/uid_115021/job_1135892/step_10/task_0\n1:name=systemd:/system.slice/slurmd.service\n",
+  "exit": 0,
+  "end_ns": 2907319504256298
+}

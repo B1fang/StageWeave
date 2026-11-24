@@ -1,0 +1,19 @@
+{
+  "host": "f11r2n19",
+  "affinity": [
+    48,
+    49
+  ],
+  "job": "1135892",
+  "step": "9",
+  "command": [
+    "dp",
+    "--tf",
+    "train",
+    "input.json"
+  ],
+  "start_ns": 2907312204448828,
+  "cgroup": "13:memory:/slurm/uid_115021/job_1135892/step_9/task_0\n12:ioasids:/\n11:freezer:/slurm/uid_115021/job_1135892/step_9\n10:net_cls,net_prio:/\n9:hugetlb:/\n8:cpuset:/slurm/uid_115021/job_1135892/step_9\n7:pids:/system.slice/slurmd.service\n6:cpu,cpuacct:/slurm/uid_115021/job_1135892/step_9/task_0\n5:blkio:/system.slice/slurmd.service\n4:rdma:/\n3:perf_event:/\n2:devices:/slurm/uid_115021/job_1135892/step_9/task_0\n1:name=systemd:/system.slice/slurmd.service\n",
+  "exit": 0,
+  "end_ns": 2907329542274471
+}

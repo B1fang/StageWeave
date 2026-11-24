@@ -1,0 +1,6 @@
+{"time": 1795005044.7220376, "kind": "operation_start", "mode": "plan_md"}
+{"time": 1795005049.7294297, "kind": "operation_complete", "mode": "plan_md"}
+{"time": 1795005049.73122, "kind": "operation_start", "mode": "capture_md"}
+{"time": 1795005054.675994, "kind": "operation_complete", "mode": "capture_md"}
+{"time": 1795005115.4017289, "kind": "manager_event", "sequence": 1, "event": "task_succeeded", "subject": "iter0.md.task.000.000000"}
+{"time": 1795005115.4042883, "kind": "manager_event", "sequence": 2, "event": "scope_completed", "subject": "iter0.md.system0"}

@@ -1,0 +1,166 @@
+INFO:    Converting SIF file to temporary sandbox...
+{
+  "uid": 115021,
+  "gid": 115021,
+  "groups": [
+    65534,
+    115021
+  ],
+  "environment": {
+    "HYDMI_LIB": "/opt/hyhal/lib/libhydmi.so",
+    "ROCR_VISIBLE_DEVICES": "0",
+    "HIP_VISIBLE_DEVICES": "0",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "LD_LIBRARY_PATH": "/opt/hyhal/lib:/opt/hyhal/lib64:/opt/hyhal/rocm_smi/lib:/opt/hyhal/hydm/lib:/opt/dtk/.hyhal/lib:/opt/dtk/.hyhal/lib64:/opt/dtk/.hyhal/rocm_smi/lib:/opt/dtk/.hyhal/hydm/lib:/opt/dtk/.hyhal/NanoLog/lib:/opt/ucx/lib:/opt/dtk/dcc/gcvm/lib:/opt/dtk/hip/lib:/opt/dtk/llvm/lib:/opt/dtk/lib:/opt/dtk/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/opt/dtk/dushmem/lib:/opt/dtk/opencl/lib:/opt/mpi/lib:/opt/hwloc/lib"
+  },
+  "devices": {
+    "/dev/null": "open OK",
+    "/dev/zero": "open OK",
+    "/dev/random": "open OK",
+    "/dev/urandom": "open OK",
+    "/dev/kfd": "open OK",
+    "/dev/mkfd": "open OK",
+    "/dev/dri/renderD128": {
+      "errno": 1,
+      "error": "[Errno 1] Operation not permitted: '/dev/dri/renderD128'"
+    },
+    "/dev/dri/renderD129": {
+      "errno": 1,
+      "error": "[Errno 1] Operation not permitted: '/dev/dri/renderD129'"
+    },
+    "/dev/dri/renderD130": {
+      "errno": 1,
+      "error": "[Errno 1] Operation not permitted: '/dev/dri/renderD130'"
+    },
+    "/dev/dri/renderD131": {
+      "errno": 1,
+      "error": "[Errno 1] Operation not permitted: '/dev/dri/renderD131'"
+    },
+    "/dev/dri/renderD132": "open OK",
+    "/dev/dri/renderD133": {
+      "errno": 1,
+      "error": "[Errno 1] Operation not permitted: '/dev/dri/renderD133'"
+    },
+    "/dev/dri/renderD134": {
+      "errno": 1,
+      "error": "[Errno 1] Operation not permitted: '/dev/dri/renderD134'"
+    },
+    "/dev/dri/renderD135": {
+      "errno": 1,
+      "error": "[Errno 1] Operation not permitted: '/dev/dri/renderD135'"
+    }
+  },
+  "hip": {
+    "status": 0,
+    "count": 1,
+    "error": "no error"
+  }
+}
+loaded GPU libraries:
+7f5beb200000-7f5beb251000 r-xp 00000000 103:04 4194603                   /opt/hyhal/lib/libhydmi.so.1.5
+7f5beb251000-7f5beb451000 ---p 00051000 103:04 4194603                   /opt/hyhal/lib/libhydmi.so.1.5
+7f5beb451000-7f5beb452000 r--p 00051000 103:04 4194603                   /opt/hyhal/lib/libhydmi.so.1.5
+7f5beb452000-7f5beb453000 rw-p 00052000 103:04 4194603                   /opt/hyhal/lib/libhydmi.so.1.5
+7f5bebe00000-7f5bec04f000 r-xp 00000000 103:04 4194598                   /opt/hyhal/lib/libhsa-runtime64.so.1.11.0
+7f5bec04f000-7f5bec24e000 ---p 0024f000 103:04 4194598                   /opt/hyhal/lib/libhsa-runtime64.so.1.11.0
+7f5bec24e000-7f5bec258000 r--p 0024e000 103:04 4194598                   /opt/hyhal/lib/libhsa-runtime64.so.1.11.0
+7f5bec258000-7f5bec2e2000 rw-p 00258000 103:04 4194598                   /opt/hyhal/lib/libhsa-runtime64.so.1.11.0
+7f5bf5e00000-7f5bf5e30000 r--p 00000000 103:04 16919985                  /opt/dtk-26.04/hip/lib/libgalaxyhip.so.5.2.26045.2036-6492a726
+7f5bf5e30000-7f5bf66df000 r-xp 00030000 103:04 16919985                  /opt/dtk-26.04/hip/lib/libgalaxyhip.so.5.2.26045.2036-6492a726
+7f5bf66df000-7f5bf69a0000 r--p 008df000 103:04 16919985                  /opt/dtk-26.04/hip/lib/libgalaxyhip.so.5.2.26045.2036-6492a726
+7f5bf69a0000-7f5bf69a1000 ---p 00ba0000 103:04 16919985                  /opt/dtk-26.04/hip/lib/libgalaxyhip.so.5.2.26045.2036-6492a726
+7f5bf69a1000-7f5bf69ab000 r--p 00ba0000 103:04 16919985                  /opt/dtk-26.04/hip/lib/libgalaxyhip.so.5.2.26045.2036-6492a726
+7f5bf69ab000-7f5bf69be000 rw-p 00baa000 103:04 16919985                  /opt/dtk-26.04/hip/lib/libgalaxyhip.so.5.2.26045.2036-6492a726
+stat /dev/kfd 0o20666 65534 65534 508 0
+stat /dev/mkfd 0o20666 65534 65534 507 0
+stat /dev/dri/renderD128 0o20666 65534 65534 226 128
+/proc/self/status
+Uid:	115021	115021	115021	115021
+Gid:	115021	115021	115021	115021
+Groups:	65534 115021
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	000001c000000000
+CapAmb:	0000000000000000
+NoNewPrivs:	1
+Seccomp:	0
+Seccomp_filters:	0
+/proc/self/uid_map
+    115021     115021          1
+/proc/self/gid_map
+    115021     115021          1
+/proc/self/cgroup
+13:memory:/slurm/uid_115021/job_1145679/step_3/task_0
+12:ioasids:/
+11:freezer:/slurm/uid_115021/job_1145679/step_3
+10:net_cls,net_prio:/
+9:hugetlb:/
+8:cpuset:/slurm/uid_115021/job_1145679/step_3
+7:pids:/system.slice/slurmd.service
+6:cpu,cpuacct:/slurm/uid_115021/job_1145679/step_3/task_0
+5:blkio:/system.slice/slurmd.service
+4:rdma:/
+3:perf_event:/
+2:devices:/slurm/uid_115021/job_1145679/step_3/task_0
+1:name=systemd:/system.slice/slurmd.service
+device mount flags
+1023 1022 259:4 /tmp/rootfs-756889901/root/public/opendas /public/opendas ro,nosuid,nodev,relatime master:427 - ext4 /dev/nvme1n1p3 rw
+1024 1022 259:4 /tmp/rootfs-756889901/root/var/backups /var/backups ro,nosuid,nodev,relatime master:428 - ext4 /dev/nvme1n1p3 rw
+1025 1022 259:4 /tmp/rootfs-756889901/root/var/cache /var/cache ro,nosuid,nodev,relatime master:429 - ext4 /dev/nvme1n1p3 rw
+1026 1022 259:4 /tmp/rootfs-756889901/root/var/lib /var/lib ro,nosuid,nodev,relatime master:430 - ext4 /dev/nvme1n1p3 rw
+1027 1022 259:4 /tmp/rootfs-756889901/root/var/local /var/local ro,nosuid,nodev,relatime master:431 - ext4 /dev/nvme1n1p3 rw
+1028 1022 259:4 /tmp/rootfs-756889901/root/var/mail /var/mail ro,nosuid,nodev,relatime master:432 - ext4 /dev/nvme1n1p3 rw
+1029 1022 259:4 /tmp/rootfs-756889901/root/var/opt /var/opt ro,nosuid,nodev,relatime master:433 - ext4 /dev/nvme1n1p3 rw
+1030 1022 259:4 /tmp/rootfs-756889901/root/var/spool /var/spool ro,nosuid,nodev,relatime master:434 - ext4 /dev/nvme1n1p3 rw
+1031 1022 259:4 /tmp/rootfs-756889901/root/var/tmp /var/tmp ro,nosuid,nodev,relatime master:435 - ext4 /dev/nvme1n1p3 rw
+1032 1022 259:4 /tmp/rootfs-756889901/root/var/log/alternatives.log /var/log/alternatives.log ro,nosuid,nodev,relatime master:436 - ext4 /dev/nvme1n1p3 rw
+1033 1022 259:4 /tmp/rootfs-756889901/root/var/log/apt /var/log/apt ro,nosuid,nodev,relatime master:437 - ext4 /dev/nvme1n1p3 rw
+1034 1022 259:4 /tmp/rootfs-756889901/root/var/log/bootstrap.log /var/log/bootstrap.log ro,nosuid,nodev,relatime master:438 - ext4 /dev/nvme1n1p3 rw
+1035 1022 259:4 /tmp/rootfs-756889901/root/var/log/btmp /var/log/btmp ro,nosuid,nodev,relatime master:439 - ext4 /dev/nvme1n1p3 rw
+1036 1022 259:4 /tmp/rootfs-756889901/root/var/log/dpkg.log /var/log/dpkg.log ro,nosuid,nodev,relatime master:440 - ext4 /dev/nvme1n1p3 rw
+1037 1022 259:4 /tmp/rootfs-756889901/root/var/log/faillog /var/log/faillog ro,nosuid,nodev,relatime master:441 - ext4 /dev/nvme1n1p3 rw
+1038 1022 259:4 /tmp/rootfs-756889901/root/var/log/fontconfig.log /var/log/fontconfig.log ro,nosuid,nodev,relatime master:442 - ext4 /dev/nvme1n1p3 rw
+1039 1022 259:4 /tmp/rootfs-756889901/root/var/log/journal /var/log/journal ro,nosuid,nodev,relatime master:443 - ext4 /dev/nvme1n1p3 rw
+1040 1022 259:4 /tmp/rootfs-756889901/root/var/log/lastlog /var/log/lastlog ro,nosuid,nodev,relatime master:444 - ext4 /dev/nvme1n1p3 rw
+1041 1022 259:4 /tmp/rootfs-756889901/root/var/log/private /var/log/private ro,nosuid,nodev,relatime master:445 - ext4 /dev/nvme1n1p3 rw
+1042 1022 259:4 /tmp/rootfs-756889901/root/var/log/wtmp /var/log/wtmp ro,nosuid,nodev,relatime master:446 - ext4 /dev/nvme1n1p3 rw
+1043 1022 259:4 /tmp/rootfs-756889901/root/.package-cache-mutate /.package-cache-mutate ro,nosuid,nodev,relatime master:447 - ext4 /dev/nvme1n1p3 rw
+1044 1022 259:4 /tmp/rootfs-756889901/root/boot /boot ro,nosuid,nodev,relatime master:448 - ext4 /dev/nvme1n1p3 rw
+1045 1022 259:4 /tmp/rootfs-756889901/root/dev /dev ro,nosuid,nodev,relatime master:449 - ext4 /dev/nvme1n1p3 rw
+1046 1022 259:4 /tmp/rootfs-756889901/root/etc /etc ro,nosuid,nodev,relatime master:450 - ext4 /dev/nvme1n1p3 rw
+1047 1022 259:4 /tmp/rootfs-756889901/root/home /home ro,nosuid,nodev,relatime master:451 - ext4 /dev/nvme1n1p3 rw
+1048 1022 259:4 /tmp/rootfs-756889901/root/media /media ro,nosuid,nodev,relatime master:452 - ext4 /dev/nvme1n1p3 rw
+1049 1022 259:4 /tmp/rootfs-756889901/root/mnt /mnt ro,nosuid,nodev,relatime master:453 - ext4 /dev/nvme1n1p3 rw
+1050 1022 259:4 /tmp/rootfs-756889901/root/opt /opt ro,nosuid,nodev,relatime master:454 - ext4 /dev/nvme1n1p3 rw
+1051 1022 259:4 /tmp/rootfs-756889901/root/proc /proc ro,nosuid,nodev,relatime master:455 - ext4 /dev/nvme1n1p3 rw
+1052 1022 259:4 /tmp/rootfs-756889901/root/root /root ro,nosuid,nodev,relatime master:456 - ext4 /dev/nvme1n1p3 rw
+1053 1022 259:4 /tmp/rootfs-756889901/root/run /run ro,nosuid,nodev,relatime master:457 - ext4 /dev/nvme1n1p3 rw
+1054 1022 259:4 /tmp/rootfs-756889901/root/srv /srv ro,nosuid,nodev,relatime master:458 - ext4 /dev/nvme1n1p3 rw
+1055 1022 259:4 /tmp/rootfs-756889901/root/sys /sys ro,nosuid,nodev,relatime master:459 - ext4 /dev/nvme1n1p3 rw
+1056 1022 259:4 /tmp/rootfs-756889901/root/tmp /tmp ro,nosuid,nodev,relatime master:460 - ext4 /dev/nvme1n1p3 rw
+1057 1022 259:4 /tmp/rootfs-756889901/root/tmprm /tmprm ro,nosuid,nodev,relatime master:461 - ext4 /dev/nvme1n1p3 rw
+1058 1022 259:4 /tmp/rootfs-756889901/root/usr /usr ro,nosuid,nodev,relatime master:462 - ext4 /dev/nvme1n1p3 rw
+1059 1022 259:4 /tmp/rootfs-756889901/root/workspace /workspace ro,nosuid,nodev,relatime master:463 - ext4 /dev/nvme1n1p3 rw
+1098 1045 0:5 / /dev rw,nosuid master:407 - devtmpfs devtmpfs rw,size=528033384k,nr_inodes=132008346,mode=755
+1099 1098 0:23 / /dev/shm rw,nosuid,nodev master:408 - tmpfs tmpfs rw
+1100 1098 0:24 / /dev/pts rw,nosuid,noexec,relatime master:409 - devpts devpts rw,gid=5,mode=620,ptmxmode=000
+1101 1098 0:19 / /dev/mqueue rw,relatime master:410 - mqueue mqueue rw
+1102 1098 0:44 / /dev/hugepages rw,relatime master:411 - hugetlbfs hugetlbfs rw,pagesize=2M
+1103 1058 259:4 /usr/share/zoneinfo/Asia/Shanghai /usr/share/zoneinfo/Etc/UTC rw,nosuid,nodev,relatime master:335 - ext4 /dev/nvme1n1p3 rw
+1104 1046 259:4 /etc/hosts /etc/hosts rw,nosuid,nodev,relatime master:335 - ext4 /dev/nvme1n1p3 rw
+1112 1110 0:30 / /sys/fs/cgroup/devices rw,nosuid,nodev,noexec,relatime master:340 - cgroup cgroup rw,devices
+1132 1056 259:4 /tmp /tmp rw,nosuid,nodev,relatime master:335 - ext4 /dev/nvme1n1p3 rw
+1133 1031 259:4 /var/tmp /var/tmp rw,nosuid,nodev,relatime master:335 - ext4 /dev/nvme1n1p3 rw
+1137 1050 259:4 /usr/local/hyhal /opt/hyhal ro,nosuid,nodev,relatime master:335 - ext4 /dev/nvme1n1p3 rw
+1138 1022 259:4 /tmp/sw_vendor_1145679/hylog /var/log/hylog rw,nosuid,nodev,relatime master:335 - ext4 /dev/nvme1n1p3 rw
+{"torch": "2.9.0", "hip": "6.3.26024", "available": true, "count": 1, "visible_env": {"HIP_VISIBLE_DEVICES": "0", "ROCR_VISIBLE_DEVICES": "0", "CUDA_VISIBLE_DEVICES": "0"}}
+{
+  "torch": "2.9.0",
+  "hip": "6.3.26024",
+  "device_count": 1,
+  "device": "_CudaDeviceProperties(name='BW', major=9, minor=3, gcnArchName='gfx936:sramecc+:xnack-', total_memory=65520MB, multi_processor_count=80, uuid=30303134-6330-3532-3338-386531303631, pci_bus_id=133, pci_device_id=0, pci_domain_id=0, L2_cache_size=8MB)",
+  "arch": "gfx936:sramecc+:xnack-",
+  "value": 690880.0
+}
+INFO:    Cleaning up image...
