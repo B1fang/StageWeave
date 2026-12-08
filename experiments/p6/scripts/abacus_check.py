@@ -6,6 +6,8 @@ import numpy as np
 
 out = Path(sys.argv[1]); ranks = [int(x) for x in sys.argv[2:]]
 nodes = int(os.environ.get('P6_CHECK_NODES', '1'))
+tag = os.environ.get('P6_CHECK_TAG', '')  # keeps repeated runs' logs apart
+wrapper = Path(os.environ.get('P6_ABACUS_WRAPPER', str(out / 'bin/abacus_mpi.sh')))
 p2 = Path('/public/home/scnethpc26111/stageweave_p2/inputs')
 pseudo = Path('/public/home/scnethpc26111/stageweave-p0-20261116/gpu_closure_1145823/case/pseudo/Si.upf')
 data = p2 / 'data16/set.000'
@@ -15,7 +17,7 @@ src_input = (p2 / 'fp_cpu/INPUT').read_text()
 ang2bohr = 1.8897261246257702
 results = {}
 for n in ranks:
-    case = out / 'check' / f'np{n}_nodes{nodes}'
+    case = out / 'check' / f'np{n}_nodes{nodes}{tag}'
     shutil.rmtree(case, ignore_errors=True); case.mkdir(parents=True)
     text = re.sub(r'(?m)^device\s+\S+', 'device cpu', src_input)
     if 'device' not in text: text += 'device cpu\n'
@@ -32,7 +34,7 @@ for n in ranks:
     (case / 'INPUT').write_text(text)
     cmd = ['srun', '--exclusive', '--exact', f'--nodes={nodes}', f'--ntasks={n}', '--cpus-per-task=1',
            '--mem-per-cpu=2G', '--gres=none', '--mpi=pmix', '--cpu-bind=cores',
-           'bash', str(out / 'bin/abacus_mpi.sh')]
+           'bash', str(wrapper)]
     import time; t = time.time()
     p = subprocess.run(cmd, cwd=case, stdout=(case / 'stdout.log').open('w'), stderr=subprocess.STDOUT)
     wall = time.time() - t
@@ -57,6 +59,6 @@ if ok:
     summary['passed'] = summary['max_abs_dE_vs_np%d' % ranks[0]] < 1e-4 and summary['max_abs_dF_vs_np%d' % ranks[0]] < 1e-3
 else:
     summary['passed'] = False
-(out / f'check_nodes{nodes}.json').write_text(json.dumps(summary, indent=2))
+(out / f'check_nodes{nodes}{tag}.json').write_text(json.dumps(summary, indent=2))
 print(json.dumps(summary, indent=2))
 sys.exit(0 if summary['passed'] else 1)

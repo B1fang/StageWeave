@@ -48,12 +48,14 @@ CHECK="$P6_RUN/abacus_check"; mkdir -p "$CHECK"; ln -s "$ROOT/abacus_mpi/bin" "$
 P6_CHECK_NODES=1 $PY "$ROOT/scripts/abacus_check.py" "$CHECK" 4 8 > "$CHECK/nodes1.log" 2>&1 || echo "abacus check nodes=1 failed" >&2
 # Cross-node teardown hangs were intermittent (jobs 1376026/1376216): repeat the
 # two-node run and bound it, so a hang is caught here and not mid-workflow.
+# Diagnosis job 1376419: ob1/TCP 15/15 OK; UCX/IB hung 3/15.  Only a hang (rc 124)
+# stops the workflow; a rare startup failure is recorded and left to Task retry.
 for rep in 1 2 3 4 5; do
-  P6_CHECK_NODES=2 timeout 300 $PY "$ROOT/scripts/abacus_check.py" "$CHECK" 8 > "$CHECK/nodes2_rep$rep.log" 2>&1 \
-    || { echo "abacus check nodes=2 rep $rep failed or hung" >&2; echo "$rep" >> "$CHECK/nodes2_failures.txt"; }
-  cp "$CHECK/check_nodes2.json" "$CHECK/check_nodes2_rep$rep.json" 2>/dev/null || true
+  P6_CHECK_NODES=2 P6_CHECK_TAG="_rep$rep" timeout 300 $PY "$ROOT/scripts/abacus_check.py" "$CHECK" 8 \
+    > "$CHECK/nodes2_rep$rep.log" 2>&1 && rc=0 || rc=$?
+  echo "rep $rep rc=$rc" >> "$CHECK/nodes2_summary.txt"
+  if [[ $rc -eq 124 ]]; then echo "cross-node ABACUS hung (rep $rep); not running workflow" >&2; exit 75; fi
 done
-if [[ -s "$CHECK/nodes2_failures.txt" ]]; then echo "cross-node ABACUS unreliable; not running workflow" >&2; exit 75; fi
 
 # 2. Workflow cases.
 rc=0

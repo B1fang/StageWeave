@@ -24,7 +24,10 @@ FP 用真实的 MPI ABACUS（`srun -n N --mpi=pmix`），StageWeave 可以把 FP
 | 1375800 | 两轮冒烟 | 三个 case 两轮全部完成（native 636 s、fifo 596 s、joint 599 s，toy 规模不作性能结论）；科学等价 **未通过**，原因见下 |
 | 1376026 | 两轮冒烟（修复后） | 取消：native 第 1 轮 FP 的跨节点 Step 在 ABACUS 计算结束后挂起（一个 4:40 才退出，一个 >17 min）。节点上有 docker0/flannel/ib 等节点间不可路由的地址，OpenMPI TCP 未限定网卡。`abacus_mpi.sh` 增加 `OMPI_MCA_btl_tcp_if_include=10.0.0.0/8`（eno1） |
 | 1376216 | 两轮冒烟（限定 MPI 网卡后） | 取消：仍挂起。栈为 `MPI_Finalize → mca_pml_ucx_del_procs → ucp_worker_progress`：实际 PML 是 UCX，TCP 网卡限制不起作用；对端 rank 已退出，本端等待断连。改为 `OMPI_MCA_pml=ob1` |
-| 1376304 | 两轮冒烟（ob1 + 10.x TCP；跨节点 ABACUS 检查重复 5 次、每次限时 300 s） | 已提交 |
+| 1376304 | 两轮冒烟（ob1 + 10.x TCP；跨节点检查 5 次） | 门禁拦截：第 3 次跨节点运行 2 s 启动失败（日志被覆盖），未进入工作流 |
+| 1376331、1376374 | MPI 诊断 | 1 s 失败：脚本在导出 `SW_ROOT` 前 source `cpu_env.sh`（`set -u`），输出被重定向而不可见。非节点问题 |
+| 1376419 | MPI 诊断：Si16、8 rank、2 节点，各 15 次 | **ob1/TCP 15/15**（约 13.4 s）；UCX 限定单个 IB HCA 12/15，3 次挂起至 120 s 超时（成功时约 10.7 s）。采用 ob1/TCP |
+| 1376489 | 两轮冒烟（ob1/TCP；门禁只拦挂起；StageWeave `max_retries=1`，与 DPDispatcher 默认重提对齐） | 已提交 |
 
 ### 1375800 的等价性失败与修复
 

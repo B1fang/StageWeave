@@ -47,6 +47,10 @@ FP_MAX = int(os.environ.get('P6_FP_MAX', '2'))
 FP_RANKS = int(os.environ.get('P6_FP_RANKS', '8'))
 FP_MEM_GIB = int(os.environ.get('P6_FP_MEM_GIB', str(2 * FP_RANKS)))
 ITERS = int(os.environ.get('P6_ITERS', '2'))
+# Native DPDispatcher resubmits failed jobs (default retry_count 3); give StageWeave
+# one retry so a rare MPI startup failure (job 1376304) is handled alike.  Every
+# attempt is recorded in lifecycle.jsonl.
+MAX_RETRIES = int(os.environ.get('P6_MAX_RETRIES', '1'))
 TRAIN_RES = Resources(8, 24576, 1)
 MD_RES = Resources(4, 16384, 1)
 N_SYSTEMS = len(SYSTEMS)
@@ -219,7 +223,8 @@ def run_stageweave(case, policy_name, relayout):
     runtime = MultiNodeSlurmRuntime(case / 'runtime', os.environ['SLURM_JOB_ID'], staging=DispatcherStaging())
     predictor = EMAPredictor(None, case / 'eta_errors.jsonl', online=True)
     policy = make_policy(policy_name, predictor=predictor)
-    scheduler = Scheduler(manager, runtime, ledger, policy, validate, case / 'lifecycle.jsonl', graph=graph)
+    scheduler = Scheduler(manager, runtime, ledger, policy, validate, case / 'lifecycle.jsonl', graph=graph,
+                          max_retries=MAX_RETRIES)
     runtime.record_initialization(ledger.capacity, case / 'runtime_initialization.json', strategy=policy_name,
                                   scheduler_name=f'Scheduler[{policy.name}]', eta_enabled=True,
                                   source_version=source_version())
