@@ -12,6 +12,7 @@ ALLOWED = {
     'state': {'model', 'state'},
     'runtime': {'model', 'runtime'},
     'scheduling': {'model', 'scheduling'},
+    'simulation': {'model', 'simulation'},
     'adapters': {'model', 'runtime', 'scheduling', 'adapters'},
     'legacy': {'model', 'state', 'runtime', 'scheduling', 'adapters', 'legacy'},
 }
@@ -53,7 +54,7 @@ class LayeringTests(unittest.TestCase):
                         self.assertIn(target, allowed)
 
     def test_generic_layers_do_not_import_application_code(self):
-        for layer in ('model', 'state', 'runtime', 'scheduling'):
+        for layer in ('model', 'state', 'runtime', 'scheduling', 'simulation'):
             for path in layer_files(layer):
                 for node in ast.walk(ast.parse(path.read_text())):
                     mods = ([node.module or ''] if isinstance(node, ast.ImportFrom)
@@ -102,7 +103,7 @@ def code_tokens(path):
 
 class VocabularyTests(unittest.TestCase):
     def test_generic_layers_do_not_speak_application_vocabulary(self):
-        for layer in ('model', 'state', 'runtime', 'scheduling'):
+        for layer in ('model', 'state', 'runtime', 'scheduling', 'simulation'):
             for path in layer_files(layer):
                 for line, token in code_tokens(path):
                     lowered = token.lower()

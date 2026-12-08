@@ -1,0 +1,824 @@
+[
+  {
+    "id": "iter0.md.task.000.000000",
+    "scope": "iter0.md.system0",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p6/scripts/task_exec_p6.sh md -i input.lammps -v restart 0; else bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p6/scripts/task_exec_p6.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/iter.000000/01.model_devi/task.000.000000",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 1,
+        "memory_size": 16
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/dispatcher/model_devi"
+      },
+      "group_size": 1,
+      "execution": {
+        "status": "original_only",
+        "reason": "restart template branches are not both supported explicit launchers",
+        "mode": "unknown",
+        "launcher": "shell",
+        "nodes": null,
+        "ranks_per_node": null,
+        "total_ranks": null,
+        "cpus_per_rank": null,
+        "dcus_per_rank": null,
+        "dcus_per_node": null,
+        "distributed": false,
+        "allow_cross_node": false,
+        "payload": null,
+        "conditional": null,
+        "placement_policy": "original_only",
+        "resource_status": "submission_budget_only",
+        "stage_budget": {
+          "number_node": 1,
+          "cpu_per_node": 4,
+          "gpu_per_node": 1,
+          "memory_per_node_mib": 16384,
+          "group_size": 1,
+          "para_deg": 1
+        },
+        "task_request_source": "submission_budget_only",
+        "template": "dpgen_lammps_restart_v1",
+        "rank_relayout_supported": false,
+        "rank_relayout_enabled": false,
+        "provenance": {
+          "command": "dpgen_task.command",
+          "workdir": "dpgen_make_submission.work_path+task_work_path",
+          "io": "dpgen_make_submission.forward_backward_files",
+          "resources": "dpgen_make_submission.mdata_resources",
+          "status": "original_only"
+        }
+      },
+      "scientific": {
+        "original_command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p6/scripts/task_exec_p6.sh md -i input.lammps -v restart 0; else bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p6/scripts/task_exec_p6.sh md -i input.lammps -v restart 1; fi }'",
+        "workdir": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/iter.000000/01.model_devi/task.000.000000",
+        "io": {
+          "forward_common": [
+            "graph.000.pth",
+            "graph.001.pth"
+          ],
+          "forward": [
+            "conf.lmp",
+            "input.lammps",
+            "traj"
+          ],
+          "backward": [
+            "model_devi.log",
+            "model_devi.out",
+            "traj"
+          ]
+        },
+        "atomic": true
+      },
+      "resource_context": {
+        "stage_budget": {
+          "number_node": 1,
+          "cpu_per_node": 4,
+          "gpu_per_node": 1,
+          "memory_per_node_mib": 16384,
+          "group_size": 1,
+          "para_deg": 1
+        },
+        "group_size": 1,
+        "para_deg": 1,
+        "task_request_source": "submission_budget_only"
+      }
+    },
+    "nodes": 1,
+    "ranks_per_node": 1,
+    "cpus_per_rank": 1,
+    "memory_per_node_mib": 0,
+    "dcus_per_node": 0,
+    "launcher": "shell",
+    "distributed": false,
+    "auto_nodes": false,
+    "total_cpus": 0,
+    "total_memory_mib": 0,
+    "total_dcus": 0,
+    "execution_mode": "unknown",
+    "placement_policy": "original_only",
+    "total_ranks": 0,
+    "dcus_per_rank": 0,
+    "relayout": "fixed",
+    "placement_reason": "",
+    "attrs": {
+      "kind": "md",
+      "cpus": 4,
+      "dcus": 1,
+      "group": "system0",
+      "atoms": 16,
+      "steps": 500,
+      "work": 8000.0
+    }
+  },
+  {
+    "id": "iter0.md.task.000.000001",
+    "scope": "iter0.md.system0",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p6/scripts/task_exec_p6.sh md -i input.lammps -v restart 0; else bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p6/scripts/task_exec_p6.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/iter.000000/01.model_devi/task.000.000001",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 1,
+        "memory_size": 16
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/dispatcher/model_devi"
+      },
+      "group_size": 1,
+      "execution": {
+        "status": "original_only",
+        "reason": "restart template branches are not both supported explicit launchers",
+        "mode": "unknown",
+        "launcher": "shell",
+        "nodes": null,
+        "ranks_per_node": null,
+        "total_ranks": null,
+        "cpus_per_rank": null,
+        "dcus_per_rank": null,
+        "dcus_per_node": null,
+        "distributed": false,
+        "allow_cross_node": false,
+        "payload": null,
+        "conditional": null,
+        "placement_policy": "original_only",
+        "resource_status": "submission_budget_only",
+        "stage_budget": {
+          "number_node": 1,
+          "cpu_per_node": 4,
+          "gpu_per_node": 1,
+          "memory_per_node_mib": 16384,
+          "group_size": 1,
+          "para_deg": 1
+        },
+        "task_request_source": "submission_budget_only",
+        "template": "dpgen_lammps_restart_v1",
+        "rank_relayout_supported": false,
+        "rank_relayout_enabled": false,
+        "provenance": {
+          "command": "dpgen_task.command",
+          "workdir": "dpgen_make_submission.work_path+task_work_path",
+          "io": "dpgen_make_submission.forward_backward_files",
+          "resources": "dpgen_make_submission.mdata_resources",
+          "status": "original_only"
+        }
+      },
+      "scientific": {
+        "original_command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p6/scripts/task_exec_p6.sh md -i input.lammps -v restart 0; else bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p6/scripts/task_exec_p6.sh md -i input.lammps -v restart 1; fi }'",
+        "workdir": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/iter.000000/01.model_devi/task.000.000001",
+        "io": {
+          "forward_common": [
+            "graph.000.pth",
+            "graph.001.pth"
+          ],
+          "forward": [
+            "conf.lmp",
+            "input.lammps",
+            "traj"
+          ],
+          "backward": [
+            "model_devi.log",
+            "model_devi.out",
+            "traj"
+          ]
+        },
+        "atomic": true
+      },
+      "resource_context": {
+        "stage_budget": {
+          "number_node": 1,
+          "cpu_per_node": 4,
+          "gpu_per_node": 1,
+          "memory_per_node_mib": 16384,
+          "group_size": 1,
+          "para_deg": 1
+        },
+        "group_size": 1,
+        "para_deg": 1,
+        "task_request_source": "submission_budget_only"
+      }
+    },
+    "nodes": 1,
+    "ranks_per_node": 1,
+    "cpus_per_rank": 1,
+    "memory_per_node_mib": 0,
+    "dcus_per_node": 0,
+    "launcher": "shell",
+    "distributed": false,
+    "auto_nodes": false,
+    "total_cpus": 0,
+    "total_memory_mib": 0,
+    "total_dcus": 0,
+    "execution_mode": "unknown",
+    "placement_policy": "original_only",
+    "total_ranks": 0,
+    "dcus_per_rank": 0,
+    "relayout": "fixed",
+    "placement_reason": "",
+    "attrs": {
+      "kind": "md",
+      "cpus": 4,
+      "dcus": 1,
+      "group": "system0",
+      "atoms": 16,
+      "steps": 500,
+      "work": 8000.0
+    }
+  },
+  {
+    "id": "iter0.md.task.001.000000",
+    "scope": "iter0.md.system1",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p6/scripts/task_exec_p6.sh md -i input.lammps -v restart 0; else bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p6/scripts/task_exec_p6.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/iter.000000/01.model_devi/task.001.000000",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 1,
+        "memory_size": 16
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/dispatcher/model_devi"
+      },
+      "group_size": 1,
+      "execution": {
+        "status": "original_only",
+        "reason": "restart template branches are not both supported explicit launchers",
+        "mode": "unknown",
+        "launcher": "shell",
+        "nodes": null,
+        "ranks_per_node": null,
+        "total_ranks": null,
+        "cpus_per_rank": null,
+        "dcus_per_rank": null,
+        "dcus_per_node": null,
+        "distributed": false,
+        "allow_cross_node": false,
+        "payload": null,
+        "conditional": null,
+        "placement_policy": "original_only",
+        "resource_status": "submission_budget_only",
+        "stage_budget": {
+          "number_node": 1,
+          "cpu_per_node": 4,
+          "gpu_per_node": 1,
+          "memory_per_node_mib": 16384,
+          "group_size": 1,
+          "para_deg": 1
+        },
+        "task_request_source": "submission_budget_only",
+        "template": "dpgen_lammps_restart_v1",
+        "rank_relayout_supported": false,
+        "rank_relayout_enabled": false,
+        "provenance": {
+          "command": "dpgen_task.command",
+          "workdir": "dpgen_make_submission.work_path+task_work_path",
+          "io": "dpgen_make_submission.forward_backward_files",
+          "resources": "dpgen_make_submission.mdata_resources",
+          "status": "original_only"
+        }
+      },
+      "scientific": {
+        "original_command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p6/scripts/task_exec_p6.sh md -i input.lammps -v restart 0; else bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p6/scripts/task_exec_p6.sh md -i input.lammps -v restart 1; fi }'",
+        "workdir": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/iter.000000/01.model_devi/task.001.000000",
+        "io": {
+          "forward_common": [
+            "graph.000.pth",
+            "graph.001.pth"
+          ],
+          "forward": [
+            "conf.lmp",
+            "input.lammps",
+            "traj"
+          ],
+          "backward": [
+            "model_devi.log",
+            "model_devi.out",
+            "traj"
+          ]
+        },
+        "atomic": true
+      },
+      "resource_context": {
+        "stage_budget": {
+          "number_node": 1,
+          "cpu_per_node": 4,
+          "gpu_per_node": 1,
+          "memory_per_node_mib": 16384,
+          "group_size": 1,
+          "para_deg": 1
+        },
+        "group_size": 1,
+        "para_deg": 1,
+        "task_request_source": "submission_budget_only"
+      }
+    },
+    "nodes": 1,
+    "ranks_per_node": 1,
+    "cpus_per_rank": 1,
+    "memory_per_node_mib": 0,
+    "dcus_per_node": 0,
+    "launcher": "shell",
+    "distributed": false,
+    "auto_nodes": false,
+    "total_cpus": 0,
+    "total_memory_mib": 0,
+    "total_dcus": 0,
+    "execution_mode": "unknown",
+    "placement_policy": "original_only",
+    "total_ranks": 0,
+    "dcus_per_rank": 0,
+    "relayout": "fixed",
+    "placement_reason": "",
+    "attrs": {
+      "kind": "md",
+      "cpus": 4,
+      "dcus": 1,
+      "group": "system1",
+      "atoms": 32,
+      "steps": 500,
+      "work": 16000.0
+    }
+  },
+  {
+    "id": "iter0.md.task.001.000001",
+    "scope": "iter0.md.system1",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p6/scripts/task_exec_p6.sh md -i input.lammps -v restart 0; else bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p6/scripts/task_exec_p6.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/iter.000000/01.model_devi/task.001.000001",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 1,
+        "memory_size": 16
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/dispatcher/model_devi"
+      },
+      "group_size": 1,
+      "execution": {
+        "status": "original_only",
+        "reason": "restart template branches are not both supported explicit launchers",
+        "mode": "unknown",
+        "launcher": "shell",
+        "nodes": null,
+        "ranks_per_node": null,
+        "total_ranks": null,
+        "cpus_per_rank": null,
+        "dcus_per_rank": null,
+        "dcus_per_node": null,
+        "distributed": false,
+        "allow_cross_node": false,
+        "payload": null,
+        "conditional": null,
+        "placement_policy": "original_only",
+        "resource_status": "submission_budget_only",
+        "stage_budget": {
+          "number_node": 1,
+          "cpu_per_node": 4,
+          "gpu_per_node": 1,
+          "memory_per_node_mib": 16384,
+          "group_size": 1,
+          "para_deg": 1
+        },
+        "task_request_source": "submission_budget_only",
+        "template": "dpgen_lammps_restart_v1",
+        "rank_relayout_supported": false,
+        "rank_relayout_enabled": false,
+        "provenance": {
+          "command": "dpgen_task.command",
+          "workdir": "dpgen_make_submission.work_path+task_work_path",
+          "io": "dpgen_make_submission.forward_backward_files",
+          "resources": "dpgen_make_submission.mdata_resources",
+          "status": "original_only"
+        }
+      },
+      "scientific": {
+        "original_command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p6/scripts/task_exec_p6.sh md -i input.lammps -v restart 0; else bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p6/scripts/task_exec_p6.sh md -i input.lammps -v restart 1; fi }'",
+        "workdir": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/iter.000000/01.model_devi/task.001.000001",
+        "io": {
+          "forward_common": [
+            "graph.000.pth",
+            "graph.001.pth"
+          ],
+          "forward": [
+            "conf.lmp",
+            "input.lammps",
+            "traj"
+          ],
+          "backward": [
+            "model_devi.log",
+            "model_devi.out",
+            "traj"
+          ]
+        },
+        "atomic": true
+      },
+      "resource_context": {
+        "stage_budget": {
+          "number_node": 1,
+          "cpu_per_node": 4,
+          "gpu_per_node": 1,
+          "memory_per_node_mib": 16384,
+          "group_size": 1,
+          "para_deg": 1
+        },
+        "group_size": 1,
+        "para_deg": 1,
+        "task_request_source": "submission_budget_only"
+      }
+    },
+    "nodes": 1,
+    "ranks_per_node": 1,
+    "cpus_per_rank": 1,
+    "memory_per_node_mib": 0,
+    "dcus_per_node": 0,
+    "launcher": "shell",
+    "distributed": false,
+    "auto_nodes": false,
+    "total_cpus": 0,
+    "total_memory_mib": 0,
+    "total_dcus": 0,
+    "execution_mode": "unknown",
+    "placement_policy": "original_only",
+    "total_ranks": 0,
+    "dcus_per_rank": 0,
+    "relayout": "fixed",
+    "placement_reason": "",
+    "attrs": {
+      "kind": "md",
+      "cpus": 4,
+      "dcus": 1,
+      "group": "system1",
+      "atoms": 32,
+      "steps": 500,
+      "work": 16000.0
+    }
+  },
+  {
+    "id": "iter0.md.task.002.000000",
+    "scope": "iter0.md.system2",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p6/scripts/task_exec_p6.sh md -i input.lammps -v restart 0; else bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p6/scripts/task_exec_p6.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/iter.000000/01.model_devi/task.002.000000",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 1,
+        "memory_size": 16
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/dispatcher/model_devi"
+      },
+      "group_size": 1,
+      "execution": {
+        "status": "original_only",
+        "reason": "restart template branches are not both supported explicit launchers",
+        "mode": "unknown",
+        "launcher": "shell",
+        "nodes": null,
+        "ranks_per_node": null,
+        "total_ranks": null,
+        "cpus_per_rank": null,
+        "dcus_per_rank": null,
+        "dcus_per_node": null,
+        "distributed": false,
+        "allow_cross_node": false,
+        "payload": null,
+        "conditional": null,
+        "placement_policy": "original_only",
+        "resource_status": "submission_budget_only",
+        "stage_budget": {
+          "number_node": 1,
+          "cpu_per_node": 4,
+          "gpu_per_node": 1,
+          "memory_per_node_mib": 16384,
+          "group_size": 1,
+          "para_deg": 1
+        },
+        "task_request_source": "submission_budget_only",
+        "template": "dpgen_lammps_restart_v1",
+        "rank_relayout_supported": false,
+        "rank_relayout_enabled": false,
+        "provenance": {
+          "command": "dpgen_task.command",
+          "workdir": "dpgen_make_submission.work_path+task_work_path",
+          "io": "dpgen_make_submission.forward_backward_files",
+          "resources": "dpgen_make_submission.mdata_resources",
+          "status": "original_only"
+        }
+      },
+      "scientific": {
+        "original_command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p6/scripts/task_exec_p6.sh md -i input.lammps -v restart 0; else bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p6/scripts/task_exec_p6.sh md -i input.lammps -v restart 1; fi }'",
+        "workdir": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/iter.000000/01.model_devi/task.002.000000",
+        "io": {
+          "forward_common": [
+            "graph.000.pth",
+            "graph.001.pth"
+          ],
+          "forward": [
+            "conf.lmp",
+            "input.lammps",
+            "traj"
+          ],
+          "backward": [
+            "model_devi.log",
+            "model_devi.out",
+            "traj"
+          ]
+        },
+        "atomic": true
+      },
+      "resource_context": {
+        "stage_budget": {
+          "number_node": 1,
+          "cpu_per_node": 4,
+          "gpu_per_node": 1,
+          "memory_per_node_mib": 16384,
+          "group_size": 1,
+          "para_deg": 1
+        },
+        "group_size": 1,
+        "para_deg": 1,
+        "task_request_source": "submission_budget_only"
+      }
+    },
+    "nodes": 1,
+    "ranks_per_node": 1,
+    "cpus_per_rank": 1,
+    "memory_per_node_mib": 0,
+    "dcus_per_node": 0,
+    "launcher": "shell",
+    "distributed": false,
+    "auto_nodes": false,
+    "total_cpus": 0,
+    "total_memory_mib": 0,
+    "total_dcus": 0,
+    "execution_mode": "unknown",
+    "placement_policy": "original_only",
+    "total_ranks": 0,
+    "dcus_per_rank": 0,
+    "relayout": "fixed",
+    "placement_reason": "",
+    "attrs": {
+      "kind": "md",
+      "cpus": 4,
+      "dcus": 1,
+      "group": "system2",
+      "atoms": 54,
+      "steps": 500,
+      "work": 27000.0
+    }
+  },
+  {
+    "id": "iter0.md.task.002.000001",
+    "scope": "iter0.md.system2",
+    "command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p6/scripts/task_exec_p6.sh md -i input.lammps -v restart 0; else bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p6/scripts/task_exec_p6.sh md -i input.lammps -v restart 1; fi }'",
+    "cwd": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/iter.000000/01.model_devi/task.002.000001",
+    "outlog": "model_devi.log",
+    "errlog": "model_devi.log",
+    "contract": {
+      "forward_files": [
+        "conf.lmp",
+        "input.lammps",
+        "traj"
+      ],
+      "backward_files": [
+        "model_devi.log",
+        "model_devi.out",
+        "traj"
+      ],
+      "forward_common_files": [
+        "graph.000.pth",
+        "graph.001.pth"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/iter.000000/01.model_devi",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 4,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 1,
+        "memory_size": 16
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/dispatcher/model_devi"
+      },
+      "group_size": 1,
+      "execution": {
+        "status": "original_only",
+        "reason": "restart template branches are not both supported explicit launchers",
+        "mode": "unknown",
+        "launcher": "shell",
+        "nodes": null,
+        "ranks_per_node": null,
+        "total_ranks": null,
+        "cpus_per_rank": null,
+        "dcus_per_rank": null,
+        "dcus_per_node": null,
+        "distributed": false,
+        "allow_cross_node": false,
+        "payload": null,
+        "conditional": null,
+        "placement_policy": "original_only",
+        "resource_status": "submission_budget_only",
+        "stage_budget": {
+          "number_node": 1,
+          "cpu_per_node": 4,
+          "gpu_per_node": 1,
+          "memory_per_node_mib": 16384,
+          "group_size": 1,
+          "para_deg": 1
+        },
+        "task_request_source": "submission_budget_only",
+        "template": "dpgen_lammps_restart_v1",
+        "rank_relayout_supported": false,
+        "rank_relayout_enabled": false,
+        "provenance": {
+          "command": "dpgen_task.command",
+          "workdir": "dpgen_make_submission.work_path+task_work_path",
+          "io": "dpgen_make_submission.forward_backward_files",
+          "resources": "dpgen_make_submission.mdata_resources",
+          "status": "original_only"
+        }
+      },
+      "scientific": {
+        "original_command": "/bin/bash -c '{ if [ ! -f dpgen.restart.10000 ]; then bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p6/scripts/task_exec_p6.sh md -i input.lammps -v restart 0; else bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p6/scripts/task_exec_p6.sh md -i input.lammps -v restart 1; fi }'",
+        "workdir": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/iter.000000/01.model_devi/task.002.000001",
+        "io": {
+          "forward_common": [
+            "graph.000.pth",
+            "graph.001.pth"
+          ],
+          "forward": [
+            "conf.lmp",
+            "input.lammps",
+            "traj"
+          ],
+          "backward": [
+            "model_devi.log",
+            "model_devi.out",
+            "traj"
+          ]
+        },
+        "atomic": true
+      },
+      "resource_context": {
+        "stage_budget": {
+          "number_node": 1,
+          "cpu_per_node": 4,
+          "gpu_per_node": 1,
+          "memory_per_node_mib": 16384,
+          "group_size": 1,
+          "para_deg": 1
+        },
+        "group_size": 1,
+        "para_deg": 1,
+        "task_request_source": "submission_budget_only"
+      }
+    },
+    "nodes": 1,
+    "ranks_per_node": 1,
+    "cpus_per_rank": 1,
+    "memory_per_node_mib": 0,
+    "dcus_per_node": 0,
+    "launcher": "shell",
+    "distributed": false,
+    "auto_nodes": false,
+    "total_cpus": 0,
+    "total_memory_mib": 0,
+    "total_dcus": 0,
+    "execution_mode": "unknown",
+    "placement_policy": "original_only",
+    "total_ranks": 0,
+    "dcus_per_rank": 0,
+    "relayout": "fixed",
+    "placement_reason": "",
+    "attrs": {
+      "kind": "md",
+      "cpus": 4,
+      "dcus": 1,
+      "group": "system2",
+      "atoms": 54,
+      "steps": 500,
+      "work": 27000.0
+    }
+  }
+]

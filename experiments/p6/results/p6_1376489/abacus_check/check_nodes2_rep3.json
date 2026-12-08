@@ -1,0 +1,15 @@
+{
+  "nodes": 2,
+  "label_energy_ev": -1695.2154971,
+  "runs": {
+    "8": {
+      "exit": 0,
+      "wall_s": 10.673420190811157,
+      "energy_ev": -1695.2154931591872
+    }
+  },
+  "max_abs_dE_vs_np8": 0.0,
+  "max_abs_dF_vs_np8": 0.0,
+  "abs_dE_vs_p2_label": 3.940812803193694e-06,
+  "passed": true
+}

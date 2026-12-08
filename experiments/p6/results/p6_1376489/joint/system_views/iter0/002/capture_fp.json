@@ -1,0 +1,274 @@
+[
+  {
+    "id": "iter0.fp.task.002.000000",
+    "scope": "iter0.fp.system2",
+    "command": "srun --exclusive --exact -n 8 -c 1 --mem-per-cpu=2048M --gres=none --mpi=pmix --cpu-bind=cores bash /public/home/scnethpc26111/stageweave_p6/abacus_mpi/bin/abacus_mpi.sh",
+    "cwd": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/system_views/iter0/002/iter.000000/02.fp/task.002.000000",
+    "outlog": "output",
+    "errlog": "output",
+    "contract": {
+      "forward_files": [
+        "INPUT",
+        "STRU",
+        "pporb",
+        "KPT"
+      ],
+      "backward_files": [
+        "output",
+        "OUT.ABACUS"
+      ],
+      "forward_common_files": [],
+      "work_base": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/system_views/iter0/002/iter.000000/02.fp",
+      "resources": {
+        "number_node": 2,
+        "cpu_per_node": 8,
+        "gpu_per_node": 0,
+        "group_size": 1,
+        "para_deg": 1,
+        "memory_size": 16
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/system_views/iter0/002/dispatcher/fp"
+      },
+      "group_size": 1,
+      "execution": {
+        "status": "resolved",
+        "reason": "explicit srun topology",
+        "mode": "mpi",
+        "launcher": "srun",
+        "nodes": 1,
+        "ranks_per_node": 8,
+        "total_ranks": 8,
+        "cpus_per_rank": 1,
+        "dcus_per_rank": null,
+        "dcus_per_node": null,
+        "distributed": true,
+        "allow_cross_node": false,
+        "payload": "bash /public/home/scnethpc26111/stageweave_p6/abacus_mpi/bin/abacus_mpi.sh",
+        "conditional": null,
+        "placement_policy": "remap",
+        "resource_status": "task_resolved",
+        "stage_budget": {
+          "number_node": 2,
+          "cpu_per_node": 8,
+          "gpu_per_node": 0,
+          "memory_per_node_mib": 16384,
+          "group_size": 1,
+          "para_deg": 1
+        },
+        "task_request_source": "explicit_command",
+        "template": "dpgen_abacus_direct_v1",
+        "rank_relayout_supported": true,
+        "rank_relayout_enabled": false,
+        "baseline_layout": {
+          "nodes": 1,
+          "ranks_per_node": 8,
+          "total_ranks": 8,
+          "cpus_per_rank": 1
+        },
+        "provenance": {
+          "command": "dpgen_task.command",
+          "workdir": "dpgen_make_submission.work_path+task_work_path",
+          "io": "dpgen_make_submission.forward_backward_files",
+          "resources": "dpgen_make_submission.mdata_resources",
+          "status": "resolved"
+        }
+      },
+      "scientific": {
+        "original_command": "srun --exclusive --exact -n 8 -c 1 --mem-per-cpu=2048M --gres=none --mpi=pmix --cpu-bind=cores bash /public/home/scnethpc26111/stageweave_p6/abacus_mpi/bin/abacus_mpi.sh",
+        "workdir": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/system_views/iter0/002/iter.000000/02.fp/task.002.000000",
+        "io": {
+          "forward_common": [],
+          "forward": [
+            "INPUT",
+            "STRU",
+            "pporb",
+            "KPT"
+          ],
+          "backward": [
+            "output",
+            "OUT.ABACUS"
+          ]
+        },
+        "atomic": true
+      },
+      "resource_context": {
+        "stage_budget": {
+          "number_node": 2,
+          "cpu_per_node": 8,
+          "gpu_per_node": 0,
+          "memory_per_node_mib": 16384,
+          "group_size": 1,
+          "para_deg": 1
+        },
+        "group_size": 1,
+        "para_deg": 1,
+        "task_request_source": "explicit_command"
+      }
+    },
+    "nodes": 1,
+    "ranks_per_node": 8,
+    "cpus_per_rank": 1,
+    "memory_per_node_mib": 16384,
+    "dcus_per_node": 0,
+    "launcher": "srun",
+    "distributed": true,
+    "auto_nodes": false,
+    "total_cpus": 0,
+    "total_memory_mib": 0,
+    "total_dcus": 0,
+    "execution_mode": "mpi",
+    "placement_policy": "remap",
+    "total_ranks": 8,
+    "dcus_per_rank": 0,
+    "relayout": "fixed",
+    "placement_reason": "",
+    "attrs": {
+      "kind": "fp",
+      "cpus": 8,
+      "dcus": 0,
+      "group": "system2",
+      "atoms": 54,
+      "work": 157464.0
+    }
+  },
+  {
+    "id": "iter0.fp.task.002.000001",
+    "scope": "iter0.fp.system2",
+    "command": "srun --exclusive --exact -n 8 -c 1 --mem-per-cpu=2048M --gres=none --mpi=pmix --cpu-bind=cores bash /public/home/scnethpc26111/stageweave_p6/abacus_mpi/bin/abacus_mpi.sh",
+    "cwd": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/system_views/iter0/002/iter.000000/02.fp/task.002.000001",
+    "outlog": "output",
+    "errlog": "output",
+    "contract": {
+      "forward_files": [
+        "INPUT",
+        "STRU",
+        "pporb",
+        "KPT"
+      ],
+      "backward_files": [
+        "output",
+        "OUT.ABACUS"
+      ],
+      "forward_common_files": [],
+      "work_base": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/system_views/iter0/002/iter.000000/02.fp",
+      "resources": {
+        "number_node": 2,
+        "cpu_per_node": 8,
+        "gpu_per_node": 0,
+        "group_size": 1,
+        "para_deg": 1,
+        "memory_size": 16
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/system_views/iter0/002/dispatcher/fp"
+      },
+      "group_size": 1,
+      "execution": {
+        "status": "resolved",
+        "reason": "explicit srun topology",
+        "mode": "mpi",
+        "launcher": "srun",
+        "nodes": 1,
+        "ranks_per_node": 8,
+        "total_ranks": 8,
+        "cpus_per_rank": 1,
+        "dcus_per_rank": null,
+        "dcus_per_node": null,
+        "distributed": true,
+        "allow_cross_node": false,
+        "payload": "bash /public/home/scnethpc26111/stageweave_p6/abacus_mpi/bin/abacus_mpi.sh",
+        "conditional": null,
+        "placement_policy": "remap",
+        "resource_status": "task_resolved",
+        "stage_budget": {
+          "number_node": 2,
+          "cpu_per_node": 8,
+          "gpu_per_node": 0,
+          "memory_per_node_mib": 16384,
+          "group_size": 1,
+          "para_deg": 1
+        },
+        "task_request_source": "explicit_command",
+        "template": "dpgen_abacus_direct_v1",
+        "rank_relayout_supported": true,
+        "rank_relayout_enabled": false,
+        "baseline_layout": {
+          "nodes": 1,
+          "ranks_per_node": 8,
+          "total_ranks": 8,
+          "cpus_per_rank": 1
+        },
+        "provenance": {
+          "command": "dpgen_task.command",
+          "workdir": "dpgen_make_submission.work_path+task_work_path",
+          "io": "dpgen_make_submission.forward_backward_files",
+          "resources": "dpgen_make_submission.mdata_resources",
+          "status": "resolved"
+        }
+      },
+      "scientific": {
+        "original_command": "srun --exclusive --exact -n 8 -c 1 --mem-per-cpu=2048M --gres=none --mpi=pmix --cpu-bind=cores bash /public/home/scnethpc26111/stageweave_p6/abacus_mpi/bin/abacus_mpi.sh",
+        "workdir": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/system_views/iter0/002/iter.000000/02.fp/task.002.000001",
+        "io": {
+          "forward_common": [],
+          "forward": [
+            "INPUT",
+            "STRU",
+            "pporb",
+            "KPT"
+          ],
+          "backward": [
+            "output",
+            "OUT.ABACUS"
+          ]
+        },
+        "atomic": true
+      },
+      "resource_context": {
+        "stage_budget": {
+          "number_node": 2,
+          "cpu_per_node": 8,
+          "gpu_per_node": 0,
+          "memory_per_node_mib": 16384,
+          "group_size": 1,
+          "para_deg": 1
+        },
+        "group_size": 1,
+        "para_deg": 1,
+        "task_request_source": "explicit_command"
+      }
+    },
+    "nodes": 1,
+    "ranks_per_node": 8,
+    "cpus_per_rank": 1,
+    "memory_per_node_mib": 16384,
+    "dcus_per_node": 0,
+    "launcher": "srun",
+    "distributed": true,
+    "auto_nodes": false,
+    "total_cpus": 0,
+    "total_memory_mib": 0,
+    "total_dcus": 0,
+    "execution_mode": "mpi",
+    "placement_policy": "remap",
+    "total_ranks": 8,
+    "dcus_per_rank": 0,
+    "relayout": "fixed",
+    "placement_reason": "",
+    "attrs": {
+      "kind": "fp",
+      "cpus": 8,
+      "dcus": 0,
+      "group": "system2",
+      "atoms": 54,
+      "work": 157464.0
+    }
+  }
+]

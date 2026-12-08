@@ -1,0 +1,14 @@
+{
+  "native": {
+    "passed": true,
+    "wall_s": 659.7205827236176
+  },
+  "fifo": {
+    "passed": true,
+    "wall_s": 610.0788745880127
+  },
+  "joint": {
+    "passed": true,
+    "wall_s": 610.6251225471497
+  }
+}

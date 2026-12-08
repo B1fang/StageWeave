@@ -1,0 +1,32 @@
+{"time": 1796726189.0657918, "kind": "iteration_started", "iteration": 0}
+{"time": 1796726189.0680127, "kind": "operation_start", "mode": "make_train", "iteration": 0}
+{"time": 1796726194.3451352, "kind": "operation_complete", "mode": "make_train", "iteration": 0}
+{"time": 1796726194.34698, "kind": "operation_start", "mode": "train", "iteration": 0}
+{"time": 1796726291.5796318, "kind": "operation_complete", "mode": "train", "iteration": 0}
+{"time": 1796726291.581993, "kind": "operation_start", "mode": "post_train", "iteration": 0}
+{"time": 1796726296.0859663, "kind": "operation_complete", "mode": "post_train", "iteration": 0}
+{"time": 1796726296.0882952, "kind": "operation_start", "mode": "make_md", "iteration": 0}
+{"time": 1796726300.7148795, "kind": "operation_complete", "mode": "make_md", "iteration": 0}
+{"time": 1796726300.7173681, "kind": "operation_start", "mode": "md", "iteration": 0}
+{"time": 1796726429.89808, "kind": "operation_complete", "mode": "md", "iteration": 0}
+{"time": 1796726445.3125257, "kind": "operation_start", "mode": "fp", "iteration": 0}
+{"time": 1796726513.7214336, "kind": "operation_complete", "mode": "fp", "iteration": 0}
+{"time": 1796726513.7232716, "kind": "operation_start", "mode": "post_fp", "iteration": 0}
+{"time": 1796726518.7964098, "kind": "operation_complete", "mode": "post_fp", "iteration": 0}
+{"time": 1796726518.798077, "kind": "iteration_completed", "iteration": 0}
+{"time": 1796726518.7997212, "kind": "iteration_started", "iteration": 1}
+{"time": 1796726518.8011436, "kind": "operation_start", "mode": "make_train", "iteration": 1}
+{"time": 1796726523.5782645, "kind": "operation_complete", "mode": "make_train", "iteration": 1}
+{"time": 1796726523.5799348, "kind": "operation_start", "mode": "train", "iteration": 1}
+{"time": 1796726620.84051, "kind": "operation_complete", "mode": "train", "iteration": 1}
+{"time": 1796726620.8422003, "kind": "operation_start", "mode": "post_train", "iteration": 1}
+{"time": 1796726625.5180092, "kind": "operation_complete", "mode": "post_train", "iteration": 1}
+{"time": 1796726625.5199115, "kind": "operation_start", "mode": "make_md", "iteration": 1}
+{"time": 1796726630.194921, "kind": "operation_complete", "mode": "make_md", "iteration": 1}
+{"time": 1796726630.197418, "kind": "operation_start", "mode": "md", "iteration": 1}
+{"time": 1796726759.5635555, "kind": "operation_complete", "mode": "md", "iteration": 1}
+{"time": 1796726775.3592212, "kind": "operation_start", "mode": "fp", "iteration": 1}
+{"time": 1796726843.6594005, "kind": "operation_complete", "mode": "fp", "iteration": 1}
+{"time": 1796726843.6630728, "kind": "operation_start", "mode": "post_fp", "iteration": 1}
+{"time": 1796726848.5180879, "kind": "operation_complete", "mode": "post_fp", "iteration": 1}
+{"time": 1796726848.5200527, "kind": "iteration_completed", "iteration": 1}

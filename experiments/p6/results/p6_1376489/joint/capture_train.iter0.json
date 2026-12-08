@@ -1,0 +1,288 @@
+[
+  {
+    "id": "iter0.train.000",
+    "scope": "iter0.train",
+    "command": "/bin/sh -c '{ if [ ! -f model.ckpt.pt ]; then bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p6/scripts/task_exec_p6.sh train --pt train input.json; else bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p6/scripts/task_exec_p6.sh train --pt train input.json --restart model.ckpt; fi }'&&bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p6/scripts/task_exec_p6.sh train --pt freeze",
+    "cwd": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/iter.000000/00.train/000",
+    "outlog": "train.log",
+    "errlog": "train.log",
+    "contract": {
+      "forward_files": [
+        "input.json"
+      ],
+      "backward_files": [
+        "lcurve.out",
+        "train.log",
+        "checkpoint",
+        "frozen_model.pth",
+        "model.ckpt.pt"
+      ],
+      "forward_common_files": [
+        "data.init/Si16/type_map.raw",
+        "data.init/Si16/set.000",
+        "data.init/Si2/type_map.raw",
+        "data.init/Si16/type.raw",
+        "data.init/Si2/type.raw",
+        "data.init/Si2/set.000"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/iter.000000/00.train",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 8,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 1,
+        "memory_size": 24
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/dispatcher/train"
+      },
+      "group_size": 1,
+      "execution": {
+        "status": "original_only",
+        "reason": "shell sequencing or composite payload requires original execution",
+        "mode": "unknown",
+        "launcher": "shell",
+        "nodes": null,
+        "ranks_per_node": null,
+        "total_ranks": null,
+        "cpus_per_rank": null,
+        "dcus_per_rank": null,
+        "dcus_per_node": null,
+        "distributed": false,
+        "allow_cross_node": false,
+        "payload": null,
+        "conditional": null,
+        "placement_policy": "original_only",
+        "resource_status": "submission_budget_only",
+        "stage_budget": {
+          "number_node": 1,
+          "cpu_per_node": 8,
+          "gpu_per_node": 1,
+          "memory_per_node_mib": 24576,
+          "group_size": 1,
+          "para_deg": 1
+        },
+        "task_request_source": "submission_budget_only",
+        "template": "dpgen_train_serial_v1",
+        "rank_relayout_supported": false,
+        "rank_relayout_enabled": false,
+        "provenance": {
+          "command": "dpgen_task.command",
+          "workdir": "dpgen_make_submission.work_path+task_work_path",
+          "io": "dpgen_make_submission.forward_backward_files",
+          "resources": "dpgen_make_submission.mdata_resources",
+          "status": "original_only"
+        }
+      },
+      "scientific": {
+        "original_command": "/bin/sh -c '{ if [ ! -f model.ckpt.pt ]; then bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p6/scripts/task_exec_p6.sh train --pt train input.json; else bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p6/scripts/task_exec_p6.sh train --pt train input.json --restart model.ckpt; fi }'&&bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p6/scripts/task_exec_p6.sh train --pt freeze",
+        "workdir": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/iter.000000/00.train/000",
+        "io": {
+          "forward_common": [
+            "data.init/Si16/type_map.raw",
+            "data.init/Si16/set.000",
+            "data.init/Si2/type_map.raw",
+            "data.init/Si16/type.raw",
+            "data.init/Si2/type.raw",
+            "data.init/Si2/set.000"
+          ],
+          "forward": [
+            "input.json"
+          ],
+          "backward": [
+            "lcurve.out",
+            "train.log",
+            "checkpoint",
+            "frozen_model.pth",
+            "model.ckpt.pt"
+          ]
+        },
+        "atomic": true
+      },
+      "resource_context": {
+        "stage_budget": {
+          "number_node": 1,
+          "cpu_per_node": 8,
+          "gpu_per_node": 1,
+          "memory_per_node_mib": 24576,
+          "group_size": 1,
+          "para_deg": 1
+        },
+        "group_size": 1,
+        "para_deg": 1,
+        "task_request_source": "submission_budget_only"
+      }
+    },
+    "nodes": 1,
+    "ranks_per_node": 1,
+    "cpus_per_rank": 1,
+    "memory_per_node_mib": 0,
+    "dcus_per_node": 0,
+    "launcher": "shell",
+    "distributed": false,
+    "auto_nodes": false,
+    "total_cpus": 0,
+    "total_memory_mib": 0,
+    "total_dcus": 0,
+    "execution_mode": "unknown",
+    "placement_policy": "original_only",
+    "total_ranks": 0,
+    "dcus_per_rank": 0,
+    "relayout": "fixed",
+    "placement_reason": "",
+    "attrs": {
+      "kind": "train",
+      "cpus": 8,
+      "dcus": 1,
+      "steps": 200,
+      "work": 200.0
+    }
+  },
+  {
+    "id": "iter0.train.001",
+    "scope": "iter0.train",
+    "command": "/bin/sh -c '{ if [ ! -f model.ckpt.pt ]; then bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p6/scripts/task_exec_p6.sh train --pt train input.json; else bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p6/scripts/task_exec_p6.sh train --pt train input.json --restart model.ckpt; fi }'&&bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p6/scripts/task_exec_p6.sh train --pt freeze",
+    "cwd": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/iter.000000/00.train/001",
+    "outlog": "train.log",
+    "errlog": "train.log",
+    "contract": {
+      "forward_files": [
+        "input.json"
+      ],
+      "backward_files": [
+        "lcurve.out",
+        "train.log",
+        "checkpoint",
+        "frozen_model.pth",
+        "model.ckpt.pt"
+      ],
+      "forward_common_files": [
+        "data.init/Si16/type_map.raw",
+        "data.init/Si16/set.000",
+        "data.init/Si2/type_map.raw",
+        "data.init/Si16/type.raw",
+        "data.init/Si2/type.raw",
+        "data.init/Si2/set.000"
+      ],
+      "work_base": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/iter.000000/00.train",
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 8,
+        "gpu_per_node": 1,
+        "group_size": 1,
+        "para_deg": 1,
+        "memory_size": 24
+      },
+      "machine": {
+        "batch_type": "Shell",
+        "context_type": "LocalContext",
+        "local_root": "./",
+        "remote_root": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/dispatcher/train"
+      },
+      "group_size": 1,
+      "execution": {
+        "status": "original_only",
+        "reason": "shell sequencing or composite payload requires original execution",
+        "mode": "unknown",
+        "launcher": "shell",
+        "nodes": null,
+        "ranks_per_node": null,
+        "total_ranks": null,
+        "cpus_per_rank": null,
+        "dcus_per_rank": null,
+        "dcus_per_node": null,
+        "distributed": false,
+        "allow_cross_node": false,
+        "payload": null,
+        "conditional": null,
+        "placement_policy": "original_only",
+        "resource_status": "submission_budget_only",
+        "stage_budget": {
+          "number_node": 1,
+          "cpu_per_node": 8,
+          "gpu_per_node": 1,
+          "memory_per_node_mib": 24576,
+          "group_size": 1,
+          "para_deg": 1
+        },
+        "task_request_source": "submission_budget_only",
+        "template": "dpgen_train_serial_v1",
+        "rank_relayout_supported": false,
+        "rank_relayout_enabled": false,
+        "provenance": {
+          "command": "dpgen_task.command",
+          "workdir": "dpgen_make_submission.work_path+task_work_path",
+          "io": "dpgen_make_submission.forward_backward_files",
+          "resources": "dpgen_make_submission.mdata_resources",
+          "status": "original_only"
+        }
+      },
+      "scientific": {
+        "original_command": "/bin/sh -c '{ if [ ! -f model.ckpt.pt ]; then bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p6/scripts/task_exec_p6.sh train --pt train input.json; else bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p6/scripts/task_exec_p6.sh train --pt train input.json --restart model.ckpt; fi }'&&bash \"$SW_GPU_STAGE/gpu_container_exec.sh\" bash /public/home/scnethpc26111/stageweave_p6/scripts/task_exec_p6.sh train --pt freeze",
+        "workdir": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/joint/iter.000000/00.train/001",
+        "io": {
+          "forward_common": [
+            "data.init/Si16/type_map.raw",
+            "data.init/Si16/set.000",
+            "data.init/Si2/type_map.raw",
+            "data.init/Si16/type.raw",
+            "data.init/Si2/type.raw",
+            "data.init/Si2/set.000"
+          ],
+          "forward": [
+            "input.json"
+          ],
+          "backward": [
+            "lcurve.out",
+            "train.log",
+            "checkpoint",
+            "frozen_model.pth",
+            "model.ckpt.pt"
+          ]
+        },
+        "atomic": true
+      },
+      "resource_context": {
+        "stage_budget": {
+          "number_node": 1,
+          "cpu_per_node": 8,
+          "gpu_per_node": 1,
+          "memory_per_node_mib": 24576,
+          "group_size": 1,
+          "para_deg": 1
+        },
+        "group_size": 1,
+        "para_deg": 1,
+        "task_request_source": "submission_budget_only"
+      }
+    },
+    "nodes": 1,
+    "ranks_per_node": 1,
+    "cpus_per_rank": 1,
+    "memory_per_node_mib": 0,
+    "dcus_per_node": 0,
+    "launcher": "shell",
+    "distributed": false,
+    "auto_nodes": false,
+    "total_cpus": 0,
+    "total_memory_mib": 0,
+    "total_dcus": 0,
+    "execution_mode": "unknown",
+    "placement_policy": "original_only",
+    "total_ranks": 0,
+    "dcus_per_rank": 0,
+    "relayout": "fixed",
+    "placement_reason": "",
+    "attrs": {
+      "kind": "train",
+      "cpus": 8,
+      "dcus": 1,
+      "steps": 200,
+      "work": 200.0
+    }
+  }
+]

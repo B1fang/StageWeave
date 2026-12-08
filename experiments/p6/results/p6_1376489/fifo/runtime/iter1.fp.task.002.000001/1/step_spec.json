@@ -1,0 +1,84 @@
+{
+  "task_id": "iter1.fp.task.002.000001",
+  "attempt": 1,
+  "command": "srun --exclusive --exact -n 8 -c 1 --mem-per-cpu=2048M --gres=none --mpi=pmix --cpu-bind=cores bash /public/home/scnethpc26111/stageweave_p6/abacus_mpi/bin/abacus_mpi.sh",
+  "payload": "bash /public/home/scnethpc26111/stageweave_p6/abacus_mpi/bin/abacus_mpi.sh",
+  "execution": {
+    "allow_cross_node": false,
+    "baseline_layout": {
+      "cpus_per_rank": 1,
+      "nodes": 1,
+      "ranks_per_node": 8,
+      "total_ranks": 8
+    },
+    "conditional": null,
+    "cpus_per_rank": 1,
+    "dcus_per_node": null,
+    "dcus_per_rank": null,
+    "distributed": true,
+    "launcher": "srun",
+    "mode": "mpi",
+    "nodes": 1,
+    "payload": "bash /public/home/scnethpc26111/stageweave_p6/abacus_mpi/bin/abacus_mpi.sh",
+    "placement_policy": "remap",
+    "provenance": {
+      "command": "dpgen_task.command",
+      "io": "dpgen_make_submission.forward_backward_files",
+      "resources": "dpgen_make_submission.mdata_resources",
+      "status": "resolved",
+      "workdir": "dpgen_make_submission.work_path+task_work_path"
+    },
+    "rank_relayout_enabled": false,
+    "rank_relayout_supported": true,
+    "ranks_per_node": 8,
+    "reason": "explicit srun topology",
+    "resource_status": "task_resolved",
+    "stage_budget": {
+      "cpu_per_node": 8,
+      "gpu_per_node": 0,
+      "group_size": 1,
+      "memory_per_node_mib": 16384,
+      "number_node": 2,
+      "para_deg": 1
+    },
+    "status": "resolved",
+    "task_request_source": "explicit_command",
+    "template": "dpgen_abacus_direct_v1",
+    "total_ranks": 8
+  },
+  "payload_label": null,
+  "cwd": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/fifo/runtime/iter1.fp.task.002.000001/1/stage/task.002.000001",
+  "native_cwd": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/fifo/system_views/iter1/002/iter.000001/02.fp/task.002.000001",
+  "resources": {
+    "cpus": 8,
+    "memory_mib": 16384,
+    "dcus": 0
+  },
+  "placement": {
+    "task_id": "iter1.fp.task.002.000001",
+    "nodes": [
+      "a02r2n20"
+    ],
+    "request": {
+      "nodes": 1,
+      "resources": {
+        "cpus": 8,
+        "memory_mib": 16384,
+        "dcus": 0
+      },
+      "total_resources": null,
+      "distributed": false,
+      "ranks_per_node": 8,
+      "cpus_per_rank": 1,
+      "launcher": "mpi"
+    },
+    "resources_by_node": {
+      "a02r2n20": {
+        "cpus": 8,
+        "memory_mib": 16384,
+        "dcus": 0
+      }
+    }
+  },
+  "started": 1796727375.1610985
+}

@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "policy": "dag_priority",
+  "relayout": true,
+  "iterations": 2,
+  "tasks": 28
+}

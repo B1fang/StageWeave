@@ -1,0 +1,70 @@
+{
+  "task_id": "iter0.fp.task.000.000001",
+  "attempt": 1,
+  "srun": [
+    "srun",
+    "--export=ALL,LD_LIBRARY_PATH=/public/home/scnethpc26111/stageweave_p6/provisioning/site/h5py.libs:/tmp/sw_p0_1376489/site/lib:/tmp/sw_p0_1376489/site/nvidia/cuda_runtime/lib:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib",
+    "--jobid=1376489",
+    "--exclusive",
+    "--exact",
+    "--mpi=pmix",
+    "--nodes=1",
+    "--nodelist=a02r2n20",
+    "--ntasks-per-node=8",
+    "--cpus-per-task=1",
+    "--mem=16384M",
+    "--gres=none",
+    "--cpu-bind=cores",
+    "--chdir=/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/fifo/runtime/iter0.fp.task.000.000001/1/stage/task.000.000001",
+    "env",
+    "LD_LIBRARY_PATH=/public/home/scnethpc26111/stageweave_p6/provisioning/site/h5py.libs:/tmp/sw_p0_1376489/site/lib:/tmp/sw_p0_1376489/site/nvidia/cuda_runtime/lib:/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/llvm/lib:/public/software/compiler/dtk-26.04/lib:/public/software/compiler/dtk-26.04/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/public/software/compiler/dtk-26.04/opencl/lib",
+    "bash",
+    "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/fifo/runtime/iter0.fp.task.000.000001/1/payload.sh"
+  ],
+  "placement": {
+    "task_id": "iter0.fp.task.000.000001",
+    "nodes": [
+      "a02r2n20"
+    ],
+    "request": {
+      "nodes": 1,
+      "resources": {
+        "cpus": 8,
+        "memory_mib": 16384,
+        "dcus": 0
+      },
+      "total_resources": null,
+      "distributed": false,
+      "ranks_per_node": 8,
+      "cpus_per_rank": 1,
+      "launcher": "mpi"
+    },
+    "resources_by_node": {
+      "a02r2n20": {
+        "cpus": 8,
+        "memory_mib": 16384,
+        "dcus": 0
+      }
+    }
+  },
+  "started": 1796727026.055166,
+  "directory": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/fifo/runtime/iter0.fp.task.000.000001/1",
+  "native_cwd": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/fifo/system_views/iter0/000/iter.000000/02.fp/task.000.000001",
+  "execution_cwd": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/fifo/runtime/iter0.fp.task.000.000001/1/stage/task.000.000001",
+  "forward_common": [],
+  "forward": [
+    "INPUT",
+    "STRU",
+    "pporb",
+    "KPT"
+  ],
+  "payload_script": "/public/home/scnethpc26111/stageweave_p6/results/p6_1376489/fifo/runtime/iter0.fp.task.000.000001/1/payload.sh",
+  "heterogeneous_step": false,
+  "ended": 1796727032.2818387,
+  "exit_code": 0,
+  "backward": [
+    "output",
+    "OUT.ABACUS"
+  ],
+  "outputs_validated": true
+}

@@ -1,0 +1,540 @@
+{
+  "all_rng_equivalent": true,
+  "baseline": "native (Controlled Baseline: same scientific RNG streams)",
+  "cases": {
+    "fifo": {
+      "iterations": {
+        "0": {
+          "fp_inputs_exact": {
+            "iter.000000/02.fp/task.*/STRU": {
+              "mismatched": [],
+              "native_files": 6,
+              "passed": true,
+              "same_file_set": true
+            }
+          },
+          "labels_and_geometry": {
+            "iter.000000/02.fp/data.000/box.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000000/02.fp/data.000/coord.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000000/02.fp/data.000/energy.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000000/02.fp/data.000/force.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000000/02.fp/data.000/virial.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000000/02.fp/data.001/box.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000000/02.fp/data.001/coord.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000000/02.fp/data.001/energy.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000000/02.fp/data.001/force.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000000/02.fp/data.001/virial.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000000/02.fp/data.002/box.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000000/02.fp/data.002/coord.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000000/02.fp/data.002/energy.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000000/02.fp/data.002/force.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000000/02.fp/data.002/virial.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            }
+          },
+          "process_global_rng": {
+            "rng.iter0.final.pkl": {
+              "numpy_state_equal": true,
+              "python_index_native": 5,
+              "python_index_stageweave": 5,
+              "python_mt_vector_equal": true
+            }
+          },
+          "rng_determined_exact": {
+            "iter.000000/00.train/*/input.json": {
+              "mismatched": [],
+              "native_files": 2,
+              "passed": true,
+              "same_file_set": true
+            },
+            "iter.000000/01.model_devi/task.*/input.lammps": {
+              "mismatched": [],
+              "native_files": 6,
+              "passed": true,
+              "same_file_set": true
+            },
+            "iter.000000/02.fp/candidate.shuffled.*.out": {
+              "mismatched": [],
+              "native_files": 3,
+              "passed": true,
+              "same_file_set": true
+            }
+          }
+        },
+        "1": {
+          "fp_inputs_exact": {
+            "iter.000001/02.fp/task.*/STRU": {
+              "mismatched": [],
+              "native_files": 6,
+              "passed": true,
+              "same_file_set": true
+            }
+          },
+          "labels_and_geometry": {
+            "iter.000001/02.fp/data.000/box.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000001/02.fp/data.000/coord.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000001/02.fp/data.000/energy.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000001/02.fp/data.000/force.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000001/02.fp/data.000/virial.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000001/02.fp/data.001/box.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000001/02.fp/data.001/coord.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000001/02.fp/data.001/energy.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000001/02.fp/data.001/force.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000001/02.fp/data.001/virial.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000001/02.fp/data.002/box.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000001/02.fp/data.002/coord.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000001/02.fp/data.002/energy.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000001/02.fp/data.002/force.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000001/02.fp/data.002/virial.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            }
+          },
+          "process_global_rng": {
+            "rng.iter1.final.pkl": {
+              "numpy_state_equal": true,
+              "python_index_native": 5,
+              "python_index_stageweave": 5,
+              "python_mt_vector_equal": true
+            }
+          },
+          "rng_determined_exact": {
+            "iter.000001/00.train/*/input.json": {
+              "mismatched": [],
+              "native_files": 2,
+              "passed": true,
+              "same_file_set": true
+            },
+            "iter.000001/01.model_devi/task.*/input.lammps": {
+              "mismatched": [],
+              "native_files": 6,
+              "passed": true,
+              "same_file_set": true
+            },
+            "iter.000001/02.fp/candidate.shuffled.*.out": {
+              "mismatched": [],
+              "native_files": 3,
+              "passed": true,
+              "same_file_set": true
+            }
+          }
+        }
+      },
+      "labels_within_1e-6": true,
+      "record_dpgen_exact": true,
+      "rng_equivalent": true
+    },
+    "joint": {
+      "iterations": {
+        "0": {
+          "fp_inputs_exact": {
+            "iter.000000/02.fp/task.*/STRU": {
+              "mismatched": [],
+              "native_files": 6,
+              "passed": true,
+              "same_file_set": true
+            }
+          },
+          "labels_and_geometry": {
+            "iter.000000/02.fp/data.000/box.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000000/02.fp/data.000/coord.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000000/02.fp/data.000/energy.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000000/02.fp/data.000/force.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000000/02.fp/data.000/virial.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000000/02.fp/data.001/box.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000000/02.fp/data.001/coord.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000000/02.fp/data.001/energy.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000000/02.fp/data.001/force.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000000/02.fp/data.001/virial.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000000/02.fp/data.002/box.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000000/02.fp/data.002/coord.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000000/02.fp/data.002/energy.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000000/02.fp/data.002/force.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000000/02.fp/data.002/virial.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            }
+          },
+          "process_global_rng": {
+            "rng.iter0.final.pkl": {
+              "numpy_state_equal": true,
+              "python_index_native": 5,
+              "python_index_stageweave": 5,
+              "python_mt_vector_equal": true
+            }
+          },
+          "rng_determined_exact": {
+            "iter.000000/00.train/*/input.json": {
+              "mismatched": [],
+              "native_files": 2,
+              "passed": true,
+              "same_file_set": true
+            },
+            "iter.000000/01.model_devi/task.*/input.lammps": {
+              "mismatched": [],
+              "native_files": 6,
+              "passed": true,
+              "same_file_set": true
+            },
+            "iter.000000/02.fp/candidate.shuffled.*.out": {
+              "mismatched": [],
+              "native_files": 3,
+              "passed": true,
+              "same_file_set": true
+            }
+          }
+        },
+        "1": {
+          "fp_inputs_exact": {
+            "iter.000001/02.fp/task.*/STRU": {
+              "mismatched": [],
+              "native_files": 6,
+              "passed": true,
+              "same_file_set": true
+            }
+          },
+          "labels_and_geometry": {
+            "iter.000001/02.fp/data.000/box.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000001/02.fp/data.000/coord.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000001/02.fp/data.000/energy.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000001/02.fp/data.000/force.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000001/02.fp/data.000/virial.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000001/02.fp/data.001/box.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000001/02.fp/data.001/coord.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000001/02.fp/data.001/energy.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000001/02.fp/data.001/force.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000001/02.fp/data.001/virial.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000001/02.fp/data.002/box.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000001/02.fp/data.002/coord.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000001/02.fp/data.002/energy.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000001/02.fp/data.002/force.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            },
+            "iter.000001/02.fp/data.002/virial.raw": {
+              "allclose_1e-6": true,
+              "max_abs_error": 0.0,
+              "present": true,
+              "shape_equal": true
+            }
+          },
+          "process_global_rng": {
+            "rng.iter1.final.pkl": {
+              "numpy_state_equal": true,
+              "python_index_native": 5,
+              "python_index_stageweave": 5,
+              "python_mt_vector_equal": true
+            }
+          },
+          "rng_determined_exact": {
+            "iter.000001/00.train/*/input.json": {
+              "mismatched": [],
+              "native_files": 2,
+              "passed": true,
+              "same_file_set": true
+            },
+            "iter.000001/01.model_devi/task.*/input.lammps": {
+              "mismatched": [],
+              "native_files": 6,
+              "passed": true,
+              "same_file_set": true
+            },
+            "iter.000001/02.fp/candidate.shuffled.*.out": {
+              "mismatched": [],
+              "native_files": 3,
+              "passed": true,
+              "same_file_set": true
+            }
+          }
+        }
+      },
+      "labels_within_1e-6": true,
+      "record_dpgen_exact": true,
+      "rng_equivalent": true
+    }
+  }
+}

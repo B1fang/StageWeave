@@ -22,7 +22,10 @@ from .policy import PolicyContext, make_policy
 
 class Scheduler:
     def __init__(self, manager, runtime, ledger, policy, validate, journal, *,
-                 graph=None, max_retries=0, predictor=None):
+                 graph=None, max_retries=0, predictor=None, clock=time.time):
+        # ``clock`` is the only time source (journal timestamps, measured run
+        # times); a simulator passes a virtual clock to run the real engine.
+        self.clock = clock
         self.manager = manager
         self.runtime = runtime
         self.ledger = ledger
@@ -54,7 +57,7 @@ class Scheduler:
     # -- journal ------------------------------------------------------------
     def emit(self, kind, **values):
         with self.journal.open('a') as f:
-            f.write(json.dumps({'time': time.time(), 'kind': kind, **values}, sort_keys=True) + '\n')
+            f.write(json.dumps({'time': self.clock(), 'kind': kind, **values}, sort_keys=True) + '\n')
             f.flush()
 
     # -- context ------------------------------------------------------------
@@ -85,7 +88,8 @@ class Scheduler:
             result = self.runtime.collect(handle, self.validate)
             if result is None:
                 continue
-            actual = max(0.0, time.time() - handle.get('started', time.time()))
+            now = self.clock()
+            actual = max(0.0, now - handle.get('started', now))
             choice = handle.get('choice')
             self.policy.observe(handle['task'], actual, choice)
             self.manager.finish(key, handle['attempt'], *result)
@@ -142,7 +146,7 @@ class Scheduler:
                 self.manager.finish(task.id, attempt, 1, False)
                 raise
             handle['choice'] = choice
-            handle['started'] = handle.get('manifest', {}).get('started', handle.get('started', time.time()))
+            handle['started'] = handle.get('manifest', {}).get('started', handle.get('started', self.clock()))
             handle.setdefault('task', task)
             handle.setdefault('attempt', attempt)
             self.active[task.id] = handle

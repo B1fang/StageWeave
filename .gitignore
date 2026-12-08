@@ -58,3 +58,5 @@ __pycache__/
 # Frozen models (*.pth) are versioned.
 *.restart
 *.pt
+# P6 lifecycle journals carry a graph snapshot per epoch (15 MB each)
+/experiments/p6/results/p6_1376489/*/lifecycle.jsonl

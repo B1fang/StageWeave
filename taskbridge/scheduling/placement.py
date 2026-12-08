@@ -266,7 +266,10 @@ def task_request(task, fallback) -> PlacementRequest:
                               task.total_memory_mib or per_node.memory_mib * task.nodes,
                               task.total_dcus or per_node.dcus * task.nodes)
         minimum = Resources(0, 0, 0) if task.relayout == 'free' else per_node
-        nodes = 0 if task.auto_nodes else task.nodes
+        # ``free`` relayout frees the node count as well as the per-node layout:
+        # a single-node launcher (``srun -n 8``) may then span nodes.  Before
+        # P7 the node count stayed pinned, so P6 relayout could never split.
+        nodes = 0 if (task.auto_nodes or task.relayout == 'free') else task.nodes
         runtime_launcher = ('mpi' if task.launcher in {'srun', 'mpirun', 'mpiexec', 'mpiexec.hydra'}
                             and (task.distributed or task.total_ranks > 1) else 'shell')
         return PlacementRequest(nodes, minimum, task.ranks_per_node,
