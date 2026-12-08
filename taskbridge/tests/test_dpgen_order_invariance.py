@@ -89,5 +89,27 @@ class SelectOrderInvarianceTests(unittest.TestCase):
         self.assertEqual(self.run_order((0, 1), 42), archived)
 
 
+class SortedGlobTests(unittest.TestCase):
+    """DP-GEN ``make_train`` globs ``iter.*/02.fp/data.*`` unsorted, so the
+    next model's training-system order would follow directory (completion)
+    order.  The adapter binds a sorted ``glob`` inside DP-GEN only."""
+
+    def test_dpgen_glob_is_sorted_only_while_bound(self):
+        import glob
+        import dpgen.generator.run as dpgen_run
+        from taskbridge.adapters.dpgen.determinism import bind_sorted_glob
+        with tempfile.TemporaryDirectory() as td:
+            names = [f'data.{i:03d}' for i in (2, 0, 1, 10)]
+            for name in names:
+                (Path(td) / name).mkdir()
+            pattern = os.path.join(td, 'data.*')
+            with bind_sorted_glob():
+                self.assertIsNot(dpgen_run.glob, glob)
+                self.assertEqual(dpgen_run.glob.glob(pattern), sorted(glob.glob(pattern)))
+                self.assertEqual(list(dpgen_run.glob.iglob(pattern)), sorted(glob.glob(pattern)))
+                self.assertIs(glob.glob, glob.glob)  # process-global module untouched
+            self.assertIs(dpgen_run.glob, glob)
+
+
 if __name__ == '__main__':
     unittest.main()

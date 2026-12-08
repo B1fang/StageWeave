@@ -24,6 +24,8 @@ export SW_ROOT=/public/home/scnethpc26111/stageweave-p0-20261116
 # Task cwds and the vendor runtime live on the shared filesystem so every
 # rank of a cross-node Job Step sees the same tree.
 export SW_GPU_STAGE="$P6_RUN/shared_stage"
+# Read by the vendor container wrapper (gpu_container_exec.sh).
+export SW_GPU_RUN="$P6_RUN"
 export P6_ITERS="${P6_ITERS:-2}"
 export P6_CASES="${P6_CASES:-native,fifo,joint}"
 mkdir -p "$P6_RUN" "$SW_GPU_STAGE/python" "$SW_GPU_STAGE/hylog" "$SW_GPU_STAGE/cache/torch/kernels"

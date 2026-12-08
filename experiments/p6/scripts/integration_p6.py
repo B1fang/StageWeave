@@ -289,18 +289,32 @@ def run_stageweave(case, policy_name, relayout):
         loop.stop(); loop.executor.shutdown(wait=True); manager.db.close()
 
 def run_native(case):
+    """Controlled Baseline: native DPDispatcher execution of every Task, with the
+    adapter's scientific decision boundaries.  Select runs once per System (in
+    System index order) on that System's own stream, exactly the decision the
+    StageWeave cases make in completion order; DP-GEN's single ``make_fp``
+    over all Systems would draw every System from one shared stream instead."""
     state = case / 'rng.initial.pkl'
+    def step(mode, name):
+        nonlocal state
+        out = case / f'rng.iter{it}.{name}.pkl'; op(case, mode, state, out, it); state = out
     for it in range(ITERS):
         event(case, 'iteration_started', iteration=it)
         for mode, name in [('make_train', 'after_make_train'), ('train', 'after_train'),
                            ('post_train', 'after_post_train'), ('make_md', 'after_make_md'),
-                           ('md', 'after_md'), ('make_fp', 'after_make_fp'),
-                           ('fp', 'after_fp'), ('post_fp', 'final')]:
-            out = case / f'rng.iter{it}.{name}.pkl'; op(case, mode, state, out, it); state = out
+                           ('md', 'after_md')]:
+            step(mode, name)
+        views = []
+        for sid in range(N_SYSTEMS):
+            view = make_view(case, it, sid)
+            out = case / f'rng.iter{it}.after_select_{sid}.pkl'; op(view, 'select', state, out, it); state = out
+            views.append(view)
+        merge_fp(case, it, views)
+        step('fp', 'after_fp'); step('post_fp', 'final')
         assert (case / it_dir(it) / '02.fp').exists()
         event(case, 'iteration_completed', iteration=it)
     (case / 'accepted.json').write_text(json.dumps({'passed': True, 'backend': 'native_dpdispatcher',
-                                                    'iterations': ITERS}, indent=2))
+                                                    'select': 'per_system_streams', 'iterations': ITERS}, indent=2))
 
 CASES = {'native': (None, False), 'fifo': ('fifo', False), 'lpt': ('lpt', False),
          'joint': ('joint', True), 'joint_norelayout': ('joint', False), 'fifo_relayout': ('fifo', True)}

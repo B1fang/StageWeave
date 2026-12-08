@@ -6,7 +6,9 @@ The iteration is read from CONFIG (``iteration``), so one case directory can
 run several DP-GEN iterations.  Every scientific generation boundary runs on
 an adapter-owned RNG stream derived from (iteration, stage[, system_id]);
 process-global ``random``/``numpy`` state is still carried between operations
-in STATE_IN/STATE_OUT for audit only.
+in STATE_IN/STATE_OUT for audit only.  Every operation also runs with sorted
+``glob`` inside DP-GEN (``bind_sorted_glob``) so directory order, which follows
+Task completion order, cannot change the next model's training input.
 """
 import hashlib, importlib, inspect, json, pickle, random, sys
 from dataclasses import asdict
@@ -16,6 +18,7 @@ import numpy as np
 import dpgen.generator.run as d
 
 from taskbridge.adapters.dpgen import capture_tasks, check_version
+from taskbridge.adapters.dpgen.determinism import bind_sorted_glob
 from taskbridge.adapters.dpgen.rng import bind_dpgen_scientific_rng
 from taskbridge.adapters.scientific_rng import ScientificRNGProvider
 
@@ -48,29 +51,34 @@ def capture(stage, function):
     Path(f'capture_{stage}.json').write_text(json.dumps([asdict(t) for t in specs], indent=2))
 
 
-if mode == 'make_train': scientific_call('train', d.make_train, iteration, j, m)
-elif mode == 'train': scientific_call('train', d.run_train, iteration, j, m)
-elif mode == 'capture_train': capture('train', d.run_train)
-elif mode == 'post_train': d.post_train(iteration, j, m)
-elif mode == 'make_md': scientific_call('md', d.make_model_devi, iteration, j, m)
-elif mode == 'md': scientific_call('md', d.run_model_devi, iteration, j, m)
-# Generate model-devi inputs exactly once while capturing; a separate planning
-# replay would consume a second stream and change LAMMPS velocity seeds.
-elif mode == 'capture_md': capture('md', d.run_model_devi)
-elif mode == 'make_fp': scientific_call('select', d.make_fp, iteration, j, m)
-elif mode == 'select':
-    # Run inside a per-System view whose directory name is the System index.
-    scientific_call('select', d.make_fp, iteration, j, m, system_id=int(Path.cwd().name))
-elif mode == 'fp': d.run_fp(iteration, j, m)
-elif mode == 'capture_fp':
-    with capture_tasks(d, iteration, 'fp') as specs:
-        d.run_fp(iteration, j, m)
-    Path('capture_fp.json').write_text(json.dumps([asdict(t) for t in specs], indent=2))
-elif mode == 'post_fp':
-    d.post_model_devi(iteration, j, m); d.post_fp(iteration, j)
-    for stage in range(4, 9): d.record_iter('record.dpgen', iteration, stage)
-else:
-    raise SystemExit('unknown mode: ' + mode)
+def dispatch():
+    if mode == 'make_train': scientific_call('train', d.make_train, iteration, j, m)
+    elif mode == 'train': scientific_call('train', d.run_train, iteration, j, m)
+    elif mode == 'capture_train': capture('train', d.run_train)
+    elif mode == 'post_train': d.post_train(iteration, j, m)
+    elif mode == 'make_md': scientific_call('md', d.make_model_devi, iteration, j, m)
+    elif mode == 'md': scientific_call('md', d.run_model_devi, iteration, j, m)
+    # Generate model-devi inputs exactly once while capturing; a separate planning
+    # replay would consume a second stream and change LAMMPS velocity seeds.
+    elif mode == 'capture_md': capture('md', d.run_model_devi)
+    elif mode == 'make_fp': scientific_call('select', d.make_fp, iteration, j, m)
+    elif mode == 'select':
+        # Run inside a per-System view whose directory name is the System index.
+        scientific_call('select', d.make_fp, iteration, j, m, system_id=int(Path.cwd().name))
+    elif mode == 'fp': d.run_fp(iteration, j, m)
+    elif mode == 'capture_fp':
+        with capture_tasks(d, iteration, 'fp') as specs:
+            d.run_fp(iteration, j, m)
+        Path('capture_fp.json').write_text(json.dumps([asdict(t) for t in specs], indent=2))
+    elif mode == 'post_fp':
+        d.post_model_devi(iteration, j, m); d.post_fp(iteration, j)
+        for stage in range(4, 9): d.record_iter('record.dpgen', iteration, stage)
+    else:
+        raise SystemExit('unknown mode: ' + mode)
+
+
+with bind_sorted_glob():
+    dispatch()
 if len(sys.argv) > 4:
     with open(sys.argv[4], 'wb') as f:
         pickle.dump((random.getstate(), np.random.get_state()), f)

@@ -20,4 +20,16 @@ FP 用真实的 MPI ABACUS（`srun -n N --mpi=pmix`），StageWeave 可以把 FP
 | Job | 内容 | 状态 |
 |---|---|---|
 | 1206595 | ABACUS MPI 编译 | 编译成功；数值检查脚本 bug，已修复 |
-| 1375756 | 两轮冒烟：native / fifo / joint | 已提交 |
+| 1375756 | 两轮冒烟 | 失败：sbatch 漏导出 `SW_GPU_RUN`，三个 case 的首个 Train 立即退出；ABACUS 检查完成 |
+| 1375800 | 两轮冒烟 | 三个 case 两轮全部完成（native 636 s、fifo 596 s、joint 599 s，toy 规模不作性能结论）；科学等价 **未通过**，原因见下 |
+| 1376026 | 两轮冒烟（修复后） | 已提交 |
+
+### 1375800 的等价性失败与修复
+
+- 一致：第 0 轮训练种子、两轮 LAMMPS 输入、`record.dpgen`、两轮结束时的进程全局 Python/NumPy RNG（含 index）。
+- 不一致 1：候选帧集合相同但顺序不同。native 用一次 `make_fp` 让所有 System 共享 `(iter, select)` 一条流，StageWeave 每个 System 一条流。
+  这是基准实现错误：Controlled Baseline 现在也按 System 序逐个 Select（每 System 一条流），FP 仍由原生 DPDispatcher 执行。
+- 不一致 2：第 1 轮 `input.json` 的训练系统顺序不同。DP-GEN `make_train` 用未排序的 `glob("iter.*/02.fp/data.*")`（`run.py:1257`），
+  目录顺序随 FP 完成顺序变化。新增 `adapters/dpgen/determinism.bind_sorted_glob`，所有控制操作中 DP-GEN 内部的 `glob` 返回排序结果（两条路径都绑定）。
+- ABACUS：跨节点 8 rank 与单节点 8 rank 逐位相同；4 rank 与 8 rank 能量差 2.6e-6 eV、力差 8.6e-3 eV/Å（超出脚本 1e-3 阈值，推测为 SCF 收敛精度与并行划分所致）。
+- joint 本轮没有发生 FP 跨节点拆分：每节点 24 CPU，8 rank FP 总能单节点放下。正式实验需要设计出拆分有收益的资源压力。

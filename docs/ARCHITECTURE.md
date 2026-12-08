@@ -51,6 +51,10 @@ DependencyManager (state/manager.py)       DynamicGraph (state/graph.py)
 
 `tests/test_dpgen_order_invariance.py` 用真实 DP-GEN `make_fp` 和 P2 fixture 验证：System 的 Select 顺序反转、全局 RNG 处于不同状态时，候选结构和 FP 输入哈希都不变，并且与归档的 P5-F 结果一致。去掉 RNG 绑定后该测试会失败。
 
+除 RNG 外，DP-GEN 还有依赖目录顺序的决策：`make_train` 用未排序的 `glob` 收集上一轮标签数据，目录顺序随 FP 完成顺序变化。`adapters/dpgen/determinism.bind_sorted_glob` 在每个控制操作中让 DP-GEN 内部的 `glob` 返回排序结果。
+
+对照基准（Controlled Baseline）必须做出与 Adapter 相同的科学决策：原生 DPDispatcher 执行每个 Task，但 Select 也按 System 逐个使用各自的流（P6 `run_native`）。
+
 仍为 OPEN：进程全局 `random` 的 *index* 与原生批量提交不完全相同（`capture_tasks` 按 System 调用 DPDispatcher `generate_jobs()`，原生按 Stage 调用一次）。科学输出不受影响，但多轮迭代下的完全等价尚未证明，见 `experiments/p5/docs/p5f_final_boundary_audit.md`。接入新应用时，必须为它提供同等的顺序无关保证和测试。
 
 ## 已知未解耦部分
