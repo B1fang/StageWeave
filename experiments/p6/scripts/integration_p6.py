@@ -217,7 +217,9 @@ def load_capture(case, name, it):
 
 def run_stageweave(case, policy_name, relayout):
     manager = DependencyManager(case / 'manager.sqlite'); graph = DynamicGraph(manager)
-    allocation = AllocationResources.from_environment()
+    # SW_REQUIRE_EXCLUSIVE=1: refuse shared nodes (other tenants contaminate timings).
+    allocation = AllocationResources.from_environment(
+        require_exclusive=os.environ.get('SW_REQUIRE_EXCLUSIVE') == '1')
     (case / 'allocation_resources.json').write_text(json.dumps(allocation.as_dict(), indent=2))
     ledger = NodeLedger(allocation, request)
     runtime = MultiNodeSlurmRuntime(case / 'runtime', os.environ['SLURM_JOB_ID'], staging=DispatcherStaging())

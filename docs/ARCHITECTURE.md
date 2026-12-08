@@ -20,6 +20,12 @@ DependencyManager (state/manager.py)       DynamicGraph (state/graph.py)
                    └──────────────▶ Manager ──▶ Adapter
 ```
 
+## 设计前提：独占节点的私有资源池
+
+StageWeave 面向独占分配的整节点：分配到的节点构成私有资源池，账本假定没有其他用户占用这些资源，调度器在池内尽量做到最优。
+`AllocationResources` 会检测分配是否独占：Slurm 的 `OverSubscribe=NO`，且每个节点分配到的 CPU 等于 `CPUTot`。检测结果写入 `allocation_resources.json`；传入 `require_exclusive=True`（实验驱动里设 `SW_REQUIRE_EXCLUSIVE=1`）时，分配不独占或无法确认就直接拒绝运行。
+外部租户造成的干扰不在设计范围内。P7 实测共享节点上同一 FP 最多慢 1.7 倍，这类数据不能用于性能结论。我们自己的任务在同一节点上相互干扰（内存带宽、NUMA）则在范围内。
+
 ## 插拔点
 
 | 插拔点 | 接口 | 内置实现 |

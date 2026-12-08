@@ -46,6 +46,26 @@ class MultiNodeLedgerTests(unittest.TestCase):
             hostnames=['n01', 'n02', 'n03'])
         self.assertEqual(found_numeric.nodes[0].capacity.memory_mib, 16384)
 
+    def test_exclusivity_needs_no_oversubscribe_and_whole_nodes(self):
+        job = ('JobId=7 NumNodes=2 NumCPUs={n} MinMemoryNode=480G OverSubscribe={o} '
+               'AllocTRES=cpu={n},mem=960G,node=2,gres/dcu=16 TresPerNode=gres/dcu:8')
+        nodes = 'NodeName=a CPUTot=128 RealMemory=510000\nNodeName=b CPUTot=128 RealMemory=510000\n'
+        def discover(cpus, oversubscribe, node_text=nodes, **kw):
+            return AllocationResources.from_environment(
+                job_id='7', job_text=job.format(n=2 * cpus, o=oversubscribe),
+                environ={'SLURM_JOB_NODELIST': 'a,b', 'SLURM_JOB_CPUS_PER_NODE': f'{cpus}(x2)',
+                         'SLURM_MEM_PER_NODE': '491520'},
+                hostnames=['a', 'b'], node_text=node_text, **kw)
+        self.assertIs(discover(128, 'NO').exclusive, True)
+        self.assertIs(discover(32, 'OK').exclusive, False)      # shared partial nodes
+        self.assertIs(discover(32, 'NO').exclusive, False)      # not whole nodes
+        self.assertIsNone(discover(128, 'NO', node_text='').exclusive)   # cannot verify
+        self.assertTrue(discover(128, 'NO').as_dict()['exclusive'])
+        with self.assertRaises(RuntimeError):
+            discover(32, 'OK', require_exclusive=True)
+        with self.assertRaises(RuntimeError):
+            discover(128, 'NO', node_text='', require_exclusive=True)
+
     def test_gang_placement_is_atomic_and_ledger_returns_to_zero(self):
         ledger = NodeResourceManager(self.allocation())
         request = PlacementRequest(2, Resources(8, 16384, 1), ranks_per_node=2,

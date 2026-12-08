@@ -72,6 +72,28 @@ def _field(text: str, name: str) -> str | None:
     match = re.search(rf'\b{name}=([^\s]+)', text)
     return match.group(1) if match else None
 
+def _exclusivity(job_text: str, hostnames: list[str], cpus: list[int], node_text: str | None):
+    """Return ``(exclusive, evidence)`` from ``OverSubscribe`` and per-node CPUTot."""
+    oversubscribe = _field(job_text, 'OverSubscribe')
+    if node_text is None:
+        try:
+            node_text = subprocess.run(['scontrol', 'show', 'node', ','.join(hostnames)],
+                                       text=True, capture_output=True, check=True).stdout
+        except (OSError, subprocess.CalledProcessError):
+            node_text = ''
+    totals = {}
+    for block in re.split(r'(?=NodeName=)', node_text):
+        name, total = _field(block, 'NodeName'), _field(block, 'CPUTot')
+        if name and total and total.isdigit():
+            totals[name] = int(total)
+    whole = {h: (totals[h] == c if h in totals else None) for h, c in zip(hostnames, cpus)}
+    evidence = {'oversubscribe': oversubscribe, 'allocated_cpus': dict(zip(hostnames, cpus)),
+                'node_cputot': totals, 'whole_node': whole}
+    if oversubscribe is None or any(v is None for v in whole.values()):
+        return None, evidence
+    return oversubscribe.upper() == 'NO' and all(whole.values()), evidence
+
+
 class AllocationResources:
     """Discover the resources of the current Slurm allocation.
 
@@ -81,19 +103,27 @@ class AllocationResources:
     """
 
     def __init__(self, nodes: list[NodeCapacity], *, allocation_id: str,
-                 source: dict):
+                 source: dict, exclusive: bool | None = None, exclusivity: dict | None = None):
         if not nodes:
             raise ValueError('allocation contains no nodes')
         self.nodes = tuple(nodes)
         self.allocation_id = str(allocation_id)
         self.source = source
+        # StageWeave's design target is a private pool of whole nodes: the
+        # ledger assumes nobody else uses them.  ``exclusive`` is True only when
+        # Slurm says the job does not share nodes AND every node's whole CPU
+        # count is allocated; None when it cannot be determined.
+        self.exclusive = exclusive
+        self.exclusivity = exclusivity or {}
 
     @classmethod
     def from_environment(cls, *, job_id: str | None = None,
                          job_text: str | None = None,
                          environ: dict | None = None,
                          hostnames: list[str] | None = None,
-                         gres_name: str = 'dcu'):
+                         gres_name: str = 'dcu',
+                         node_text: str | None = None,
+                         require_exclusive: bool = False):
         env = dict(os.environ if environ is None else environ)
         job_id = str(job_id or env.get('SLURM_JOB_ID', ''))
         if not job_id:
@@ -139,7 +169,10 @@ class AllocationResources:
             raise RuntimeError('per-node CPU allocation is unavailable')
         nodes = [NodeCapacity(name, Resources(c, m, d))
                  for name, c, m, d in zip(hostnames, cpus, memories, dcus)]
-        return cls(nodes, allocation_id=job_id,
+        exclusive, exclusivity = _exclusivity(job_text, hostnames, cpus, node_text)
+        if require_exclusive and exclusive is not True:
+            raise RuntimeError(f'allocation {job_id} is not verifiably exclusive: {exclusivity}')
+        return cls(nodes, allocation_id=job_id, exclusive=exclusive, exclusivity=exclusivity,
                    source={'job_text': job_text, 'environment': {
                        k: env.get(k) for k in ('SLURM_JOB_NODELIST',
                                                 'SLURM_JOB_CPUS_PER_NODE',
@@ -149,4 +182,6 @@ class AllocationResources:
     def as_dict(self):
         return {'allocation_id': self.allocation_id,
                 'nodes': [{'name': n.name, 'capacity': asdict(n.capacity)}
-                          for n in self.nodes], 'source': self.source}
+                          for n in self.nodes],
+                'exclusive': self.exclusive, 'exclusivity': self.exclusivity,
+                'source': self.source}
