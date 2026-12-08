@@ -1,0 +1,14 @@
+{"label":"single_cores","rep":1,"rc":0,"wall_s":45.664169107,"energy_ev":"-5770.9325478033606487","tenants":"a02r1n17:1 a02r1n18:1 "}
+{"label":"single_cores","rep":2,"rc":0,"wall_s":45.380528590,"energy_ev":"-5770.9325478033606487","tenants":"a02r1n17:1 a02r1n18:1 "}
+{"label":"single_nobind","rep":1,"rc":0,"wall_s":45.529558945,"energy_ev":"-5770.9325478033606487","tenants":"a02r1n17:1 a02r1n18:1 "}
+{"label":"single_nobind","rep":2,"rc":0,"wall_s":45.824325582,"energy_ev":"-5770.9325478033606487","tenants":"a02r1n17:1 a02r1n18:1 "}
+{"label":"single_nosmt","rep":1,"rc":0,"wall_s":45.338529775,"energy_ev":"-5770.9325478033606487","tenants":"a02r1n17:1 a02r1n18:1 "}
+{"label":"single_nosmt","rep":2,"rc":0,"wall_s":45.343491597,"energy_ev":"-5770.9325478033606487","tenants":"a02r1n17:1 a02r1n18:1 "}
+{"label":"single_cyclic","rep":1,"rc":0,"wall_s":45.384956373,"energy_ev":"-5770.9325478033606487","tenants":"a02r1n17:1 a02r1n18:1 "}
+{"label":"single_cyclic","rep":2,"rc":0,"wall_s":45.319608551,"energy_ev":"-5770.9325478033606487","tenants":"a02r1n17:1 a02r1n18:1 "}
+{"label":"single_vader","rep":1,"rc":0,"wall_s":42.600084681,"energy_ev":"-5770.9325478033606487","tenants":"a02r1n17:1 a02r1n18:1 "}
+{"label":"single_vader","rep":2,"rc":0,"wall_s":42.596417162,"energy_ev":"-5770.9325478033606487","tenants":"a02r1n17:1 a02r1n18:1 "}
+{"label":"split_tcp","rep":1,"rc":0,"wall_s":40.808379586,"energy_ev":"-5770.9325478033606487","tenants":"a02r1n17:1 a02r1n18:1 "}
+{"label":"split_tcp","rep":2,"rc":0,"wall_s":40.491860675,"energy_ev":"-5770.9325478033606487","tenants":"a02r1n17:1 a02r1n18:1 "}
+{"label":"split_vader","rep":1,"rc":0,"wall_s":39.099248373,"energy_ev":"-5770.9325478033606487","tenants":"a02r1n17:1 a02r1n18:1 "}
+{"label":"split_vader","rep":2,"rc":0,"wall_s":38.775658706,"energy_ev":"-5770.9325478033606487","tenants":"a02r1n17:1 a02r1n18:1 "}
