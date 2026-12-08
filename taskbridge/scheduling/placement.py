@@ -23,6 +23,7 @@ class PlacementContext:
     capacity: dict                  # node -> capacity Resources
     running: dict                   # task_id -> Placement of running Tasks
     order: list                     # deterministic node order
+    running_tasks: dict = None      # task_id -> TaskSpec (when the ledger knows it)
 
 
 _PLACEMENTS: dict[str, Callable] = {}
@@ -91,6 +92,7 @@ class NodeResourceManager:
             raise ValueError('node capacities must be non-empty and unique')
         self.reserved = {name: Resources(0, 0, 0) for name in self.nodes}
         self.running: dict[str, Placement] = {}
+        self.running_tasks: dict[str, Any] = {}
 
     def _free(self, name):
         cap, used = self.nodes[name], self.reserved[name]
@@ -228,7 +230,7 @@ class NodeResourceManager:
             return None
 
         ctx = PlacementContext(task_id, task, request, self.free(), dict(self.nodes),
-                               dict(self.running), order)
+                               dict(self.running), order, dict(self.running_tasks))
         selected, allocation = self.strategy(valid, ctx)
         placement = Placement(task_id, tuple(selected), request, allocation)
         for name in selected:
@@ -238,11 +240,14 @@ class NodeResourceManager:
                                             old.memory_mib + need.memory_mib,
                                             old.dcus + need.dcus)
         self.running[task_id] = placement
+        if task is not None:
+            self.running_tasks[task_id] = task
         self._assert_invariants()
         return placement
 
     def release(self, task_id: str):
         placement = self.running.pop(task_id)
+        self.running_tasks.pop(task_id, None)
         for name in placement.nodes:
             old = self.reserved[name]
             need = placement.resources_by_node[name]

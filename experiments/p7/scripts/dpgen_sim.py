@@ -18,13 +18,13 @@ import json
 import math
 import random
 import tempfile
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 
 from taskbridge.model import NodeCapacity, Resources, TaskSpec
 from taskbridge.scheduling import (EMAPredictor, Estimate, NodeLedger, Plan, Policy, Choice,
                                    Scheduler, make_policy, register_policy)
-from taskbridge.simulation import SimRuntime, VirtualClock
+from taskbridge.simulation import RateSimRuntime, SimRuntime, VirtualClock
 from taskbridge.state import DependencyManager, DynamicGraph
 
 
@@ -83,12 +83,15 @@ class Allocation:
 class OraclePredictor:
     """Exact single-node durations from the cost model (no learning error)."""
 
-    def __init__(self, cost: CostModel):
+    def __init__(self, cost: CostModel, model=None):
         self.cost = cost
+        self.model = model
 
     def predict(self, task):
         a = task.attrs
-        if a['kind'] == 'train':
+        if self.model is not None:       # alone time (interference unknown to the predictor)
+            s = self.model.work(task, None)
+        elif a['kind'] == 'train':
             s = self.cost.train_s
         elif a['kind'] == 'md':
             s = self.cost.md_seconds(a['atoms'])
@@ -141,7 +144,11 @@ def _request(cost):
 
 
 def run_case(workload: Workload, alloc: Allocation, cost: CostModel, policy: str, *,
-             relayout=False, predictor='ema', downstream_hint=True, seed=0, journal_dir=None):
+             relayout=False, predictor='ema', downstream_hint=True, seed=0, journal_dir=None,
+             model=None, placement='best_fit'):
+    """``model`` (e.g. exclusive_model.ExclusiveModel) switches to the rate-based
+    runtime with co-location slowdown; ``placement`` names a registered
+    node-placement strategy."""
     rng = random.Random(seed)
     jitter = {}
 
@@ -169,9 +176,18 @@ def run_case(workload: Workload, alloc: Allocation, cost: CostModel, policy: str
     clock = VirtualClock(0.0)
     manager = DependencyManager(root / 'manager.sqlite')
     graph = DynamicGraph(manager)
-    ledger = NodeLedger([NodeCapacity(f'n{i}', Resources(*n)) for i, n in enumerate(alloc.nodes)], _request(cost))
-    runtime = SimRuntime(clock, duration)
-    pred = OraclePredictor(cost) if predictor == 'oracle' else EMAPredictor(None, None, online=True)
+    if model is not None:
+        cost = replace(cost, train_cpus=model.train_cpus, train_mem=model.train_mem, md_cpus=model.md_cpus,
+                       md_mem=model.md_mem, fp_mem_per_rank=model.fp_mem_per_rank, train_s=model.train_s,
+                       md_s=model.md_s, md_per_atom=0.0)
+    ledger = NodeLedger([NodeCapacity(f'n{i}', Resources(*n)) for i, n in enumerate(alloc.nodes)], _request(cost),
+                        placement=placement)
+    if model is None:
+        runtime = SimRuntime(clock, duration)
+    else:
+        runtime = RateSimRuntime(clock, lambda t, p: model.work(t, p) * noise(t.id), model.slowdown)
+    fp_alone = (lambda a, r: model.fp_alone(a, r)) if model is not None else cost.fp_seconds
+    pred = OraclePredictor(cost, model) if predictor == 'oracle' else EMAPredictor(None, None, online=True)
     sched = Scheduler(manager, runtime, ledger, make_policy(policy, predictor=pred), lambda t: True,
                       root / 'lifecycle.jsonl', graph=graph, clock=clock)
     ops = []
@@ -201,7 +217,7 @@ def run_case(workload: Workload, alloc: Allocation, cost: CostModel, policy: str
                 train_released = acted = True
                 op('post_train+make_md+capture_md', it, 3)
                 for s, atoms in enumerate(workload.systems):
-                    down = cost.fp_seconds(atoms, workload.ranks(atoms)) if downstream_hint else 0.0
+                    down = fp_alone(atoms, workload.ranks(atoms)) if downstream_hint else 0.0
                     tasks = [_task(f'iter{it}.md.task.{s:03d}.{t:06d}', f'iter{it}.md.system{s}',
                                    {'kind': 'md', 'cpus': cost.md_cpus, 'dcus': 1, 'group': f'system{s}',
                                     'atoms': atoms, 'steps': 500, 'work': float(atoms * 500),
@@ -218,7 +234,7 @@ def run_case(workload: Workload, alloc: Allocation, cost: CostModel, policy: str
                 atoms = workload.systems[s]; r = workload.ranks(atoms)
                 fps = [_task(f'iter{it}.fp.task.{s:03d}.{k:06d}', f'iter{it}.fp.system{s}',
                              {'kind': 'fp', 'cpus': r, 'dcus': 0, 'group': f'system{s}', 'atoms': atoms,
-                              'work': float(atoms ** 3)},
+                              'work': float(atoms ** 3), 'interference': 'cpu_memory'},
                              nodes=1, ranks_per_node=r, cpus_per_rank=1,
                              memory_per_node_mib=r * cost.fp_mem_per_rank, launcher='srun', distributed=True,
                              execution_mode='mpi', placement_policy='remap', total_ranks=r,
@@ -238,7 +254,12 @@ def run_case(workload: Workload, alloc: Allocation, cost: CostModel, policy: str
         iter_spans.append(clock() - it_start)
     makespan = clock()
     manager.db.close(); tmp.cleanup()
-    return summarize(runtime.records, ops, makespan, iter_spans, alloc, policy, relayout, predictor)
+    out = summarize(runtime.records, ops, makespan, iter_spans, alloc, policy, relayout, predictor)
+    out['placement'] = placement
+    fps = [r for r in runtime.records if r['attrs']['kind'] == 'fp' and 'alone_s' in r]
+    if fps:
+        out['fp_mean_stretch'] = round(sum(r['seconds'] / r['alone_s'] for r in fps) / len(fps), 3)
+    return out
 
 
 def summarize(records, ops, makespan, iter_spans, alloc, policy, relayout, predictor):
