@@ -50,6 +50,10 @@ export LD_LIBRARY_PATH="$MPI_LIB:$LD_LIBRARY_PATH"
 export OMPI_MCA_orte_tmpdir_base="/tmp/sw_p6_ompi_\${SLURM_JOB_ID:-x}"
 export OMPI_MCA_opal_tmpdir_base="\$OMPI_MCA_orte_tmpdir_base"
 export OMPI_MCA_btl=self,tcp
+# Nodes also carry docker0/flannel/ib addresses that are not routable between
+# nodes; letting TCP pick them hangs cross-node Steps (job 1376026).
+export OMPI_MCA_btl_tcp_if_include=10.0.0.0/8
+export OMPI_MCA_oob_tcp_if_include=10.0.0.0/8
 export OMPI_MCA_shmem=mmap
 export OMPI_MCA_mca_base_component_path="/public/software/mpi/openmpi/openmpi-4.1.8/lib/openmpi"
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1

@@ -22,7 +22,8 @@ FP 用真实的 MPI ABACUS（`srun -n N --mpi=pmix`），StageWeave 可以把 FP
 | 1206595 | ABACUS MPI 编译 | 编译成功；数值检查脚本 bug，已修复 |
 | 1375756 | 两轮冒烟 | 失败：sbatch 漏导出 `SW_GPU_RUN`，三个 case 的首个 Train 立即退出；ABACUS 检查完成 |
 | 1375800 | 两轮冒烟 | 三个 case 两轮全部完成（native 636 s、fifo 596 s、joint 599 s，toy 规模不作性能结论）；科学等价 **未通过**，原因见下 |
-| 1376026 | 两轮冒烟（修复后） | 已提交 |
+| 1376026 | 两轮冒烟（修复后） | 取消：native 第 1 轮 FP 的跨节点 Step 在 ABACUS 计算结束后挂起（一个 4:40 才退出，一个 >17 min）。节点上有 docker0/flannel/ib 等节点间不可路由的地址，OpenMPI TCP 未限定网卡。`abacus_mpi.sh` 增加 `OMPI_MCA_btl_tcp_if_include=10.0.0.0/8`（eno1） |
+| 1376216 | 两轮冒烟（限定 MPI 网卡后） | 已提交 |
 
 ### 1375800 的等价性失败与修复
 
