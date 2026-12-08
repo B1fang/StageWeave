@@ -49,6 +49,8 @@ cat > "$OUT/bin/abacus_mpi.sh" <<ENV
 export LD_LIBRARY_PATH="$MPI_LIB:$LD_LIBRARY_PATH"
 export OMPI_MCA_orte_tmpdir_base="/tmp/sw_p6_ompi_\${SLURM_JOB_ID:-x}"
 export OMPI_MCA_opal_tmpdir_base="\$OMPI_MCA_orte_tmpdir_base"
+# UCX PML hangs in MPI_Finalize (del_procs) across nodes (job 1376216); use ob1.
+export OMPI_MCA_pml=ob1
 export OMPI_MCA_btl=self,tcp
 # Nodes also carry docker0/flannel/ib addresses that are not routable between
 # nodes; letting TCP pick them hangs cross-node Steps (job 1376026).
