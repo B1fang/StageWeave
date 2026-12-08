@@ -27,7 +27,15 @@ FP 用真实的 MPI ABACUS（`srun -n N --mpi=pmix`），StageWeave 可以把 FP
 | 1376304 | 两轮冒烟（ob1 + 10.x TCP；跨节点检查 5 次） | 门禁拦截：第 3 次跨节点运行 2 s 启动失败（日志被覆盖），未进入工作流 |
 | 1376331、1376374 | MPI 诊断 | 1 s 失败：脚本在导出 `SW_ROOT` 前 source `cpu_env.sh`（`set -u`），输出被重定向而不可见。非节点问题 |
 | 1376419 | MPI 诊断：Si16、8 rank、2 节点，各 15 次 | **ob1/TCP 15/15**（约 13.4 s）；UCX 限定单个 IB HCA 12/15，3 次挂起至 120 s 超时（成功时约 10.7 s）。采用 ob1/TCP |
-| 1376489 | 两轮冒烟（ob1/TCP；门禁只拦挂起；StageWeave `max_retries=1`，与 DPDispatcher 默认重提对齐） | 已提交 |
+| **1376489** | 两轮冒烟（ob1/TCP；门禁只拦挂起；StageWeave `max_retries=1`，与 DPDispatcher 默认重提对齐） | **PASS**，见下 |
+
+### 1376489：多轮科学等价 PASS
+
+- 跨节点 ABACUS 门禁 5/5；native 660 s、fifo 610 s、joint 611 s 完成两轮（toy 规模，不作性能结论）。每个 StageWeave case 28 个 Task（每轮 2 Train + 6 MD + 6 FP），无重试。
+- `verify_p6.py`：fifo 与 joint 在第 0、1 轮都与 Controlled Baseline **逐字节一致**：训练 `input.json`（种子与训练系统顺序）、6 个 LAMMPS 输入（速度种子）、3 个候选文件、6 个 FP `STRU`、`record.dpgen`。
+  15 个标签/几何文件最大差为 **0.0**（DCU 训练与 MD 在本规模下逐位可复现）。两轮结束时进程全局 Python RNG 的状态向量与 index（5/5）和 NumPy 状态也相同。
+- 至此 P5-F 留下的“多轮迭代 RNG 等价”在 2 轮、toy 规模、fifo/joint 两种完成顺序下得到实测验证。
+- joint 仍未发生 FP 跨节点拆分（容量充足）；正式实验需要设计资源压力。
 
 ### 1375800 的等价性失败与修复
 

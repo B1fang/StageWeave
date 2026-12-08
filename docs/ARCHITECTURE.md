@@ -55,7 +55,7 @@ DependencyManager (state/manager.py)       DynamicGraph (state/graph.py)
 
 对照基准（Controlled Baseline）必须做出与 Adapter 相同的科学决策：原生 DPDispatcher 执行每个 Task，但 Select 也按 System 逐个使用各自的流（P6 `run_native`）。
 
-仍为 OPEN：进程全局 `random` 的 *index* 与原生批量提交不完全相同（`capture_tasks` 按 System 调用 DPDispatcher `generate_jobs()`，原生按 Stage 调用一次）。科学输出不受影响，但多轮迭代下的完全等价尚未证明，见 `experiments/p5/docs/p5f_final_boundary_audit.md`。接入新应用时，必须为它提供同等的顺序无关保证和测试。
+多轮验证：P6 Job `1376489` 用两轮完整迭代比较 Controlled Baseline 与 fifo、joint（两种不同完成顺序），训练输入、LAMMPS 输入、候选、FP 输入、`record.dpgen` 逐字节一致，标签差为 0，两轮结束时进程全局 RNG 状态（含 index）也相同。覆盖范围：2 轮、toy 规模、LAMMPS + ABACUS 分支；更多轮次、其他引擎分支未覆盖。接入新应用时，必须为它提供同等的顺序无关保证和测试。
 
 ## 已知未解耦部分
 
