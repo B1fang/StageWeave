@@ -1,4 +1,4 @@
-"""P6: two-node DP-GEN iteration with a heterogeneous, realistic Task mix.
+"""P6: two-node DP-GEN iterations with a heterogeneous, realistic Task mix.
 
 Compared with P5-E the workload is parameterized and heterogeneous:
 
@@ -11,7 +11,10 @@ Compared with P5-E the workload is parameterized and heterogeneous:
 
 Cases run back to back in one allocation (``P6_CASES``, e.g.
 ``native,fifo,joint``).  StageWeave cases use the generic engine with a
-policy chosen by name from the registry.
+policy chosen by name from the registry.  Each case runs ``P6_ITERS`` full
+DP-GEN iterations; iteration k+1 trains on the labels of iteration k, so the
+scientific RNG streams are exercised across iterations.  ``native`` binds the
+same streams (Controlled Baseline).
 """
 import hashlib, json, os, pickle, random, re, shutil, subprocess, sys, time
 from dataclasses import asdict, replace
@@ -43,6 +46,7 @@ TRJ_FREQ = int(os.environ.get('P6_TRJ_FREQ', '50'))
 FP_MAX = int(os.environ.get('P6_FP_MAX', '2'))
 FP_RANKS = int(os.environ.get('P6_FP_RANKS', '8'))
 FP_MEM_GIB = int(os.environ.get('P6_FP_MEM_GIB', str(2 * FP_RANKS)))
+ITERS = int(os.environ.get('P6_ITERS', '2'))
 TRAIN_RES = Resources(8, 24576, 1)
 MD_RES = Resources(4, 16384, 1)
 N_SYSTEMS = len(SYSTEMS)
@@ -54,13 +58,16 @@ def event(case, kind, **values):
     with (case / 'adapter_events.jsonl').open('a') as f:
         f.write(json.dumps({'time': time.time(), 'kind': kind, **values}) + '\n')
 
-def op(case, mode, state, out=None):
-    event(case, 'operation_start', mode=mode)
-    args = [sys.executable, str(WORKER), mode, str(case / 'config.json'), str(state)]
+def op(case, mode, state, out=None, it=0):
+    event(case, 'operation_start', mode=mode, iteration=it)
+    args = [sys.executable, str(WORKER), mode, str(case / f'config.iter{it}.json'), str(state)]
     if out: args.append(str(out))
-    with (case / (mode + '.controller.log')).open('w') as log:
+    with (case / f'{mode}.iter{it}.controller.log').open('w') as log:
         subprocess.run(args, cwd=case, stdout=log, stderr=subprocess.STDOUT, check=True)
-    event(case, 'operation_complete', mode=mode)
+    event(case, 'operation_complete', mode=mode, iteration=it)
+
+def it_dir(it):
+    return f'iter.{it:06d}'
 
 def write_native_wrappers(case):
     """Native DPDispatcher Shell commands: one Slurm Step per Task with the
@@ -113,7 +120,7 @@ def prepare(case, native):
         t['training'].update(numb_steps=TRAIN_STEPS, disp_freq=max(1, TRAIN_STEPS // 20),
                              save_freq=TRAIN_STEPS)
         j['model_devi_jobs'] = [dict(sys_idx=list(range(N_SYSTEMS)), temps=TEMPS, nsteps=NSTEPS,
-                                     trj_freq=TRJ_FREQ, ensemble='nvt')]
+                                     trj_freq=TRJ_FREQ, ensemble='nvt') for _ in range(ITERS)]
         fp = dict(j['user_fp_params']); fp.pop('nbands', None)
         fp.update(device='cpu', scf_nmax=100)
         j['user_fp_params'] = fp
@@ -134,11 +141,13 @@ def prepare(case, native):
         m['fp']['machine']['remote_root'] = str(case / 'dispatcher' / 'fp')
         m['fp']['command'] = fp_command()
         seed = int(os.environ.get('SW_SCIENTIFIC_MASTER_SEED', '20261119'))
-        (case / 'config.json').write_text(json.dumps(
-            {'jdata': j, 'mdata': m, 'iteration': 0, 'scientific_rng': {'master_seed': seed},
-             'p6_workload': {'systems': systems, 'temps': TEMPS, 'nsteps': NSTEPS, 'trj_freq': TRJ_FREQ,
-                             'models': MODELS, 'train_steps': TRAIN_STEPS, 'fp_max': FP_MAX,
-                             'fp_ranks': FP_RANKS, 'fp_mem_gib': FP_MEM_GIB}}, indent=2))
+        for it in range(ITERS):
+            (case / f'config.iter{it}.json').write_text(json.dumps(
+                {'jdata': j, 'mdata': m, 'iteration': it, 'scientific_rng': {'master_seed': seed},
+                 'p6_workload': {'systems': systems, 'temps': TEMPS, 'nsteps': NSTEPS, 'trj_freq': TRJ_FREQ,
+                                 'models': MODELS, 'train_steps': TRAIN_STEPS, 'fp_max': FP_MAX,
+                                 'fp_ranks': FP_RANKS, 'fp_mem_gib': FP_MEM_GIB, 'iterations': ITERS}},
+                indent=2))
         random.seed(seed); np.random.seed(seed)
         with (case / 'rng.initial.pkl').open('wb') as f: pickle.dump((random.getstate(), np.random.get_state()), f)
     finally: os.chdir(old)
@@ -171,21 +180,39 @@ def request(task):
 
 def source_version():
     digest = hashlib.sha256()
-    for path in sorted((ROOT / 'taskbridge').glob('*.py')) + [ROOT / 'scripts/integration_p6.py']:
-        digest.update(path.name.encode()); digest.update(path.read_bytes())
+    core = sorted(p for p in (ROOT / 'taskbridge').rglob('*.py') if 'tests' not in p.parts)
+    for path in core + sorted((ROOT / 'scripts').glob('*.py')) + sorted((ROOT / 'scripts').glob('*.sh')):
+        digest.update(str(path.relative_to(ROOT)).encode()); digest.update(path.read_bytes())
     return {'source_sha256': digest.hexdigest()}
 
+def merge_fp(case, it, views):
+    merged = case / it_dir(it) / '02.fp'; merged.mkdir()
+    for view in views:
+        for src in (view / it_dir(it) / '02.fp').iterdir():
+            dst = merged / src.name
+            if src.is_dir(): shutil.copytree(src, dst, symlinks=False)
+            else: shutil.copyfile(src, dst)
+
+def make_view(case, it, sid):
+    """Per-System view of iteration ``it`` in which Select runs for one System."""
+    view = case / 'system_views' / f'iter{it}' / f'{sid:03d}'
+    mdpath = view / it_dir(it) / '01.model_devi'; mdpath.mkdir(parents=True)
+    source = case / it_dir(it) / '01.model_devi'
+    for n in ['cur_job.json'] + [p.name for p in source.glob('graph.*.pth')]:
+        shutil.copy2(source / n, mdpath / n)
+    for t in source.glob(f'task.{sid:03d}.*'): shutil.copytree(t, mdpath / t.name, symlinks=False)
+    cfg = json.loads((case / f'config.iter{it}.json').read_text())
+    for k in ('train', 'model_devi', 'fp'): cfg['mdata'][k]['machine']['remote_root'] = str(view / 'dispatcher' / k)
+    (view / f'config.iter{it}.json').write_text(json.dumps(cfg, indent=2))
+    return view
+
+def load_capture(case, name, it):
+    """Read the worker's capture file and keep a per-iteration copy as evidence."""
+    src = case / name; dst = case / name.replace('.json', f'.iter{it}.json'); shutil.copyfile(src, dst)
+    return [TaskSpec(**x) for x in json.loads(dst.read_text())]
+
 def run_stageweave(case, policy_name, relayout):
-    state = case / 'rng.initial.pkl'
-    make_train_state = case / 'rng.after_make_train.pkl'; op(case, 'make_train', state, make_train_state); state = make_train_state
-    train_state = case / 'rng.after_train.pkl'; op(case, 'capture_train', state, train_state); state = train_state
-    train = [TaskSpec(**x) for x in json.loads((case / 'capture_train.json').read_text())]
-    assert len(train) == MODELS and len({x.id for x in train}) == MODELS
     manager = DependencyManager(case / 'manager.sqlite'); graph = DynamicGraph(manager)
-    for t in train: manager.submit_task(t)
-    manager.seal_scope('iter0.train')
-    for sid in range(N_SYSTEMS): graph.declare_future_scope(f'iter0.md.system{sid}', ['iter0.train'], 'md')
-    for sid in range(N_SYSTEMS): graph.declare_future_scope(f'iter0.fp.system{sid}', [f'iter0.md.system{sid}'], 'fp')
     allocation = AllocationResources.from_environment()
     (case / 'allocation_resources.json').write_text(json.dumps(allocation.as_dict(), indent=2))
     ledger = NodeLedger(allocation, request)
@@ -200,59 +227,59 @@ def run_stageweave(case, policy_name, relayout):
           capacity=asdict(ledger.capacity), nodes=[n.name for n in allocation.nodes])
     loop = EventDrivenScheduler(scheduler, graph, fallback_seconds=.2, journal=case / 'event_epochs.jsonl')
     loop.publish('WORKFLOW_STARTED', case.name)
-    cursor = 0; train_released = False; md_released = set(); fp_released = set(); views = []
+    cursor = 0; state = case / 'rng.initial.pkl'
     try:
-        while True:
-            loop.step(); graph.refresh()
-            for seq, kind, subject in manager.events_after(cursor):
-                event(case, 'manager_event', sequence=seq, event=kind, subject=subject); cursor = seq
-            done = [(k, s) for _, k, s in manager.events_after()]
-            if not train_released and ('scope_completed', 'iter0.train') in done:
-                train_released = True
-                op(case, 'post_train', state, state)
-                op(case, 'make_md', state, state)
-                md_state = case / 'rng.after_md.pkl'; op(case, 'capture_plan_md', state, md_state)
-                md = [TaskSpec(**x) for x in json.loads((case / 'capture_md.json').read_text())]
-                assert len(md) == N_SYSTEMS * len(TEMPS), len(md)
-                by_scope = {sid: [] for sid in range(N_SYSTEMS)}
-                for t in md: by_scope[int(t.scope.rsplit('system', 1)[1])].append(t)
-                for sid, tasks in by_scope.items():
-                    graph.expand_scope(f'iter0.md.system{sid}', tasks); graph.seal_scope(f'iter0.md.system{sid}')
-                event(case, 'md_registered', tasks=[t.id for t in md]); state = md_state
-            completed_md = {int(s.rsplit('system', 1)[1]) for k, s in done
-                            if k == 'scope_completed' and s.startswith('iter0.md.system')}
-            while len(md_released) < len(completed_md):
-                sid = min(completed_md - md_released); md_released.add(sid)
-                view = case / 'system_views' / f'{sid:03d}'; mdpath = view / 'iter.000000/01.model_devi'; mdpath.mkdir(parents=True)
-                source = case / 'iter.000000/01.model_devi'
-                for n in ['cur_job.json'] + [p.name for p in source.glob('graph.*.pth')]:
-                    shutil.copy2(source / n, mdpath / n)
-                for t in source.glob(f'task.{sid:03d}.*'): shutil.copytree(t, mdpath / t.name, symlinks=False)
-                cfg = json.loads((case / 'config.json').read_text())
-                for k in ('train', 'model_devi', 'fp'): cfg['mdata'][k]['machine']['remote_root'] = str(view / 'dispatcher' / k)
-                (view / 'config.json').write_text(json.dumps(cfg, indent=2))
-                nextstate = case / f'rng.after_select_{sid}.pkl'; op(view, 'select', state, nextstate); state = nextstate
-                op(view, 'capture_fp', state)
-                fp = [TaskSpec(**x) for x in json.loads((view / 'capture_fp.json').read_text())]
-                if relayout:
-                    fp = [set_rank_relayout(t, True) for t in fp]
-                graph.expand_scope(f'iter0.fp.system{sid}', fp); graph.seal_scope(f'iter0.fp.system{sid}')
-                event(case, 'fp_registered', system=sid, tasks=[t.id for t in fp],
-                      attrs={t.id: t.attrs for t in fp}); fp_released.add(sid); views.append(view)
-            if (train_released and len(md_released) == N_SYSTEMS and len(fp_released) == N_SYSTEMS
-                    and not scheduler.active and not manager.ready_tasks()):
-                break
-            time.sleep(.2)
-        merged = case / 'iter.000000/02.fp'; merged.mkdir()
-        for view in views:
-            for src in (view / 'iter.000000/02.fp').iterdir():
-                dst = merged / src.name
-                if src.is_dir(): shutil.copytree(src, dst, symlinks=False)
-                else: shutil.copyfile(src, dst)
-        shutil.copyfile(state, case / 'rng.after_fp.pkl')
-        op(case, 'post_fp', case / 'rng.after_fp.pkl', case / 'rng.final.pkl')
+        for it in range(ITERS):
+            out = case / f'rng.iter{it}.after_make_train.pkl'; op(case, 'make_train', state, out, it); state = out
+            out = case / f'rng.iter{it}.after_train.pkl'; op(case, 'capture_train', state, out, it); state = out
+            train = load_capture(case, 'capture_train.json', it)
+            assert len(train) == MODELS and len({x.id for x in train}) == MODELS
+            for t in train: manager.submit_task(t)
+            manager.seal_scope(f'iter{it}.train')
+            for sid in range(N_SYSTEMS): graph.declare_future_scope(f'iter{it}.md.system{sid}', [f'iter{it}.train'], 'md')
+            for sid in range(N_SYSTEMS): graph.declare_future_scope(f'iter{it}.fp.system{sid}', [f'iter{it}.md.system{sid}'], 'fp')
+            event(case, 'iteration_started', iteration=it, train=[t.id for t in train])
+            loop.publish('ITERATION_STARTED', f'iter{it}')
+            train_released = False; md_released = set(); fp_released = set(); views = []
+            while True:
+                loop.step(); graph.refresh()
+                for seq, kind, subject in manager.events_after(cursor):
+                    event(case, 'manager_event', sequence=seq, event=kind, subject=subject); cursor = seq
+                done = {(k, s) for _, k, s in manager.events_after()}
+                if not train_released and ('scope_completed', f'iter{it}.train') in done:
+                    train_released = True
+                    op(case, 'post_train', state, state, it)
+                    op(case, 'make_md', state, state, it)
+                    out = case / f'rng.iter{it}.after_md.pkl'; op(case, 'capture_md', state, out, it); state = out
+                    md = load_capture(case, 'capture_md.json', it)
+                    assert len(md) == N_SYSTEMS * len(TEMPS), len(md)
+                    by_scope = {sid: [] for sid in range(N_SYSTEMS)}
+                    for t in md: by_scope[int(t.scope.rsplit('system', 1)[1])].append(t)
+                    for sid, tasks in by_scope.items():
+                        graph.expand_scope(f'iter{it}.md.system{sid}', tasks); graph.seal_scope(f'iter{it}.md.system{sid}')
+                    event(case, 'md_registered', iteration=it, tasks=[t.id for t in md])
+                completed_md = {int(s.rsplit('system', 1)[1]) for k, s in done
+                                if k == 'scope_completed' and s.startswith(f'iter{it}.md.system')}
+                # Select in completion order (any order is scientifically equivalent:
+                # each System has its own stream, see test_dpgen_order_invariance).
+                for sid in sorted(completed_md - md_released):
+                    md_released.add(sid); view = make_view(case, it, sid)
+                    out = case / f'rng.iter{it}.after_select_{sid}.pkl'; op(view, 'select', state, out, it); state = out
+                    op(view, 'capture_fp', state, None, it)
+                    fp = [TaskSpec(**x) for x in json.loads((view / 'capture_fp.json').read_text())]
+                    if relayout: fp = [set_rank_relayout(t, True) for t in fp]
+                    graph.expand_scope(f'iter{it}.fp.system{sid}', fp); graph.seal_scope(f'iter{it}.fp.system{sid}')
+                    event(case, 'fp_registered', iteration=it, system=sid, tasks=[t.id for t in fp],
+                          attrs={t.id: t.attrs for t in fp}); fp_released.add(sid); views.append(view)
+                if (train_released and len(fp_released) == N_SYSTEMS
+                        and not scheduler.active and not manager.ready_tasks()):
+                    break
+                time.sleep(.2)
+            merge_fp(case, it, views)
+            out = case / f'rng.iter{it}.final.pkl'; op(case, 'post_fp', state, out, it); state = out
+            event(case, 'iteration_completed', iteration=it)
         (case / 'accepted.json').write_text(json.dumps({'passed': True, 'policy': policy.name, 'relayout': relayout,
-                                                        'tasks': len(manager.task_rows())}, indent=2))
+                                                        'iterations': ITERS, 'tasks': len(manager.task_rows())}, indent=2))
     finally:
         for h in scheduler.active.values(): h['process'].terminate()
         for h in scheduler.active.values():
@@ -263,13 +290,17 @@ def run_stageweave(case, policy_name, relayout):
 
 def run_native(case):
     state = case / 'rng.initial.pkl'
-    for mode, name in [('make_train', 'rng.after_make_train.pkl'), ('train', 'rng.after_train.pkl'),
-                       ('post_train', 'rng.after_post_train.pkl'), ('make_md', 'rng.after_make_md.pkl'),
-                       ('md', 'rng.after_md.pkl'), ('make_fp', 'rng.after_make_fp.pkl'),
-                       ('fp', 'rng.after_fp.pkl'), ('post_fp', 'rng.final.pkl')]:
-        out = case / name; op(case, mode, state, out); state = out
-    assert (case / 'rng.final.pkl').exists() and (case / 'iter.000000/02.fp').exists()
-    (case / 'accepted.json').write_text(json.dumps({'passed': True, 'backend': 'native_dpdispatcher'}, indent=2))
+    for it in range(ITERS):
+        event(case, 'iteration_started', iteration=it)
+        for mode, name in [('make_train', 'after_make_train'), ('train', 'after_train'),
+                           ('post_train', 'after_post_train'), ('make_md', 'after_make_md'),
+                           ('md', 'after_md'), ('make_fp', 'after_make_fp'),
+                           ('fp', 'after_fp'), ('post_fp', 'final')]:
+            out = case / f'rng.iter{it}.{name}.pkl'; op(case, mode, state, out, it); state = out
+        assert (case / it_dir(it) / '02.fp').exists()
+        event(case, 'iteration_completed', iteration=it)
+    (case / 'accepted.json').write_text(json.dumps({'passed': True, 'backend': 'native_dpdispatcher',
+                                                    'iterations': ITERS}, indent=2))
 
 CASES = {'native': (None, False), 'fifo': ('fifo', False), 'lpt': ('lpt', False),
          'joint': ('joint', True), 'joint_norelayout': ('joint', False), 'fifo_relayout': ('fifo', True)}

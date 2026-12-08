@@ -6,7 +6,18 @@ FP 用真实的 MPI ABACUS（`srun -n N --mpi=pmix`），StageWeave 可以把 FP
 - `scripts/abacus_mpi_build.sbatch`：在宿主机上用 GCC 12.2 + OpenMPI 4.1.8 编译 ABACUS 3.9.0（仅平面波、MPI、CPU）。
   Job `1206595` 已编译成功；`abacus_check.py` 的数值检查因脚本 bug（`energy.npy` 取标量）尚未跑完，已修复，待在冒烟作业里重跑。
 - `scripts/integration_p6.py`：Adapter。规模由 `P6_*` 环境变量控制，默认是 toy 规模
-  （2 个模型 × 200 步；Si16/Si32/Si54 × 2 个温度 × 500 步；每体系 2 个 FP，每个 8 rank）。
+  （2 个模型 × 200 步；Si16/Si32/Si54 × 2 个温度 × 500 步；每体系 2 个 FP，每个 8 rank），每个 case 跑 `P6_ITERS`（默认 2）轮完整迭代。
   `P6_CASES` 依次运行 `native`、`fifo`、`joint`（joint 默认开启 relayout），策略按名字从注册表选择。
+  `native` 绑定同一组科学 RNG 流，是 Controlled Baseline。
+- `scripts/control.py`：隔离的 DP-GEN 原生操作进程，迭代号取自 `config.iter<k>.json`。
+- `scripts/task_exec_p6.sh`：容器内执行 Train / MD（忽略 DP-GEN 追加的参数，native 与 StageWeave 运行相同的 payload）。
+- `scripts/verify_p6.py`：逐轮把每个 StageWeave case 与 native 比较。训练种子、LAMMPS 输入、候选帧、`record.dpgen` 必须逐字节一致（多轮 RNG 等价）；FP 几何与标签按容差报告。
+- `scripts/p6_smoke.sbatch`：双节点（每节点 24 CPU / 90G / 2 DCU）冒烟：先跑 ABACUS 单节点与跨节点数值检查，再跑各 case 和校验。
+  从 `~/stageweave_p6` 提交，结果在 `results/p6_<jobid>/`。
 
-尚缺：`control.py`、`task_exec_p6.sh` 和冒烟 sbatch；集群目录为 `~/stageweave_p6`。
+## 运行记录
+
+| Job | 内容 | 状态 |
+|---|---|---|
+| 1206595 | ABACUS MPI 编译 | 编译成功；数值检查脚本 bug，已修复 |
+| 1375756 | 两轮冒烟：native / fifo / joint | 已提交 |
