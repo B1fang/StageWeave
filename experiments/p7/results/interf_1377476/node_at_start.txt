@@ -1,0 +1,2 @@
+NodeName=a02r2n03 Arch=x86_64 CoresPerSocket=16 
+   CPUAlloc=128 CPUEfctv=128 CPUTot=128 CPULoad=3.81

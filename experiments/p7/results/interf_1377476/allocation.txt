@@ -1,0 +1,32 @@
+JobId=1377476 JobName=p7_interf
+   UserId=scnethpc26111(115021) GroupId=scnethpc26111(115021) MCS_label=N/A
+   Priority=1118 Nice=0 Account=scnethpc26111 QOS=user_scnethpc26111
+   JobState=RUNNING Reason=None Dependency=(null)
+   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:01:25 TimeLimit=02:00:00 TimeMin=N/A
+   SubmitTime=2026-12-08T21:18:57 EligibleTime=2026-12-08T21:18:57
+   AccrueTime=2026-12-08T21:18:57
+   StartTime=2026-12-08T21:20:45 EndTime=2026-12-08T23:20:45 Deadline=N/A
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-08T21:20:45 Scheduler=Backfill
+   Partition=hx1hdnormal01 AllocNode:Sid=zz-login02:323463
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList=a02r2n03
+   BatchHost=a02r2n03
+   StepMgrEnabled=Yes
+   NumNodes=1 NumCPUs=128 NumTasks=1 CPUs/Task=128 ReqB:S:C:T=0:0:*:*
+   ReqTRES=cpu=128,mem=480G,node=1,billing=128,gres/dcu=8
+   AllocTRES=cpu=128,mem=480G,node=1,billing=128,gres/dcu=8
+   Socks/Node=* NtasksPerN:B:S:C=1:0:*:* CoreSpec=*
+   MinCPUsNode=128 MinMemoryNode=480G MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=NO Contiguous=0 Licenses=(null) Network=(null)
+   Command=/public/home/scnethpc26111/stageweave_p6/scripts/fp_calib3.sbatch
+   WorkDir=/public/home/scnethpc26111/stageweave_p6
+   StdErr=/public/home/scnethpc26111/stageweave_p6/p7_interf_1377476.err
+   StdIn=/dev/null
+   StdOut=/public/home/scnethpc26111/stageweave_p6/p7_interf_1377476.out
+   GresEnforceBind=Yes
+   TresPerNode=gres/dcu:8
+   TresPerTask=cpu=128
+   
+
