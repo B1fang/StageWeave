@@ -98,8 +98,9 @@ class PoolLedger:
 class NodeLedger:
     """Per-node ledger with atomic gang placement (wraps NodeResourceManager)."""
 
-    def __init__(self, manager, request):
-        self.nodes = manager if isinstance(manager, NodeResourceManager) else NodeResourceManager(manager)
+    def __init__(self, manager, request, placement='best_fit'):
+        self.nodes = (manager if isinstance(manager, NodeResourceManager)
+                      else NodeResourceManager(manager, placement))
         self._fallback = request
         total = Resources(0, 0, 0)
         for cap in self.nodes.nodes.values():
@@ -131,7 +132,7 @@ class NodeLedger:
 
     def reserve(self, task):
         request = self.request(task)
-        placement = self.nodes.place(task.id, request)
+        placement = self.nodes.place(task.id, request, task=task)
         if placement is None:
             return None
         return Reservation(task.id, placement, self.request_total(task))

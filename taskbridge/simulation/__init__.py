@@ -88,4 +88,103 @@ class SimRuntime:
         return True
 
 
-__all__ = ['SimRuntime', 'VirtualClock']
+class RateSimRuntime:
+    """Runtime whose Tasks progress at a rate that depends on what else runs.
+
+    ``work(task, placement)`` is the Task's duration when it runs alone;
+    ``slowdown(task, placement, others)`` (>= 1) is its current slowdown given
+    the other running ``(task, placement)`` pairs.  Rates are recomputed
+    whenever a Task starts or finishes, so co-location effects (memory
+    bandwidth, shared nodes) are modelled as processor sharing.  Without a
+    ``slowdown`` it behaves exactly like :class:`SimRuntime`.
+    """
+
+    def __init__(self, clock: VirtualClock, work, slowdown=None, fail=None):
+        self.clock = clock
+        self.work = work
+        self.slowdown = slowdown
+        self.fail = fail
+        self.running = {}                    # task_id -> state
+        self.records = []
+        self._synced = clock()
+
+    def _rate(self, tid):
+        if self.slowdown is None:
+            return 1.0
+        st = self.running[tid]
+        others = [(o['task'], o['placement']) for k, o in self.running.items()
+                  if k != tid and o['end'] is None]
+        factor = float(self.slowdown(st['task'], st['placement'], others))
+        if factor < 1.0 - 1e-9:
+            raise ValueError(f'slowdown must be >= 1 for {tid}')
+        return 1.0 / factor
+
+    def _sync(self):
+        """Apply progress since the last change at the rates then in force."""
+        now = self.clock()
+        dt = now - self._synced
+        finished = False
+        if dt > 0:
+            for st in self.running.values():
+                if st['remaining'] > 0:
+                    st['remaining'] = max(0.0, st['remaining'] - dt * st['rate'])
+                    if st['remaining'] <= 1e-6 and st['end'] is None:
+                        st['remaining'] = 0.0; st['end'] = now; finished = True
+        self._synced = now
+        if finished:            # a finished Task no longer slows the others
+            self._rerate()
+
+    def _rerate(self):
+        for tid, st in self.running.items():
+            st['rate'] = self._rate(tid) if st['remaining'] > 0 else 0.0
+            st['slowdown'] = (1.0 / st['rate']) if st['rate'] > 0 else st.get('slowdown', 1.0)
+            st['max_slowdown'] = max(st.get('max_slowdown', 1.0), st['slowdown'])
+
+    def launch(self, task, attempt, placement):
+        self._sync()
+        alone = float(self.work(task, placement))
+        if alone < 0:
+            raise ValueError(f'negative work for {task.id}')
+        record = {'task_id': task.id, 'attempt': attempt, 'start': self.clock(), 'end': None,
+                  'alone_s': alone, 'attrs': dict(task.attrs or {}), 'scope': task.scope,
+                  'placement': {n: (r.cpus, r.memory_mib, r.dcus)
+                                for n, r in getattr(placement, 'resources_by_node', {}).items()}}
+        self.records.append(record)
+        self.running[task.id] = {'task': task, 'placement': placement, 'remaining': alone,
+                                 'rate': 1.0, 'end': None if alone > 0 else self.clock(), 'record': record}
+        self._rerate()
+        return {'task': task, 'attempt': attempt, 'started': self.clock()}
+
+    def collect(self, handle, validate):
+        self._sync()
+        st = self.running.get(handle['task'].id)
+        if st is None or st['end'] is None:
+            return None
+        del self.running[handle['task'].id]
+        self._rerate()
+        rec = st['record']
+        rec['end'] = st['end']; rec['seconds'] = st['end'] - rec['start']
+        rec['max_slowdown'] = st.get('max_slowdown', 1.0)
+        failed = bool(self.fail and self.fail(handle['task'], handle['attempt']))
+        rec['failed'] = failed
+        return (1, False) if failed else (0, bool(validate(handle['task'])))
+
+    def next_completion(self):
+        self._sync()
+        times = [self.clock() + st['remaining'] / st['rate']
+                 for st in self.running.values() if st['end'] is None and st['rate'] > 0]
+        done = [st['end'] for st in self.running.values() if st['end'] is not None]
+        if done:
+            return self.clock()
+        return min(times) if times else None
+
+    def advance(self) -> bool:
+        t = self.next_completion()
+        if t is None:
+            return False
+        self.clock.advance_to(t)
+        self._sync()
+        return True
+
+
+__all__ = ['RateSimRuntime', 'SimRuntime', 'VirtualClock']

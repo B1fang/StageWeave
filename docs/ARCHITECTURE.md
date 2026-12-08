@@ -33,7 +33,9 @@ StageWeave 面向独占分配的整节点：分配到的节点构成私有资源
 | Policy | `plan(ready, ctx) -> Plan`；可选 `observe(task, actual_s, choice)` | `fifo`、`lpt`、`dag_priority`、`joint`（DAG 优先级 + 资源打包）、`RankedPolicy`（包装任意 `rank()` 对象） |
 | Ledger | `request_total`、`reserve -> Reservation`、`release`、`free_total`、`snapshot`、`start_fields` | `PoolLedger`（单向量）、`NodeLedger`（每节点账本 + gang 放置 + 非均匀拆分） |
 | Runtime | `launch(task, attempt, reservation.runtime_arg)`、`collect(handle, validate)` | `SlurmRuntime`、`MultiNodeSlurmRuntime`；GRES 名可配置 |
+| 放置策略 | `strategy(candidates, ctx) -> (combo, allocation)`；`ctx` 含 task、空闲/容量、运行中 Task 的放置（`register_placement`） | `best_fit`（默认，打包）、`spread`（均衡负载） |
 | Staging | `prepare(task, stage, work)`、`collect(task, work)`（Runtime 必填） | `runtime.staging.NoStaging`；`adapters.dpdispatcher.DispatcherStaging` |
+| 仿真 | `Scheduler(clock=...)` + 仿真 Runtime | `simulation.SimRuntime`（固定耗时）、`simulation.RateSimRuntime`（按同时运行任务计算减速，处理器共享） |
 | ETA 特征 / 历史 | `features(task)`、`history(row) -> ({kind, cpus, dcus, work}, seconds)` | 通用：`attrs_features`、`history_features`；DP-GEN：`dpgen_features`、`dpgen_history_features` |
 | 启动计划 | `task.contract['execution']`：`status`、`launcher`、`payload`、可选 `conditional`（按标记文件选 payload） | 通用解析 `runtime.launch.analyze_command`；DP-GEN restart 模板 `adapters.dpgen.analyze_dpgen_command` |
 

@@ -87,5 +87,80 @@ class RelayoutNodeCountTests(unittest.TestCase):
         self.assertEqual(len(placement.nodes), 1)
 
 
+class RateSimulationTests(unittest.TestCase):
+    """Processor-sharing semantics of RateSimRuntime."""
+
+    def run_rate(self, tasks, node_cpus, slowdown):
+        from taskbridge.simulation import RateSimRuntime
+        with tempfile.TemporaryDirectory() as td:
+            clock = VirtualClock(0.0)
+            manager = DependencyManager(Path(td) / 'm.sqlite')
+            for t in tasks:
+                manager.submit_task(t)
+            manager.seal_scope('s')
+            ledger = NodeLedger([NodeCapacity(f'n{i}', Resources(c, 0, 0)) for i, c in enumerate(node_cpus)], request)
+            runtime = RateSimRuntime(clock, lambda t, p: t.attrs['seconds'], slowdown)
+            sched = Scheduler(manager, runtime, ledger, make_policy('fifo'), lambda t: True,
+                              Path(td) / 'j.jsonl', clock=clock)
+            for _ in range(100):
+                sched.tick()
+                if all(r['state'] == 'succeeded' for r in manager.task_rows()) and not sched.active:
+                    break
+                self.assertTrue(runtime.advance())
+            manager.db.close()
+            return clock(), {r['task_id']: r for r in runtime.records}
+
+    def test_no_slowdown_matches_fixed_durations(self):
+        end, rec = self.run_rate([task('a', 's', 10, 1), task('b', 's', 30, 1)], [2], None)
+        self.assertEqual(end, 30)
+
+    def test_co_located_tasks_share_until_one_finishes(self):
+        # Both slowed 2x while together: a (10 s of work) ends at 20; b then has
+        # 30-10=20 s left alone and ends at 40.
+        same_node = lambda t, p, others: 1.0 + sum(
+            1 for _, q in others if set(q.resources_by_node) & set(p.resources_by_node))
+        end, rec = self.run_rate([task('a', 's', 10, 1), task('b', 's', 30, 1)], [2], same_node)
+        self.assertAlmostEqual(rec['a']['end'], 20)
+        self.assertAlmostEqual(end, 40)
+        self.assertAlmostEqual(rec['b']['max_slowdown'], 2.0)
+        # On two nodes they do not interfere.
+        end, _ = self.run_rate([task('a', 's', 10, 1), task('b', 's', 30, 1)], [1, 1], same_node)
+        self.assertAlmostEqual(end, 30)
+
+
+class PlacementStrategyTests(unittest.TestCase):
+    def nodes(self, placement):
+        from taskbridge.scheduling import NodeResourceManager
+        m = NodeResourceManager([NodeCapacity('n0', Resources(16, 0, 0)), NodeCapacity('n1', Resources(16, 0, 0))],
+                                placement)
+        from taskbridge.model import PlacementRequest
+        m.place('busy', PlacementRequest(1, Resources(8, 0, 0)))      # n0 half full (best fit)
+        return m, PlacementRequest
+
+    def test_best_fit_packs_spread_balances(self):
+        m, PR = self.nodes('best_fit')
+        self.assertEqual(m.place('t', PR(1, Resources(4, 0, 0))).nodes, ('n0',))
+        m, PR = self.nodes('spread')
+        self.assertEqual(m.place('t', PR(1, Resources(4, 0, 0))).nodes, ('n1',))
+
+    def test_custom_strategy_sees_task_and_running(self):
+        from taskbridge.scheduling import NodeLedger, register_placement
+        seen = {}
+
+        @register_placement('test_last_node')
+        def last(candidates, ctx):
+            seen.update(task=ctx.task.id if ctx.task else None, running=sorted(ctx.running))
+            return max(candidates, key=lambda c: ctx.order.index(c[0][-1]))
+        ledger = NodeLedger([NodeCapacity('n0', Resources(4, 0, 0)), NodeCapacity('n1', Resources(4, 0, 0))],
+                            request, placement='test_last_node')
+        self.assertEqual(ledger.reserve(task('x', 's', 1, 2)).runtime_arg.nodes, ('n1',))
+        self.assertEqual(seen, {'task': 'x', 'running': []})
+
+    def test_unknown_strategy_is_rejected(self):
+        from taskbridge.scheduling import NodeResourceManager
+        with self.assertRaises(ValueError):
+            NodeResourceManager([NodeCapacity('n0', Resources(1, 0, 0))], 'no_such')
+
+
 if __name__ == '__main__':
     unittest.main()

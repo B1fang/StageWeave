@@ -4,17 +4,86 @@ Also translates a TaskSpec's explicit topology into a PlacementRequest.
 """
 from __future__ import annotations
 
-from dataclasses import asdict
+from dataclasses import asdict, dataclass
 from itertools import combinations
+from typing import Any, Callable
 
 from ..model.placement import Placement, PlacementRequest
 from ..model.resources import Resources
 
 
-class NodeResourceManager:
-    """Atomic per-node resource ledger with gang reservation semantics."""
+@dataclass(frozen=True)
+class PlacementContext:
+    """What a placement strategy may look at when choosing among the
+    feasible placements of one Task."""
+    task_id: str
+    task: Any                       # TaskSpec or None (ledger-level callers)
+    request: PlacementRequest
+    free: dict                      # node -> free Resources (before this Task)
+    capacity: dict                  # node -> capacity Resources
+    running: dict                   # task_id -> Placement of running Tasks
+    order: list                     # deterministic node order
 
-    def __init__(self, allocation):
+
+_PLACEMENTS: dict[str, Callable] = {}
+
+
+def register_placement(name):
+    """Register ``strategy(candidates, ctx) -> (combo, allocation)``; the
+    candidates are every feasible ``(combo, {node: Resources})``.  Strategies
+    must be deterministic (the engine re-reserves to launch)."""
+    def deco(fn):
+        _PLACEMENTS[name] = fn
+        return fn
+    return deco
+
+
+def available_placements():
+    return sorted(_PLACEMENTS)
+
+
+def _residual(item, ctx):
+    combo, allocation = item
+    return [Resources(ctx.free[n].cpus - allocation[n].cpus,
+                      ctx.free[n].memory_mib - allocation[n].memory_mib,
+                      ctx.free[n].dcus - allocation[n].dcus) for n in combo]
+
+
+@register_placement('best_fit')
+def best_fit(candidates, ctx):
+    """Fewest nodes, then smallest residual (packs Tasks together)."""
+    def score(item):
+        res = _residual(item, ctx)
+        return (len(item[0]), sum(x.cpus for x in res), sum(x.memory_mib for x in res),
+                sum(x.dcus for x in res), tuple(ctx.order.index(n) for n in item[0]))
+    return min(candidates, key=score)
+
+
+@register_placement('spread')
+def spread(candidates, ctx):
+    """Fewest nodes, then the largest remaining free CPU share on the
+    chosen nodes (keeps load balanced; limits co-location interference)."""
+    def score(item):
+        res = _residual(item, ctx)
+        share = min(x.cpus / max(ctx.capacity[n].cpus, 1) for x, n in zip(res, item[0]))
+        return (len(item[0]), -share, -sum(x.cpus for x in res),
+                tuple(ctx.order.index(n) for n in item[0]))
+    return min(candidates, key=score)
+
+
+class NodeResourceManager:
+    """Atomic per-node resource ledger with gang reservation semantics.
+
+    The choice among feasible placements is a pluggable strategy
+    (:func:`register_placement`); ``best_fit`` is the historical default.
+    """
+
+    def __init__(self, allocation, placement='best_fit'):
+        if isinstance(placement, str):
+            if placement not in _PLACEMENTS:
+                raise ValueError(f'unknown placement {placement!r}; available: {available_placements()}')
+            placement = _PLACEMENTS[placement]
+        self.strategy = placement
         # ``allocation`` is anything with ``.nodes`` (e.g. runtime.allocation.
         # AllocationResources) or a plain list of NodeCapacity.
         self.nodes = {n.name: n.capacity for n in getattr(allocation, 'nodes', allocation)}
@@ -124,7 +193,7 @@ class NodeResourceManager:
         return {name: Resources(**values) for name, values in shares.items()}
 
     def place(self, task_id: str, request: PlacementRequest,
-              node_order: list[str] | None = None) -> Placement | None:
+              node_order: list[str] | None = None, task=None) -> Placement | None:
         if task_id in self.running:
             raise ValueError(f'task already reserved: {task_id}')
         order = [n for n in (node_order or sorted(self.nodes)) if n in self.nodes]
@@ -158,19 +227,9 @@ class NodeResourceManager:
         if not valid:
             return None
 
-        def score(item):
-            combo, allocation = item
-            residual = []
-            for n in combo:
-                free = self._free(n); used = allocation[n]
-                residual.append(Resources(free.cpus-used.cpus,
-                                          free.memory_mib-used.memory_mib,
-                                          free.dcus-used.dcus))
-            return (len(combo), sum(x.cpus for x in residual),
-                    sum(x.memory_mib for x in residual),
-                    sum(x.dcus for x in residual),
-                    tuple(order.index(n) for n in combo))
-        selected, allocation = min(valid, key=score)
+        ctx = PlacementContext(task_id, task, request, self.free(), dict(self.nodes),
+                               dict(self.running), order)
+        selected, allocation = self.strategy(valid, ctx)
         placement = Placement(task_id, tuple(selected), request, allocation)
         for name in selected:
             old = self.reserved[name]
